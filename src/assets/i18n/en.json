@@ -1,0 +1,23 @@
+{
+    "error.contact-support": "If this error keeps occurring please click here contact devFU support.",
+    "error.error-general": "Oh No!",
+    "error.error-general.something-wrong": "Something went wrong...",
+    "error.error-general.info": "Unfortunately we don't currently have any extra information on what went wrong.",
+    "error.no-network": "No Network Connection",
+    "error.cant-communicate": "We could not communicate with the server.",
+    "error.check-connection": "Please check your internet connection and try again.",
+    "error.error-401": "Error 401 - Unauthorised",
+    "error.error-403": "Error 403 - No Access",
+    "error.error-404": "Error 404 - Not Found",
+    "error.error-500": "Error 500 - Server Error",
+    "error.resource-not-found": "The requested resource could not be found.",
+    "error.user-no-access": "Your user does not have access to the requested resource.",
+    "error.user-unauthorised": "You are not authorised to access this page.",
+    "click-to-return": "Click here to return",
+    "paginator.items-per-page": "Items per page",
+    "paginator.first": "First page",
+    "paginator.last": "Last page",
+    "paginator.next": "Next page",
+    "paginator.prev": "Previous page",
+    "paginator.x-y-of-z": "{{0}} - {{1}} of {{2}}"
+}

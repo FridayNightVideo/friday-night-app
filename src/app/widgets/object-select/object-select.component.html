@@ -1,0 +1,27 @@
+<mat-form-field appearance="outline" class="filter-container">
+    <mat-label>{{label}}</mat-label>
+    <input type="text"
+           matInput
+           [formControl]="formControl"
+           [matAutocomplete]="auto">
+    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayText.bind(this)">
+        <mat-option *ngFor="let obj of shownObjects"
+                    [value]="obj">
+            {{ displayText(obj) }}
+        </mat-option>
+        <mat-option [disabled]="true" *ngIf="formControl.value && shownObjects.length === 0">
+            No results for '{{ formControl.value }}'
+        </mat-option>
+        <mat-option [disabled]="true" *ngIf="selectObjects.length === 0">
+            No {{ objectType }} entries available
+        </mat-option>
+    </mat-autocomplete>
+    <mat-error *ngIf="error">{{ error }}</mat-error>
+    <button matSuffix mat-icon-button (click)="formControl.setValue('')" [disabled]="!formControl.value">
+        <mat-icon class="clear-field" matSuffix>close</mat-icon>
+    </button>
+    <button matSuffix mat-icon-button *ngIf="enableNew" (click)="createNew()">
+        <mat-icon>add</mat-icon>
+    </button>
+</mat-form-field>
+

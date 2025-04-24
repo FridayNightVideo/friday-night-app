@@ -35,3 +35,77 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* You can add global styles to this file, and also import other style files */
+
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #efefef !important;
+  overflow: hidden;
+}
+
+h2 {
+  font-weight: normal;
+  margin: 0;
+}
+
+hr {
+  width: 100%;
+}
+
+//tables
+
+mat-table {
+  border: 1px solid #ebebeb !important;
+  width: 80% !important;
+}
+mat-header-row {
+  background: var(--color-primary);
+}
+mat-paginator {
+  border: 1px solid #ebebeb !important;
+}
+mat-header-row {
+  background-color: #3f51b5  !important;
+  mat-header-cell {
+    color: white !important;
+  }
+}
+
+//buttons
+
+.btn-row {
+  display: flex;
+  gap: 5px;
+}
+
+//fields
+
+mat-form-field {
+  //width: fit-content !important;
+}
+
+//custom scrollbars
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #afafaf;
+  border-radius: 10px;
+}
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #818181;
+}

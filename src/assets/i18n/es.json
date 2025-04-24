@@ -1,0 +1,23 @@
+{
+    "error.contact-support": "Si este error sigue ocurriendo, haga clic aquí para contactar al soporte de devFU.",
+    "error.error-general": "¡Oh no!",
+    "error.error-general.something-wrong": "Algo salió mal...",
+    "error.error-general.info": "Lamentablemente, no tenemos información adicional sobre lo que salió mal.",
+    "error.no-network": "Sin conexión de red",
+    "error.cant-communicate": "No pudimos comunicarnos con el servidor.",
+    "error.check-connection": "Por favor, revise su conexión a internet e intente nuevamente.",
+    "error.error-401": "Error 401 – No autorizado",
+    "error.error-403": "Error 403 - Sin acceso",
+    "error.error-404": "Error 404 - No encontrado",
+    "error.error-500": "Error 500 - Error del servidor",
+    "error.resource-not-found": "No se pudo encontrar el recurso solicitado.",
+    "error.user-no-access": "Su usuario no tiene acceso al recurso solicitado.",
+    "error.user-unauthorised": "No estás autorizado para acceder a esta página.",
+    "click-to-return": "Haga clic aquí para regresar",
+    "paginator.items-per-page": "Artículos por página",
+    "paginator.first": "Primera página",
+    "paginator.last": "Última página",
+    "paginator.next": "Página siguiente",
+    "paginator.prev": "Página anterior",
+    "paginator.x-y-of-z": "{{0}} - {{1}} de {{2}}"
+}

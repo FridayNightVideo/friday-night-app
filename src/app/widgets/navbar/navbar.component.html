@@ -1,0 +1,11 @@
+<mat-toolbar color="primary">
+    <div class="nav-content-wrapper">
+        <div routerLink="/dashboard" class="logo-wrapper" >
+            <img src="assets/logo.svg" width="46" alt="Friday-Nights">
+            <span>Friday-Nights</span>
+        </div>
+        @if (!(router.url === '/login')) {
+          <button style="float:right;" mat-stroked-button (click)="logout()">Logout</button>
+        }
+    </div>
+</mat-toolbar>

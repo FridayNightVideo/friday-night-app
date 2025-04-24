@@ -1,0 +1,7 @@
+{
+  "name": "friday-nights",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -10,7 +10,6 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {NavbarComponent} from './widgets/navbar/navbar.component';
-import {NgClass} from '@angular/common';
 import {Router} from '@angular/router';
 
 @Component({
@@ -29,7 +28,6 @@ import {Router} from '@angular/router';
     ReactiveFormsModule,
     NavbarComponent,
     IonHeader,
-    IonContent,
   ],
 })
 export class AppComponent {

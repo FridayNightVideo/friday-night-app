@@ -1,5 +1,14 @@
 import { Component } from '@angular/core';
-import {IonContent, IonHeader, IonInput} from '@ionic/angular/standalone';
+import {
+  IonButton,
+  IonButtons,
+  IonCol,
+  IonContent,
+  IonGrid,
+  IonHeader,
+  IonInput,
+  IonRow, IonTextarea, IonToolbar
+} from '@ionic/angular/standalone';
 import {NavbarComponent} from '../widgets/navbar/navbar.component';
 
 @Component({
@@ -10,7 +19,14 @@ import {NavbarComponent} from '../widgets/navbar/navbar.component';
     IonContent,
     IonHeader,
     IonInput,
-    NavbarComponent
+    NavbarComponent,
+    IonButton,
+    IonButtons,
+    IonCol,
+    IonGrid,
+    IonRow,
+    IonTextarea,
+    IonToolbar
   ]
 })
 export class MediaDataComponent {

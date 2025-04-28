@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {AuthenticationService, User} from '@devfu/common';
 import {MatCardModule} from '@angular/material/card';
@@ -10,7 +10,7 @@ import {IonHeader, IonRouterLink, IonToolbar} from '@ionic/angular/standalone';
     selector: 'app-navbar',
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.scss'],
-  imports: [MatCardModule, MatToolbarModule, MatButton, IonRouterLink, RouterLink, IonHeader, IonToolbar]
+  imports: [MatCardModule, MatToolbarModule, MatButton, IonRouterLink, RouterLink, IonToolbar]
 })
 export class NavbarComponent {
 

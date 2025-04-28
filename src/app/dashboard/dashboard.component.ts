@@ -7,7 +7,7 @@ import {NavbarComponent} from '../widgets/navbar/navbar.component';
     selector: 'app-dashboard',
     templateUrl: './dashboard.component.html',
     styleUrls: ['./dashboard.component.scss'],
-  imports: [MatCardModule, IonContent, IonHeader, NavbarComponent, IonInput]
+  imports: [MatCardModule, IonContent, IonHeader, NavbarComponent]
 })
 export class DashboardComponent {
   constructor() {}

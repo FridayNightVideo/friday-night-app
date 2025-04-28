@@ -1,8 +1,13 @@
 <ion-app>
-  <app-navbar></app-navbar>
+  @if (router.url === '/login') {
+    <ion-header [translucent]="true">
+      <app-navbar></app-navbar>
+    </ion-header>
+  }
   <div class="bg">
-    <div [ngClass]="{'hide-main-card' : router.url === '/login' }" class="main-card">
+    <ion-router-outlet></ion-router-outlet>
+    <!--<div [ngClass]="{'hide-main-card' : router.url === '/login' }" class="main-card">
       <ion-router-outlet></ion-router-outlet>
-    </div>
+    </div>-->
   </div>
 </ion-app>

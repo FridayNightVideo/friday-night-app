@@ -1,0 +1,13 @@
+.bg {
+  background-color: #efefef;
+  height: calc(100vh - 64px);
+  overflow: auto;
+}
+.main-card {
+  padding: 20px 40px 40px;
+  height: calc(100% - 64px);
+}
+.hide-main-card {
+  box-shadow: none;
+  background-color: #efefef;
+}

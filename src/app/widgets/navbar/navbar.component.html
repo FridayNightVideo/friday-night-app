@@ -1,11 +1,13 @@
-<mat-toolbar color="primary">
-    <div class="nav-content-wrapper">
-        <div routerLink="/dashboard" class="logo-wrapper" >
-            <img src="assets/logo.svg" width="46" alt="Friday-Nights">
-            <span>Friday-Nights</span>
-        </div>
-        @if (!(router.url === '/login')) {
-          <button style="float:right;" mat-stroked-button (click)="logout()">Logout</button>
-        }
+<ion-toolbar>
+  <div class="nav-content-wrapper">
+    <div routerLink="/dashboard" class="logo-wrapper" >
+      <img src="assets/logo.svg" width="46" alt="Friday-Nights">
+      <span>Friday-Nights</span>
     </div>
-</mat-toolbar>
+    @if (!(router.url === '/login')) {
+      <button mat-stroked-button [routerLink]="'/' + 'lot_entry'">Add Lot</button>
+      <button mat-stroked-button [routerLink]="'/' + 'media_entry'">Add Media</button>
+      <button style="float:right;" mat-stroked-button (click)="logout()">Logout</button>
+    }
+  </div>
+</ion-toolbar>

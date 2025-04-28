@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import {IonApp, IonContent, IonHeader, IonRouterOutlet} from '@ionic/angular/standalone';
 
 import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -28,7 +28,8 @@ import {Router} from '@angular/router';
     MatToolbarModule,
     ReactiveFormsModule,
     NavbarComponent,
-    NgClass
+    IonHeader,
+    IonContent,
   ],
 })
 export class AppComponent {

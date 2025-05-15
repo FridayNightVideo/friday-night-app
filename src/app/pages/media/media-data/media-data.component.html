@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <app-navbar></app-navbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <app-navbar></app-navbar>
+  </ion-header>
+  <h1 class="ion-margin">Add New Physical Media</h1>
+  <div class="ion-margin" [formGroup]="formGroup">
+    <ion-grid>
+      <ion-row>
+        <ion-col><ion-input class="top" label="Barcode" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Barcode of media..." formControlName="barcode"></ion-input></ion-col>
+        @if (entered_barcode) {
+          <ion-col>
+            <ion-input class="top-right" label="Media Condition" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Condition of media..." formControlName="media_condition"></ion-input>
+          </ion-col>
+        }
+      </ion-row>
+      @if (entered_barcode) {
+        <ion-row>
+          <ion-col>
+            <ion-input class="bottom" label="Title" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Name of media..." formControlName="title"></ion-input>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <ion-select class="bottom" label="Parent" label-placement="floating" interface="popover" fill="outline" placeholder="Select Parent..." formControlName="parent">
+              <ng-container *ngFor="let p of parents">
+                <ion-select-option value="{{p.title}}">{{p.title}}</ion-select-option>
+              </ng-container>
+            </ion-select>
+          </ion-col>
+          <ion-col>
+            <ion-input class="bottom-right" label="Ordinal" type="number" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Series Number Of Media..." formControlName="ordinal"></ion-input>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <ion-select class="bottom" label="Lot" label-placement="floating" interface="popover" fill="outline" placeholder="Select Lot..." formControlName="lot">
+              <ng-container *ngFor="let l of lots">
+                <ion-select-option value="{{l.title}}">{{l.title}}</ion-select-option>
+              </ng-container>
+            </ion-select>
+          </ion-col>
+          <ion-col>
+            <ion-input class="bottom-right" label="Quantity" type="number" value="1" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Number of discs..." formControlName="quantity"></ion-input>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <ion-select class="bottom" label="Type" label-placement="floating" interface="popover" fill="outline" placeholder="Select Type..." formControlName="media_type">
+              <ion-select-option value="UHD">UHD</ion-select-option>
+              <ion-select-option value="BD">BD</ion-select-option>
+              <ion-select-option value="DVD">DVD</ion-select-option>
+              <ion-select-option value="Collection">Collection</ion-select-option>
+              <ion-select-option value="Case">Case</ion-select-option>
+            </ion-select>
+          </ion-col>
+          <ion-col>
+            <div class="checkbox-right">
+              <ion-label>Working:</ion-label>
+              <ion-radio-group [allowEmptySelection]="true" formControlName="is_working">
+                <ion-radio value="true">True</ion-radio>
+                <ion-radio value="false">False</ion-radio>
+              </ion-radio-group>
+            </div>
+          </ion-col>
+        </ion-row>
+      }
+    </ion-grid>
+    <ion-toolbar>
+      <ion-buttons slot="end">
+        @if (entered_barcode) {
+          <ion-button class="far" fill="solid" (click)="resetForm()">Clear</ion-button>
+          <ion-button class="adjacent" fill="solid" (click)="saveCurrent()" [disabled]="!validate()">Save</ion-button>
+          <ion-button fill="solid" (click)="saveAndNew()" [disabled]="!validate()">Save and Add New</ion-button>
+        }
+        @else {
+          <ion-button fill="solid" (click)="findBarcode()">Next</ion-button>
+        }
+      </ion-buttons>
+    </ion-toolbar>
+  </div>
+</ion-content>

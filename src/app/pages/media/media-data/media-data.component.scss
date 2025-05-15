@@ -10,9 +10,24 @@ div {
   border: 1px solid black;
   margin-right: 5em;
 }
-ion-input, ion-textarea {
+.checkbox-right {
+  border: 0;
+  margin-right: 0;
+  margin-bottom: 6em;
+  margin-left: 10em;
+}
+ion-input, ion-textarea, ion-select {
   width: 30em;
   margin-left: 1.05em;
+}
+ion-label {
+  width: 30em;
+  margin-left: 0.25em;
+  font-size: 1.2em;
+}
+ion-radio {
+  padding-left: 5.5em;
+  padding-right: 1.6em;
 }
 h1 {
   padding-top: 0.3%;
@@ -27,7 +42,7 @@ h1 {
 }
 .bottom-right {
   margin-bottom: 6em;
-  padding-left: 10em;
+  margin-left: 10em;
 }
 .top-right {
   margin-top: 1.05em;

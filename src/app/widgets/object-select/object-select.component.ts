@@ -1,14 +1,32 @@
 import {Component, EventEmitter, Input, OnInit, Output, Type} from '@angular/core';
-import {FormControl} from '@angular/forms';
+import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {MultiService} from '../../services/multi.service';
 import {editComponentFactory} from '../../helpers/edit-component.factory';
 import {DialogService} from '@devfu/common';
+import {MatFormField, MatSuffix} from '@angular/material/form-field.d-BJpDa0PI';
+import {MatAutocomplete, MatAutocompleteTrigger, MatOption} from '@angular/material/autocomplete';
+import {MatIcon} from '@angular/material/icon-module.d-BeibE7j0';
+import {MatIconButton} from '@angular/material/button';
+import {MatInput} from '@angular/material/input';
+import {NgForOf, NgIf} from '@angular/common';
 
 @Component({
     selector: 'app-object-select',
     templateUrl: './object-select.component.html',
     styleUrls: ['./object-select.component.scss'],
-    imports: [],
+  imports: [
+    MatFormField,
+    ReactiveFormsModule,
+    MatAutocompleteTrigger,
+    MatAutocomplete,
+    MatOption,
+    MatIcon,
+    MatSuffix,
+    MatIconButton,
+    MatInput,
+    NgIf,
+    NgForOf
+  ],
 })
 export class ObjectSelectComponent implements OnInit{
     @Input() value: number | string = '';

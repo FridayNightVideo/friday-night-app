@@ -1,0 +1,23 @@
+import { Injectable } from '@angular/core';
+import {CacheHelper, CoreService} from '@devfu/common';
+import {HttpClient} from '@angular/common/http';
+import {Lot} from '../models/lot.model';
+import {Observable} from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LotService extends CoreService {
+  cache = new CacheHelper<Lot>();
+  constructor(protected http: HttpClient) {
+    super('lot');
+    console.log('LotService Ready...');
+  }
+  createLot(lot: Lot): Observable<Lot> {
+    this.cache.invalidateCollection();
+    return this.http.post<Lot>(this.endpoint(), JSON.stringify(lot), this.options);
+  }
+  getLots(): Observable<Lot[]> {
+    return this.cache.returnAll(this.http.get<Lot[]>(this.endpoint(), this.options));
+  }
+}

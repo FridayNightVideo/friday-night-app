@@ -1,0 +1,65 @@
+import { Injectable } from '@angular/core';
+import {AbstractControl, ValidationErrors, ValidatorFn} from '@angular/forms';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ValidatorService {
+  constructor() {}
+}
+export function validCost() : ValidatorFn {
+  return (control:AbstractControl) : ValidationErrors | null => {
+    let cost:String = control.value;
+    cost = cost.trim().split(" ").join("");
+    let currency = "";
+    let cost_number = "";
+    if (/^\d$/.test(cost.charAt(0))) {
+      cost_number = cost.charAt(0);
+      for (let j = 1; j < cost.length; j++) {
+        if (!(/^\d$/.test(cost.charAt(j)))) {
+          for (let a = j; a < cost.length; a++) {
+            if (/^\d$/.test(cost.charAt(a))) {
+              return ({validCost: true});
+            }
+          }
+          currency = cost.substring(j, cost.length);
+          break;
+        }
+        cost_number += cost.charAt(j);
+      }
+    }
+    else {
+      currency = cost.charAt(0);
+      for (let i = 1; i < cost.length; i++) {
+        if (/^\d$/.test(cost.charAt(i))) {
+          if (!(/^\d+$/.test(cost.substring(i, cost.length)))) {
+            return ({validCost: true});
+          }
+          else {
+            cost_number = cost.substring(i, cost.length);
+            break;
+          }
+        }
+        currency += cost.charAt(i);
+      }
+    }
+    if (/^\d+$/.test(cost_number)) {
+      return null;
+    }
+    else {
+      return ({validCost: true});
+    }
+  }
+}
+
+export function validMediaType(): ValidatorFn {
+  return (control: AbstractControl) : ValidationErrors | null => {
+    let type:string = control.value;
+    type = type.trim();
+    const REQUIRED_TYPES:string[] = ['UHD', 'BD', 'DVD', 'COLLECTION', 'CASE']
+    if (!(type.toUpperCase() in REQUIRED_TYPES)) {
+      return ({validMediaType: true});
+    }
+    return null;
+  }
+}

@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <app-navbar></app-navbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <app-navbar></app-navbar>
+  </ion-header>
+  <h1 class="ion-margin">Library</h1>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-searchbar (ionInput)="handleInput($event)"></ion-searchbar>
+      </ion-col>
+      <ion-col>
+        <ion-toolbar>
+          <ion-buttons slot="end">
+            <ion-button fill="solid" (click)="addMedia()">Add</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="ion-margin">
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <h4>Title</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Media Type</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Parent</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Lot</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Barcode</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Ordinal</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Quantity</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Media Condition</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Working</h4>
+        </ion-col>
+      </ion-row>
+      <ng-container *ngFor="let m of results">
+        <ion-row>
+          <ion-col><p>{{m.title}}</p></ion-col>
+          <ion-col><p>{{m.media_type}}</p></ion-col>
+          <ion-col><p>{{m.parent}}</p></ion-col>
+          <ion-col><p>{{m.lot}}</p></ion-col>
+          <ion-col><p>{{m.barcode}}</p></ion-col>
+          <ion-col><p>{{m.ordinal}}</p></ion-col>
+          <ion-col><p>{{m.quantity}}</p></ion-col>
+          <ion-col><p>{{m.media_condition}}</p></ion-col>
+          <ion-col><p>{{Media.convertToBool(m.is_working)}}</p></ion-col>
+        </ion-row>
+      </ng-container>
+    </ion-grid>
+  </div>
+</ion-content>

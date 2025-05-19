@@ -1,13 +1,13 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {
   IonButton,
-  IonButtons, IonCheckbox,
+  IonButtons,
   IonCol,
   IonContent,
   IonGrid,
   IonHeader,
   IonInput, IonLabel, IonRadio, IonRadioGroup,
-  IonRow, IonSelect, IonSelectOption, IonTextarea, IonToolbar
+  IonRow, IonSelect, IonSelectOption, IonToolbar
 } from '@ionic/angular/standalone';
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
@@ -16,9 +16,9 @@ import {HttpErrorResponse} from '@angular/common/http';
 import {Router} from '@angular/router';
 import {Lot} from '../../../models/lot.model';
 import {MediaService} from '../../../services/media.service';
-import {barcode} from 'ionicons/icons';
 import {LotService} from '../../../services/lot.service';
 import {NgForOf} from '@angular/common';
+import {ObjectSelectComponent} from '../../../widgets/object-select/object-select.component';
 
 @Component({
   selector: 'app-media-data',
@@ -41,7 +41,8 @@ import {NgForOf} from '@angular/common';
     IonLabel,
     IonRadioGroup,
     IonRadio,
-    NgForOf
+    NgForOf,
+    ObjectSelectComponent
   ]
 })
 export class MediaDataComponent implements OnInit {
@@ -50,6 +51,8 @@ export class MediaDataComponent implements OnInit {
   lots: Lot[] = [];
   parents: Media[] = [];
   entered_barcode: boolean = false;
+  @ViewChild(IonInput) input!: IonInput;
+  @ViewChild('title', { read: ElementRef<IonInput>}) input_title!: ElementRef<IonInput>;
   constructor(private mediaService: MediaService, private lotService: LotService, private router: Router) { }
   ngOnInit() {
     this.initFormGroup();
@@ -88,11 +91,19 @@ export class MediaDataComponent implements OnInit {
     });
   }
   findBarcode() {
-    this.mediaService.checkForBarcode(this.formGroup.controls['barcode'].value).subscribe(m => {
-      this.media = m;
-      this.setFormGroup(this.media);
-    })
+    if (this.formGroup.controls['barcode'].value === '') {
+      this.resetForm();
+    }
+    else {
+      this.mediaService.checkForBarcode(this.formGroup.controls['barcode'].value).subscribe(m => {
+        this.media = m;
+        this.setFormGroup(this.media);
+      })
+    }
     this.entered_barcode = true;
+    setTimeout(() => {
+      this.input_title.nativeElement.setFocus().then();
+    }, 50)
   }
   save() {
     if (!this.validate()) {
@@ -106,7 +117,7 @@ export class MediaDataComponent implements OnInit {
   }
   saveCurrent() {
     this.save();
-    this.router.navigateByUrl('/dashboard').then();
+    this.router.navigateByUrl('/media').then();
   }
   saveAndNew() {
     this.save();
@@ -118,6 +129,9 @@ export class MediaDataComponent implements OnInit {
     this.mediaService.getParents().subscribe(media_entries => {
       this.parents = media_entries;
     })
+    setTimeout(() => {
+      this.input.setFocus().then();
+    }, 100)
   }
   handleError(error: HttpErrorResponse): void {
     console.log(error);
@@ -139,6 +153,21 @@ export class MediaDataComponent implements OnInit {
       is_working: newMedia.is_working
     });
   }
+  clearPage() {
+    this.resetForm();
+    setTimeout(() => {
+      this.input_title.nativeElement.setFocus().then();
+    }, 50)
+  }
+  back() {
+    this.router.navigateByUrl('/media').then();
+  }
+  backToBarcode() {
+    this.entered_barcode = false;
+    setTimeout(() => {
+      this.input.setFocus().then();
+    }, 100)
+  }
   ionViewWillEnter() {
     this.lotService.getLots().subscribe(entries => {
       this.lots = entries;
@@ -146,9 +175,18 @@ export class MediaDataComponent implements OnInit {
     this.mediaService.getParents().subscribe(media_entries => {
       this.parents = media_entries;
     })
+    setTimeout(() => {
+      this.input.setFocus().then();
+    }, 50)
   }
   ionViewWillLeave() {
     this.resetForm();
     this.entered_barcode = false;
+  }
+
+  handleKeyUp(event: KeyboardEvent) {
+    if (event.key === "Enter") {
+      this.findBarcode();
+    }
   }
 }

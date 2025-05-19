@@ -1,0 +1,45 @@
+mat-card {
+  display: flex;
+  padding: 20px;
+}
+ion-toolbar {
+  margin-bottom: 1em;
+  padding-right: 2em;
+}
+div {
+  border: 1px solid black;
+  margin-right: 5em;
+}
+/*ion-button {
+  border-radius: 30px;
+}*/
+ion-input, ion-textarea {
+  width: 30em;
+  margin-left: 1.05em;
+}
+h1 {
+  padding-top: 0.3%;
+  font-size: 2em;
+}
+.top {
+  margin-top: 1.05em;
+  margin-bottom: 6em;
+}
+.bottom {
+  margin-bottom: 6em;
+}
+.bottom-right {
+  margin-bottom: 6em;
+  padding-left: 10em;
+}
+.top-right {
+  margin-top: 1.05em;
+  margin-bottom: 6em;
+  margin-left: 10em;
+}
+.adjacent {
+  padding-right: 1em;
+}
+.far {
+  padding-right: 2em;
+}

@@ -8,6 +8,10 @@ export class Lot {
               public cost: string = ''
   ) {
   }
+  public static convertToDate(date: any): string {
+    let dateObj = new Date(date);
+    return dateObj.toLocaleDateString();
+  }
 
   public static assign(l: Lot | any) {
     const newObj = Object.assign(new Lot(), l);

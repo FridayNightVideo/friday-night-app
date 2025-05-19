@@ -11,7 +11,7 @@ import {LotDataComponent} from '../../pages/lot/lot-data/lot-data.component';
     selector: 'app-navbar',
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.scss'],
-  imports: [MatCardModule, MatToolbarModule, MatButton, IonRouterLink, RouterLink, IonToolbar]
+  imports: [MatCardModule, MatToolbarModule, MatButton, IonToolbar]
 })
 export class NavbarComponent {
 
@@ -21,27 +21,19 @@ export class NavbarComponent {
       this.router.navigateByUrl('/login').then();
   }
   add_media() {
-    if (this.router.url === '/media_entry') {
+    if (this.router.url === '/media') {
       location.reload();
     }
     else {
-      this.router.navigateByUrl('/media_entry').then();
+      this.router.navigateByUrl('/media').then();
     }
   }
   add_lot() {
-    if (this.router.url === '/lot_entry') {
+    if (this.router.url === '/lot') {
       location.reload();
     }
     else {
-      this.router.navigateByUrl('/lot_entry').then();
-    }
-  }
-  nav_dashboard() {
-    if (this.router.url === '/dashboard') {
-      location.reload();
-    }
-    else {
-      this.router.navigateByUrl('/dashboard').then();
+      this.router.navigateByUrl('/lot').then();
     }
   }
 }

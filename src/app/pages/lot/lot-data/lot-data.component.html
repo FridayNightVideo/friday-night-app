@@ -5,7 +5,13 @@
   <ion-header collapse="condense">
     <app-navbar></app-navbar>
   </ion-header>
-  <h1 class="ion-margin">Add New Lot</h1>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <h1 class="ion-margin">Add New Lot</h1>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
   <div class="ion-margin" [formGroup]="formGroup">
     <ion-grid>
       <ion-row>
@@ -22,8 +28,11 @@
       </ion-row>
     </ion-grid>
     <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button fill="solid" (click)="back()">Back</ion-button>
+      </ion-buttons>
       <ion-buttons slot="end">
-        <ion-button class="far" fill="solid" (click)="resetForm()">Clear</ion-button>
+        <ion-button class="far" fill="solid" (click)="clearPage()">Clear</ion-button>
         <ion-button class="adjacent" fill="solid" (click)="saveCurrent()" [disabled]="!validate()">Save</ion-button>
         <ion-button fill="solid" (click)="saveAndNew()" [disabled]="!validate()">Save and Add New</ion-button>
       </ion-buttons>

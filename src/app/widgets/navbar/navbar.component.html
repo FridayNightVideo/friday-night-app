@@ -1,12 +1,12 @@
 <ion-toolbar>
   <div class="nav-content-wrapper">
-    <div class="logo-wrapper" (click)="nav_dashboard()">
+    <div class="logo-wrapper" (click)="add_media()">
       <img src="assets/logo.svg" width="46" alt="Friday-Nights">
       <span>Friday-Nights</span>
     </div>
     @if (!(router.url === '/login')) {
-      <button mat-stroked-button (click)="add_lot()">Add Lot</button>
-      <button mat-stroked-button (click)="add_media()">Add Media</button>
+      <button mat-stroked-button (click)="add_media()">Library</button>
+      <button mat-stroked-button (click)="add_lot()">Lots</button>
       <button style="float:right;" mat-stroked-button (click)="logout()">Logout</button>
     }
   </div>

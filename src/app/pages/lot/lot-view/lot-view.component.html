@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <app-navbar></app-navbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <app-navbar></app-navbar>
+  </ion-header>
+  <h1 class="ion-margin">Lots</h1>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-searchbar (ionInput)="handleInput($event)"></ion-searchbar>
+      </ion-col>
+      <ion-col>
+        <ion-toolbar>
+          <ion-buttons slot="end">
+            <ion-button fill="solid" (click)="addLot()">Add</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="ion-margin">
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <h4>Title</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Description</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Aquisition Date</h4>
+        </ion-col>
+        <ion-col>
+          <h4>Cost</h4>
+        </ion-col>
+      </ion-row>
+      <ng-container *ngFor="let l of results">
+        <ion-row>
+          <ion-col><p>{{l.title}}</p></ion-col>
+          <ion-col><p>{{l.lot_description}}</p></ion-col>
+          <ion-col><p>{{Lot.convertToDate(l.aquisition_date)}}</p></ion-col>
+          <ion-col><p>{{l.cost}}</p></ion-col>
+        </ion-row>
+      </ng-container>
+    </ion-grid>
+  </div>
+</ion-content>

@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {
   IonButton, IonButtons,
   IonCol,
@@ -6,7 +6,7 @@ import {
   IonGrid,
   IonHeader,
   IonInput,
-  IonRow,
+  IonRow, IonSearchbar,
   IonTextarea, IonToolbar
 } from '@ionic/angular/standalone';
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
@@ -40,6 +40,7 @@ import {LotService} from '../../../services/lot.service';
 export class LotDataComponent implements OnInit {
   lot: Lot = new Lot();
   formGroup!: FormGroup;
+  @ViewChild(IonInput) input!: IonInput;
   constructor(private lotService: LotService, protected router: Router) {}
   ngOnInit() {
     this.initFormGroup();
@@ -74,15 +75,14 @@ export class LotDataComponent implements OnInit {
   }
   saveCurrent() {
     this.save();
-    this.router.navigateByUrl('/dashboard').then();
-    //this.router.navigateByUrl('/lot_entry').then();
+    this.router.navigateByUrl('/lot').then();
   }
   handleError(error: HttpErrorResponse): void {
     console.log(error);
   }
   saveAndNew() {
     this.save();
-    this.resetForm();
+    this.clearPage();
   }
   /*onSubmit() {
     this.lot_api.saveLot(this.formGroup).subscribe((response) => {console.log(response)});
@@ -100,10 +100,22 @@ export class LotDataComponent implements OnInit {
   validate(): boolean {
     return this.formGroup.valid;
   }
+  back() {
+    this.router.navigateByUrl('/lot').then();
+  }
+  clearPage() {
+    this.resetForm();
+    setTimeout(() => {
+      this.input.setFocus().then();
+    }, 50)
+  }
   /*ionViewWillLeave() {
     this.resetForm();
   }*/
   ionViewWillEnter() {
+    setTimeout(() => {
+      this.input.setFocus().then();
+    }, 50)
     this.resetForm();
   }
 }

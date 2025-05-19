@@ -5,21 +5,25 @@
   <ion-header collapse="condense">
     <app-navbar></app-navbar>
   </ion-header>
-  <h1 class="ion-margin">Add New Physical Media</h1>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <h1 class="ion-margin">Add New Physical Media</h1>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
   <div class="ion-margin" [formGroup]="formGroup">
     <ion-grid>
       <ion-row>
-        <ion-col><ion-input class="top" label="Barcode" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Barcode of media..." formControlName="barcode"></ion-input></ion-col>
-        @if (entered_barcode) {
-          <ion-col>
-            <ion-input class="top-right" label="Media Condition" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Condition of media..." formControlName="media_condition"></ion-input>
-          </ion-col>
-        }
+        <ion-col><ion-input class="top" label="Barcode" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)"></ion-input></ion-col>
       </ion-row>
       @if (entered_barcode) {
         <ion-row>
           <ion-col>
-            <ion-input class="bottom" label="Title" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Name of media..." formControlName="title"></ion-input>
+            <ion-input class="bottom" #title label="Title" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Name of media..." formControlName="title"></ion-input>
+          </ion-col>
+          <ion-col>
+            <ion-input class="top-right" label="Media Condition" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Condition of media..." formControlName="media_condition"></ion-input>
           </ion-col>
         </ion-row>
         <ion-row>
@@ -29,6 +33,9 @@
                 <ion-select-option value="{{p.title}}">{{p.title}}</ion-select-option>
               </ng-container>
             </ion-select>
+            <!--<app-object-select
+              label="Select Parent">
+            </app-object-select>-->
           </ion-col>
           <ion-col>
             <ion-input class="bottom-right" label="Ordinal" type="number" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Series Number Of Media..." formControlName="ordinal"></ion-input>
@@ -69,9 +76,19 @@
       }
     </ion-grid>
     <ion-toolbar>
+      @if (!entered_barcode) {
+        <ion-buttons slot="start">
+          <ion-button fill="solid" (click)="back()">Back</ion-button>
+        </ion-buttons>
+      }
+      @else {
+        <ion-buttons slot="start">
+          <ion-button fill="solid" (click)="backToBarcode()">Back</ion-button>
+        </ion-buttons>
+      }
       <ion-buttons slot="end">
         @if (entered_barcode) {
-          <ion-button class="far" fill="solid" (click)="resetForm()">Clear</ion-button>
+          <ion-button class="far" fill="solid" (click)="clearPage()">Clear</ion-button>
           <ion-button class="adjacent" fill="solid" (click)="saveCurrent()" [disabled]="!validate()">Save</ion-button>
           <ion-button fill="solid" (click)="saveAndNew()" [disabled]="!validate()">Save and Add New</ion-button>
         }

@@ -1,6 +1,7 @@
 mat-card {
   display: flex;
   padding: 20px;
+  width: 30%;
 }
 ion-toolbar {
   margin-bottom: 1em;
@@ -8,9 +9,27 @@ ion-toolbar {
   padding-left: 2em;
 }
 div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+textarea {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+mat-form-field {
+  min-width: 20em;
+}
+.descript {
+  min-height: 4.5em;
+}
+.middle {
+  padding-top: 1em;
+}
+/*div {
   border: 1px solid black;
   margin-right: 5em;
-}
+}*/
 /*ion-button {
   border-radius: 30px;
 }*/
@@ -18,13 +37,11 @@ ion-input, ion-textarea {
   width: 30em;
   margin-left: 1.05em;
 }
-h1 {
-  padding-top: 0.3%;
-  font-size: 2em;
+h2 {
+  padding-right: 1em;
 }
 .top {
-  margin-top: 1.05em;
-  margin-bottom: 6em;
+  margin-top: 1em;
 }
 .bottom {
   margin-bottom: 6em;
@@ -44,3 +61,21 @@ h1 {
 .far {
   padding-right: 2em;
 }
+.flex-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: 9px;
+  flex-direction: row;
+  padding-top: 2em;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+.back {
+  height: 2em;
+  width: 7em;
+}
+

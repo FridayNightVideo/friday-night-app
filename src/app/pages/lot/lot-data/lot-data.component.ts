@@ -1,22 +1,29 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {
-  IonButton, IonButtons,
-  IonCol,
   IonContent,
-  IonGrid,
   IonHeader,
-  IonInput,
-  IonRow, IonSearchbar,
-  IonTextarea, IonToolbar
 } from '@ionic/angular/standalone';
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {validCost} from '../../../services/validator.service';
-//import {LotService} from '../services/lot-service.service';
 import {Router} from '@angular/router';
 import {Lot} from '../../../models/lot.model';
 import {HttpErrorResponse} from '@angular/common/http';
 import {LotService} from '../../../services/lot.service';
+import {ValidationError} from '../../../models/validation-error.model';
+import {MatInput} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {NgIf} from '@angular/common';
+import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
+import {MatIcon} from '@angular/material/icon';
+import {MatButton, MatFabButton, MatIconButton} from '@angular/material/button';
+import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
+import {min} from 'rxjs';
+import {MAT_DATE_LOCALE} from '@angular/material/core';
+import {Calendar} from 'primeng/calendar';
+import {DatePicker} from 'primeng/datepicker';
+import {FloatLabel} from 'primeng/floatlabel';
+import {provideAnimations} from '@angular/platform-browser/animations';
 
 @Component({
   selector: 'app-lot-data',
@@ -25,22 +32,42 @@ import {LotService} from '../../../services/lot.service';
   imports: [
     IonContent,
     IonHeader,
-    IonInput,
     NavbarComponent,
-    IonGrid,
-    IonRow,
-    IonCol,
-    IonTextarea,
-    IonButton,
-    IonButtons,
-    IonToolbar,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInput,
+    NgIf,
+    MatCard,
+    MatCardContent,
+    MatCardHeader,
+    MatIcon,
+    MatIconButton,
+    MatDatepickerInput,
+    MatDatepickerToggle,
+    MatDatepicker,
+    MatButton,
+    MatFabButton,
+    Calendar,
+    DatePicker,
+    FloatLabel
+  ],
+  providers: [
+    {provide: MAT_DATE_LOCALE, useValue: 'en-GB'},
   ]
 })
 export class LotDataComponent implements OnInit {
   lot: Lot = new Lot();
   formGroup!: FormGroup;
-  @ViewChild(IonInput) input!: IonInput;
+  // formGroup2: FormGroup = new FormGroup<any>({
+  //   date: new FormControl(null)
+  // })
+  date: Date = new Date();
+  protected readonly minDate: Date = new Date(1500, 0, 1);
+  protected readonly maxDate: Date = new Date(this.date.getFullYear()+1, this.date.getMonth(), this.date.getDate());
+  error: any;
+  fieldErrors: { [field: string]: string } = {};
+  @ViewChild('input') input!: ElementRef<HTMLInputElement>;
+  //@ViewChild(IonInput) input!: IonInput;
   constructor(private lotService: LotService, protected router: Router) {}
   ngOnInit() {
     this.initFormGroup();
@@ -60,8 +87,13 @@ export class LotDataComponent implements OnInit {
     cost: new FormControl('', [Validators.required, validCost()]),
     aquisition_date: new FormControl('', [Validators.required])
   })*/
-  customCounterFormatter(inputLength: number, maxLength: number) {
-    return `${maxLength - inputLength} characters remaining`;
+  customCounterFormatter(input: string, maxLength: number) {
+    if (input == null) {
+      return `${1000} characters remaining`;
+    }
+    else {
+      return `${maxLength - input.length} characters remaining`;
+    }
   }
   save() {
     if (!this.validate()) {
@@ -77,8 +109,29 @@ export class LotDataComponent implements OnInit {
     this.save();
     this.router.navigateByUrl('/lot').then();
   }
+  // handleError(error: HttpErrorResponse): void {
+  //   console.log(error);
+  // }
   handleError(error: HttpErrorResponse): void {
-    console.log(error);
+    let ve: ValidationError = error.error;
+    if (!ve?.message) {
+      this.error = `Error saving data (${error.status})`;
+      return;
+    }
+
+    this.error = ve.message;
+
+    let keys = Object.keys(ve.validation_errors);
+    if (!keys) return;
+
+    this.error += '. ' + Object.keys(ve.validation_errors).map(k => `${k}: ${ve.validation_errors[k]}`).join(',');
+
+    for (let k of keys) {
+      let fc = this.formGroup.get(k);
+      if (!fc) continue;
+      fc.setErrors({'invalid': ve.validation_errors[k].join(',')});
+      this.fieldErrors[k] = ve.validation_errors[k].join(',');
+    }
   }
   saveAndNew() {
     this.save();
@@ -104,9 +157,10 @@ export class LotDataComponent implements OnInit {
     this.router.navigateByUrl('/lot').then();
   }
   clearPage() {
+    console.log(this.formGroup.get('aquisition_date')?.value);
     this.resetForm();
     setTimeout(() => {
-      this.input.setFocus().then();
+      this.input.nativeElement.focus();
     }, 50)
   }
   /*ionViewWillLeave() {
@@ -114,8 +168,10 @@ export class LotDataComponent implements OnInit {
   }*/
   ionViewWillEnter() {
     setTimeout(() => {
-      this.input.setFocus().then();
+      this.input.nativeElement.focus();
     }, 50)
     this.resetForm();
   }
+
+  protected readonly min = min;
 }

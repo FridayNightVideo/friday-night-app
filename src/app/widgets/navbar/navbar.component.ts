@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
+import {Router} from '@angular/router';
 import {AuthenticationService, User} from '@devfu/common';
 import {MatCardModule} from '@angular/material/card';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatButton} from '@angular/material/button';
-import {IonHeader, IonRouterLink, IonToolbar} from '@ionic/angular/standalone';
-import {LotDataComponent} from '../../pages/lot/lot-data/lot-data.component';
+import {IonToolbar} from '@ionic/angular/standalone';
 
 @Component({
     selector: 'app-navbar',

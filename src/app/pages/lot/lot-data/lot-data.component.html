@@ -1,42 +1,100 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" xmlns="http://www.w3.org/1999/html">
   <app-navbar></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <app-navbar></app-navbar>
   </ion-header>
-  <ion-grid>
-    <ion-row>
-      <ion-col>
-        <h1 class="ion-margin">Add New Lot</h1>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
-  <div class="ion-margin" [formGroup]="formGroup">
-    <ion-grid>
-      <ion-row>
-        <ion-col><ion-input class="top" label="Title" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Name of content..." formControlName="title"></ion-input></ion-col>
-        <ion-col>
-          <ion-input class="top-right" label="Aquisition Date" label-placement="floating" type="date" [clearInput]="true" fill="outline" placeholder="Select Date..." formControlName="aquisition_date"></ion-input>
-        </ion-col>
-      </ion-row>
-      <ion-row>
-        <ion-col><ion-textarea class="bottom" label="Description" label-placement="floating" [counter]="true" maxlength="1000" [counterFormatter]="customCounterFormatter" fill="outline" placeholder="Description of lot..." [autoGrow]="true" formControlName="lot_description"></ion-textarea></ion-col>
-      </ion-row>
-      <ion-row>
-        <ion-col><ion-input class="bottom" label="Cost" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Cost of lot..." formControlName="cost"></ion-input></ion-col>
-      </ion-row>
-    </ion-grid>
-    <ion-toolbar>
-      <ion-buttons slot="start">
-        <ion-button fill="solid" (click)="back()">Back</ion-button>
-      </ion-buttons>
-      <ion-buttons slot="end">
-        <ion-button class="far" fill="solid" (click)="clearPage()">Clear</ion-button>
-        <ion-button class="adjacent" fill="solid" (click)="saveCurrent()" [disabled]="!validate()">Save</ion-button>
-        <ion-button fill="solid" (click)="saveAndNew()" [disabled]="!validate()">Save and Add New</ion-button>
-      </ion-buttons>
-    </ion-toolbar>
-  </div>
+<!--  <div [formGroup]="formGroup2">-->
+<!--  <p-floatlabel>-->
+<!--    <p-datePicker formControlName="date"-->
+<!--                  dateFormat="dd.mm.yy" [showIcon]="true"></p-datePicker>-->
+<!--    <label>Over Label</label>-->
+<!--  </p-floatlabel>-->
+<!--  </div>-->
+  <mat-card class="ion-margin">
+    <mat-card-header>
+      <div class="toolbar">
+        <h2>Add New Lot</h2>
+        <button mat-fab extended class="back" (click)="back()">
+          <mat-icon>arrow_back</mat-icon>
+          Back
+        </button>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="top" [formGroup]="formGroup">
+        <mat-form-field appearance="outline">
+          <mat-label>Title</mat-label>
+          <input #input matInput placeholder="Name of content..." formControlName="title">
+          <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!formGroup.get('title')?.value" (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
+            <mat-icon>close</mat-icon>
+          </button>
+          <mat-error *ngIf="fieldErrors['title']">{{ fieldErrors['title'] }}</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea matInput class="descript" maxlength="1000" placeholder="Description of lot..." formControlName="lot_description"></textarea>
+          <mat-hint align="end">{{customCounterFormatter(formGroup.get('lot_description')?.value, 1000)}}</mat-hint>
+          <mat-error *ngIf="fieldErrors['lot_description']">{{ fieldErrors['lot_description'] }}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="middle" appearance="outline">
+          <mat-label>Cost</mat-label>
+          <input matInput placeholder="Cost of lot..." formControlName="cost">
+          <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!formGroup.get('cost')?.value" (click)="formGroup.get('cost')?.setValue('')" aria-label="Clear">
+            <mat-icon>close</mat-icon>
+          </button>
+          <mat-error *ngIf="fieldErrors['cost']">{{ fieldErrors['cost'] }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="example-full-width">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" [min]="minDate" [max]="maxDate" placeholder="Select Date..." formControlName="aquisition_date">
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="flex-container">
+        <button mat-stroked-button (click)="clearPage()">Clear</button>
+        <button [disabled]="!validate()" mat-flat-button color="primary" (click)="saveCurrent()">Save</button>
+        <button [disabled]="!validate()" mat-flat-button color="primary" (click)="saveAndNew()">Save and Add New</button>
+      </div>
+<!--      <ion-button class="far" fill="solid" (click)="clearPage()">Clear</ion-button>-->
+      <!--        <ion-button class="adjacent" fill="solid" (click)="saveCurrent()" [disabled]="!validate()">Save</ion-button>-->
+      <!--        <ion-button fill="solid" (click)="saveAndNew()" [disabled]="!validate()">Save and Add New</ion-button>-->
+    </mat-card-content>
+  <!--  <ion-grid>-->
+  <!--    <ion-row>-->
+  <!--      <ion-col>-->
+  <!--        <h1 class="ion-margin">Add New Lot</h1>-->
+  <!--      </ion-col>-->
+  <!--    </ion-row>-->
+  <!--  </ion-grid>-->
+  <!--    <ion-grid>-->
+  <!--      <ion-row>-->
+  <!--        <ion-col><ion-input class="top" label="Title" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Name of content..." formControlName="title"></ion-input></ion-col>-->
+  <!--        <ion-col>-->
+  <!--          <ion-input class="top-right" label="Aquisition Date" label-placement="floating" type="date" [clearInput]="true" fill="outline" placeholder="Select Date..." formControlName="aquisition_date"></ion-input>-->
+  <!--        </ion-col>-->
+  <!--      </ion-row>-->
+  <!--      <ion-row>-->
+  <!--        <ion-col><ion-textarea class="bottom" label="Description" label-placement="floating" [counter]="true" maxlength="1000" [counterFormatter]="customCounterFormatter" fill="outline" placeholder="Description of lot..." [autoGrow]="true" formControlName="lot_description"></ion-textarea></ion-col>-->
+  <!--      </ion-row>-->
+  <!--      <ion-row>-->
+  <!--        <ion-col><ion-input class="bottom" label="Cost" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Cost of lot..." formControlName="cost"></ion-input></ion-col>-->
+  <!--      </ion-row>-->
+  <!--    </ion-grid>-->
+  <!--    <ion-toolbar>-->
+  <!--      <ion-buttons slot="start">-->
+  <!--        <ion-button fill="solid" (click)="back()">Back</ion-button>-->
+  <!--      </ion-buttons>-->
+  <!--      <ion-buttons slot="end">-->
+  <!--        <ion-button class="far" fill="solid" (click)="clearPage()">Clear</ion-button>-->
+  <!--        <ion-button class="adjacent" fill="solid" (click)="saveCurrent()" [disabled]="!validate()">Save</ion-button>-->
+  <!--        <ion-button fill="solid" (click)="saveAndNew()" [disabled]="!validate()">Save and Add New</ion-button>-->
+  <!--      </ion-buttons>-->
+  <!--    </ion-toolbar>-->
+  </mat-card>
 
 </ion-content>

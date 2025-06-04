@@ -52,14 +52,27 @@ export function validCost() : ValidatorFn {
   }
 }
 
-export function validMediaType(): ValidatorFn {
-  return (control: AbstractControl) : ValidationErrors | null => {
-    let type:string = control.value;
-    type = type.trim();
-    const REQUIRED_TYPES:string[] = ['UHD', 'BD', 'DVD', 'COLLECTION', 'CASE']
-    if (!(type.toUpperCase() in REQUIRED_TYPES)) {
-      return ({validMediaType: true});
-    }
-    return null;
-  }
-}
+// export function validOrdinal() : ValidatorFn {
+//   return (control:AbstractControl) : ValidationErrors | null => {
+//     console.log(typeof control.value);
+//     console.log(control.value);
+//     if (typeof control.value === 'object' && control.value != '') {
+//       return ({validOrdinal: true});
+//     }
+//     else {
+//       return null;
+//     }
+//   }
+// }
+
+// export function validMediaType(): ValidatorFn {
+//   return (control: AbstractControl) : ValidationErrors | null => {
+//     let type:string = control.value;
+//     type = type.trim();
+//     const REQUIRED_TYPES:string[] = ['UHD', 'BD', 'DVD', 'COLLECTION', 'CASE']
+//     if (!(type.toUpperCase() in REQUIRED_TYPES)) {
+//       return ({validMediaType: true});
+//     }
+//     return null;
+//   }
+// }

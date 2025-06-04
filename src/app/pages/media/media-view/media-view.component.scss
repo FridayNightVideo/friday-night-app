@@ -6,10 +6,10 @@ ion-toolbar {
   margin-bottom: 1em;
   padding-right: 2em;
 }
-div {
-  border: 1px solid black;
-  margin-right: 5em;
-}
+//div {
+//  border: 1px solid black;
+//  margin-right: 5em;
+//}
 .checkbox-right {
   border: 0;
   margin-right: 0;
@@ -54,4 +54,26 @@ h1 {
 }
 .far {
   padding-right: 2em;
+}
+.flex-container {
+  display: flex;
+  align-items: center;
+  margin-left: 9px;
+}
+/*ion-searchbar {
+  width: 25%;
+}*/
+//mat-header-cell, mat-cell {
+//max-width: 10%;
+//}
+.view {
+  position: relative;
+  //width: 37%;
+  min-height: 40%;
+  max-height: 80%;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+.add {
+  padding-right: 20px;
 }

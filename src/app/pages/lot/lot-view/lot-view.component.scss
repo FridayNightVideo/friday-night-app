@@ -6,10 +6,10 @@ ion-toolbar {
   margin-bottom: 1em;
   padding-right: 2em;
 }
-div {
+/*div {
   border: 1px solid black;
   margin-right: 5em;
-}
+}*/
 /*ion-button {
   border-radius: 30px;
 }*/
@@ -43,3 +43,44 @@ h1 {
 .far {
   padding-right: 2em;
 }
+.flex-container {
+  display: flex;
+  align-items: center;
+  margin-left: 9px;
+}
+/*ion-searchbar {
+  width: 25%;
+}*/
+//mat-header-cell, mat-cell {
+  //max-width: 10%;
+//}
+.view {
+  position: relative;
+  width: 37%;
+  min-height: 40%;
+  max-height: 80%;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+.add {
+  padding-right: 20px;
+}
+/*table {
+  width: 100%;
+}
+.mat-column-title {
+  border: 1px solid currentColor;
+  width: 2.5%;
+}
+.mat-column-cost {
+  border: 1px solid currentColor;
+  width: 2.5%;
+}
+.mat-column-acquisition_date {
+  border: 1px solid currentColor;
+  width: 1.5%;
+}
+.mat-column-description {
+  border: 1px solid currentColor;
+  width: 9%;
+}*/

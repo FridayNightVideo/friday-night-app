@@ -1,13 +1,7 @@
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {
-  IonButton,
-  IonButtons,
-  IonCol,
   IonContent,
-  IonGrid,
   IonHeader,
-  IonInput, IonLabel, IonRadio, IonRadioGroup,
-  IonRow, IonSelect, IonSelectOption, IonToolbar
 } from '@ionic/angular/standalone';
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
@@ -17,8 +11,17 @@ import {Router} from '@angular/router';
 import {Lot} from '../../../models/lot.model';
 import {MediaService} from '../../../services/media.service';
 import {LotService} from '../../../services/lot.service';
-import {NgForOf} from '@angular/common';
+import {NgIf} from '@angular/common';
 import {ObjectSelectComponent} from '../../../widgets/object-select/object-select.component';
+import {MatButton, MatFabButton, MatIconButton} from '@angular/material/button';
+import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
+import {MatError, MatFormField, MatSuffix} from '@angular/material/form-field';
+import {MatIcon} from '@angular/material/icon';
+import {MatInput, MatLabel} from '@angular/material/input';
+import {ValidationError} from '../../../models/validation-error.model';
+import {MatSelectModule} from '@angular/material/select';
+import {MatSlideToggle} from '@angular/material/slide-toggle';
+import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
 
 @Component({
   selector: 'app-media-data',
@@ -27,41 +30,53 @@ import {ObjectSelectComponent} from '../../../widgets/object-select/object-selec
   imports: [
     IonContent,
     IonHeader,
-    IonInput,
     NavbarComponent,
-    IonButton,
-    IonButtons,
-    IonCol,
-    IonGrid,
-    IonRow,
-    IonToolbar,
     ReactiveFormsModule,
-    IonSelect,
-    IonSelectOption,
-    IonLabel,
-    IonRadioGroup,
-    IonRadio,
-    NgForOf,
-    ObjectSelectComponent
+    MatButton,
+    MatCard,
+    MatCardContent,
+    MatCardHeader,
+    MatError,
+    MatFabButton,
+    MatFormField,
+    MatIcon,
+    MatIconButton,
+    MatInput,
+    MatLabel,
+    MatSuffix,
+    NgIf,
+    MatSelectModule,
+    MatRadioGroup,
+    MatRadioButton,
+    ObjectSelectComponent,
   ]
 })
 export class MediaDataComponent implements OnInit {
   media: Media = new Media();
   formGroup!: FormGroup;
-  lots: Lot[] = [];
-  parents: Media[] = [];
+  // lots: Lot[] = [];
+  // parents: Media[] = [];
+  media_types: string[] = ['UHD', 'BD', 'DVD', 'Collection', 'Case'];
   entered_barcode: boolean = false;
-  @ViewChild(IonInput) input!: IonInput;
-  @ViewChild('title', { read: ElementRef<IonInput>}) input_title!: ElementRef<IonInput>;
+  // @ViewChild(IonInput) input!: IonInput;
+  // @ViewChild('title', { read: ElementRef<IonInput>}) input_title!: ElementRef<IonInput>;
+  error: any;
+  fieldErrors: { [field: string]: string } = {};
+  //@ViewChild('input') input!: ElementRef<HTMLInputElement>;
+  // @ViewChild(ObjectSelectComponent) input!: ObjectSelectComponent;
+  @ViewChild('barcode') input_barcode!: ObjectSelectComponent;
+  @ViewChild('parent') input_parent!: ObjectSelectComponent;
+  @ViewChild('lot') input_lot!: ObjectSelectComponent;
+  @ViewChild('title') input_title!: ElementRef<HTMLInputElement>;
   constructor(private mediaService: MediaService, private lotService: LotService, private router: Router) { }
   ngOnInit() {
     this.initFormGroup();
-    this.lotService.getLots().subscribe(entries => {
-      this.lots = entries;
-    })
-    this.mediaService.getParents().subscribe(media_entries => {
-      this.parents = media_entries;
-    })
+    // this.lotService.getLots().subscribe(entries => {
+    //   this.lots = entries;
+    // })
+    // this.mediaService.getParents().subscribe(media_entries => {
+    //   this.parents = media_entries;
+    // })
   }
   initFormGroup() {
     let newMedia = new Media();
@@ -89,6 +104,11 @@ export class MediaDataComponent implements OnInit {
       quantity: m.quantity,
       is_working: m.is_working
     });
+    this.input_barcode.setInputs(m.barcode);
+    if (this.entered_barcode) {
+      this.input_parent.setInputs(m.parent);
+      this.input_lot.setInputs(m.lot);
+    }
   }
   findBarcode() {
     if (this.formGroup.controls['barcode'].value === '') {
@@ -102,13 +122,14 @@ export class MediaDataComponent implements OnInit {
     }
     this.entered_barcode = true;
     setTimeout(() => {
-      this.input_title.nativeElement.setFocus().then();
+      this.input_title.nativeElement.focus();
     }, 50)
   }
   save() {
     if (!this.validate()) {
       return;
     }
+
     this.media = Media.assign(this.formGroup.value);
     let handleResult = {
       error: (e: HttpErrorResponse) => this.handleError(e)
@@ -123,18 +144,36 @@ export class MediaDataComponent implements OnInit {
     this.save();
     this.resetForm();
     this.entered_barcode = false;
-    this.lotService.getLots().subscribe(entries => {
-      this.lots = entries;
-    })
-    this.mediaService.getParents().subscribe(media_entries => {
-      this.parents = media_entries;
-    })
+    // this.lotService.getLots().subscribe(entries => {
+    //   this.lots = entries;
+    // })
+    // this.mediaService.getParents().subscribe(media_entries => {
+    //   this.parents = media_entries;
+    // })
     setTimeout(() => {
-      this.input.setFocus().then();
+      this.input_barcode.focus();
     }, 100)
   }
   handleError(error: HttpErrorResponse): void {
-    console.log(error);
+    let ve: ValidationError = error.error;
+    if (!ve?.message) {
+      this.error = `Error saving data (${error.status})`;
+      return;
+    }
+
+    this.error = ve.message;
+
+    let keys = Object.keys(ve.validation_errors);
+    if (!keys) return;
+
+    this.error += '. ' + Object.keys(ve.validation_errors).map(k => `${k}: ${ve.validation_errors[k]}`).join(',');
+
+    for (let k of keys) {
+      let fc = this.formGroup.get(k);
+      if (!fc) continue;
+      fc.setErrors({'invalid': ve.validation_errors[k].join(',')});
+      this.fieldErrors[k] = ve.validation_errors[k].join(',');
+    }
   }
   validate(): boolean {
     return this.formGroup.valid;
@@ -152,11 +191,16 @@ export class MediaDataComponent implements OnInit {
       quantity: newMedia.quantity,
       is_working: newMedia.is_working
     });
+    this.input_barcode.setInputs(newMedia.barcode);
+    if (this.entered_barcode) {
+      this.input_parent.setInputs(newMedia.parent);
+      this.input_lot.setInputs(newMedia.lot);
+    }
   }
   clearPage() {
     this.resetForm();
     setTimeout(() => {
-      this.input_title.nativeElement.setFocus().then();
+      this.input_title.nativeElement.focus();
     }, 50)
   }
   back() {
@@ -165,28 +209,70 @@ export class MediaDataComponent implements OnInit {
   backToBarcode() {
     this.entered_barcode = false;
     setTimeout(() => {
-      this.input.setFocus().then();
+      this.input_barcode.focus();
     }, 100)
   }
+  // uncheckT() {
+  //   if (this.formGroup.controls['is_working'].value === 'true') {
+  //     this.formGroup.controls['is_working'].setValue('');
+  //   }
+  // }
+  // uncheckF() {
+  //   if (this.formGroup.controls['is_working'].value === 'false') {
+  //     this.formGroup.controls['is_working'].setValue('');
+  //   }
+  // }
   ionViewWillEnter() {
-    this.lotService.getLots().subscribe(entries => {
-      this.lots = entries;
-    })
-    this.mediaService.getParents().subscribe(media_entries => {
-      this.parents = media_entries;
-    })
+    // this.lotService.getLots().subscribe(entries => {
+    //   this.lots = entries;
+    // })
+    // this.mediaService.getParents().subscribe(media_entries => {
+    //   this.parents = media_entries;
+    // })
     setTimeout(() => {
-      this.input.setFocus().then();
+      this.input_barcode.focus();
     }, 50)
   }
   ionViewWillLeave() {
     this.resetForm();
     this.entered_barcode = false;
   }
+  // ionViewWillEnter() {
+  //
+  // }
 
   handleKeyUp(event: KeyboardEvent) {
     if (event.key === "Enter") {
       this.findBarcode();
+    }
+  }
+  // handleEnterRadioSelectT(event: KeyboardEvent) {
+  //   if (event.key === "Enter") {
+  //     this.uncheckT();
+  //   }
+  // }
+  // handleEnterRadioSelectF(event: KeyboardEvent) {
+  //   if (event.key === "Enter") {
+  //     this.uncheckF();
+  //   }
+  // }
+  handleKeyDown(event: KeyboardEvent) {
+    let allowed_press = ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight"];
+    if (allowed_press.includes(event.key)) {
+      return true;
+    }
+    else {
+      return /^[0-9]*$/.test(event.key);
+    }
+  }
+
+  // handleChange(event: Event) {
+  //   console.log(event);
+  // }
+
+  setBarcode(barcode: string) {
+    if (barcode) {
+      this.formGroup.controls['barcode'].setValue(barcode);
     }
   }
 }

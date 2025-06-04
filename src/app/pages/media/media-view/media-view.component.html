@@ -5,65 +5,126 @@
   <ion-header collapse="condense">
     <app-navbar></app-navbar>
   </ion-header>
-  <h1 class="ion-margin">Library</h1>
-  <ion-grid>
-    <ion-row>
-      <ion-col>
-        <ion-searchbar (ionInput)="handleInput($event)"></ion-searchbar>
-      </ion-col>
-      <ion-col>
-        <ion-toolbar>
-          <ion-buttons slot="end">
-            <ion-button fill="solid" (click)="addMedia()">Add</ion-button>
-          </ion-buttons>
-        </ion-toolbar>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
-  <div class="ion-margin">
-    <ion-grid>
-      <ion-row>
-        <ion-col>
-          <h4>Title</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Media Type</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Parent</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Lot</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Barcode</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Ordinal</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Quantity</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Media Condition</h4>
-        </ion-col>
-        <ion-col>
-          <h4>Working</h4>
-        </ion-col>
-      </ion-row>
-      <ng-container *ngFor="let m of results">
-        <ion-row>
-          <ion-col><p>{{m.title}}</p></ion-col>
-          <ion-col><p>{{m.media_type}}</p></ion-col>
-          <ion-col><p>{{m.parent}}</p></ion-col>
-          <ion-col><p>{{m.lot}}</p></ion-col>
-          <ion-col><p>{{m.barcode}}</p></ion-col>
-          <ion-col><p>{{m.ordinal}}</p></ion-col>
-          <ion-col><p>{{m.quantity}}</p></ion-col>
-          <ion-col><p>{{m.media_condition}}</p></ion-col>
-          <ion-col><p>{{Media.convertToBool(m.is_working)}}</p></ion-col>
-        </ion-row>
-      </ng-container>
-    </ion-grid>
+  <h2 class="ion-margin">Library</h2>
+  <div class="flex-container ion-margin">
+    <!--    <ion-searchbar (ionInput)="handleInput($event)"></ion-searchbar>-->
+    <div class="flex-container table-search add">
+      <mat-form-field appearance="outline" color="accent" style="margin-bottom: -1em; min-width: 20em">
+        <input #searchbar matInput placeholder="Search" [formControl]="searchControl">
+        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">
+          <mat-icon>close</mat-icon>
+        </button>
+        <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>
+      </mat-form-field>
+    </div>
+    <button mat-flat-button (click)="addMedia()"><mat-icon>add</mat-icon><span>Add</span></button>
   </div>
+  <div class="view ion-margin">
+    <mat-table [dataSource]="dataSource">
+      <ng-container class="one" matColumnDef="title">
+        <mat-header-cell *matHeaderCellDef> Title </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.title}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="media_type">
+        <mat-header-cell *matHeaderCellDef> Media Type </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.media_type}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="parent">
+        <mat-header-cell *matHeaderCellDef> Parent </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.parent}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="lot">
+        <mat-header-cell *matHeaderCellDef> Lot </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.lot}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="barcode">
+        <mat-header-cell *matHeaderCellDef> Barcode </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.barcode}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="ordinal">
+        <mat-header-cell *matHeaderCellDef> Ordinal </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.ordinal}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="quantity">
+        <mat-header-cell *matHeaderCellDef> Quantity </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.quantity}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="media_condition">
+        <mat-header-cell *matHeaderCellDef> Media Condition </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.media_condition}} </mat-cell>
+      </ng-container>
+      <ng-container matColumnDef="working">
+        <mat-header-cell *matHeaderCellDef> Working </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{Media.convertToBool(element.is_working)}} </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      <div *matNoDataRow class="no-data">
+        {{ media.length ? "No results matching '" + searchControl.value + "'" :
+        "No Lots Defined, Click 'Create Media' create one" }}
+      </div>
+    </mat-table>
+    <mat-paginator length="{{dataSource ? dataSource.data.length : 0}}" [pageSize]="10" [pageSizeOptions]="[10, 25, 50]"></mat-paginator>
+  </div>
+<!--  <h1 class="ion-margin">Library</h1>-->
+<!--  <ion-grid>-->
+<!--    <ion-row>-->
+<!--      <ion-col>-->
+<!--        <ion-searchbar (ionInput)="handleInput($event)"></ion-searchbar>-->
+<!--      </ion-col>-->
+<!--      <ion-col>-->
+<!--        <ion-toolbar>-->
+<!--          <ion-buttons slot="end">-->
+<!--            <ion-button fill="solid" (click)="addMedia()">Add</ion-button>-->
+<!--          </ion-buttons>-->
+<!--        </ion-toolbar>-->
+<!--      </ion-col>-->
+<!--    </ion-row>-->
+<!--  </ion-grid>-->
+<!--  <div class="ion-margin">-->
+<!--    <ion-grid>-->
+<!--      <ion-row>-->
+<!--        <ion-col>-->
+<!--          <h4>Title</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Media Type</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Parent</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Lot</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Barcode</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Ordinal</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Quantity</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Media Condition</h4>-->
+<!--        </ion-col>-->
+<!--        <ion-col>-->
+<!--          <h4>Working</h4>-->
+<!--        </ion-col>-->
+<!--      </ion-row>-->
+<!--      <ng-container *ngFor="let m of results">-->
+<!--        <ion-row>-->
+<!--          <ion-col><p>{{m.title}}</p></ion-col>-->
+<!--          <ion-col><p>{{m.media_type}}</p></ion-col>-->
+<!--          <ion-col><p>{{m.parent}}</p></ion-col>-->
+<!--          <ion-col><p>{{m.lot}}</p></ion-col>-->
+<!--          <ion-col><p>{{m.barcode}}</p></ion-col>-->
+<!--          <ion-col><p>{{m.ordinal}}</p></ion-col>-->
+<!--          <ion-col><p>{{m.quantity}}</p></ion-col>-->
+<!--          <ion-col><p>{{m.media_condition}}</p></ion-col>-->
+<!--          <ion-col><p>{{Media.convertToBool(m.is_working)}}</p></ion-col>-->
+<!--        </ion-row>-->
+<!--      </ng-container>-->
+<!--    </ion-grid>-->
+<!--  </div>-->
 </ion-content>

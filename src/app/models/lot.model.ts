@@ -10,10 +10,11 @@ export class Lot {
   }
   public static convertToDate(date: any): string {
     let dateObj = new Date(date);
-    return dateObj.toLocaleDateString();
+    return dateObj.toLocaleDateString('en-GB');
   }
 
   public static assign(l: Lot | any) {
+    l.aquisition_date.setHours(11);
     const newObj = Object.assign(new Lot(), l);
 
     return newObj;

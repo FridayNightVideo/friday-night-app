@@ -1,6 +1,6 @@
 <mat-form-field appearance="outline" class="filter-container">
     <mat-label>{{label}}</mat-label>
-    <input type="text"
+    <input #input type="text"
            matInput
            [formControl]="formControl"
            [matAutocomplete]="auto">
@@ -9,12 +9,14 @@
                     [value]="obj">
             {{ displayText(obj) }}
         </mat-option>
-        <mat-option [disabled]="true" *ngIf="formControl.value && shownObjects.length === 0">
+        @if (objectType !== 'barcode') {
+          <mat-option [disabled]="true" *ngIf="formControl.value && shownObjects.length === 0">
             No results for '{{ formControl.value }}'
-        </mat-option>
-        <mat-option [disabled]="true" *ngIf="selectObjects.length === 0">
+          </mat-option>
+          <mat-option [disabled]="true" *ngIf="selectObjects.length === 0">
             No {{ objectType }} entries available
-        </mat-option>
+          </mat-option>
+        }
     </mat-autocomplete>
     <mat-error *ngIf="error">{{ error }}</mat-error>
     <button matSuffix mat-icon-button (click)="formControl.setValue('')" [disabled]="!formControl.value">

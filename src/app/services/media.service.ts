@@ -24,4 +24,8 @@ export class MediaService extends CoreService {
   getParents(): Observable<Media[]> {
     return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(), this.options));
   }
+  getParentsWithBarcode(): Observable<Media[]> {
+    this.cache.invalidateCollection();
+    return this.cache.returnAll(this.http.get<Media[]>(this.buildEndpoint('media', 1, 'barcode'), this.options));
+  }
 }

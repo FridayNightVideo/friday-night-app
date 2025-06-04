@@ -1,13 +1,24 @@
-import {Component, CUSTOM_ELEMENTS_SCHEMA, EventEmitter, Input, OnInit, Output, Type} from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  SimpleChanges,
+  Type,
+  ViewChild
+} from '@angular/core';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {MultiService} from '../../services/multi.service';
 import {editComponentFactory} from '../../helpers/edit-component.factory';
 import {DialogService} from '@devfu/common';
 import {MatAutocomplete, MatAutocompleteTrigger, MatOption} from '@angular/material/autocomplete';
 import {MatIconButton} from '@angular/material/button';
-import {MatFormField, MatInput, MatSuffix} from '@angular/material/input';
+import {MatFormField, MatInput, MatSuffix, MatError, MatLabel} from '@angular/material/input';
 import {NgForOf, NgIf} from '@angular/common';
 import {MatIcon} from '@angular/material/icon';
+import {Media} from '../../models/media.model';
 
 
 @Component({
@@ -25,11 +36,12 @@ import {MatIcon} from '@angular/material/icon';
     MatIconButton,
     MatInput,
     NgIf,
-    NgForOf
+    NgForOf,
+    MatError,
+    MatLabel
   ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class ObjectSelectComponent implements OnInit{
+export class ObjectSelectComponent implements OnInit {
     @Input() value: number | string = '';
     @Output() valueChange = new EventEmitter<number>();
     @Input() object: any;
@@ -44,30 +56,32 @@ export class ObjectSelectComponent implements OnInit{
     @Input() enableNew: boolean = false;
 
     selectObjects: any[] = [];
-    shownObjects: any[] = [];
-    formControl: FormControl = new FormControl('')
+    shownObjects: any[] = [...this.selectObjects];
+    formControl: FormControl = new FormControl('');
+    @ViewChild('input') input!: ElementRef<HTMLInputElement>;
 
     constructor(protected multiService: MultiService, private dialogService: DialogService) {
-        this.formControl.valueChanges.subscribe( v => {
-            if (typeof v === 'string') {
-                this.updateFilter(v);
-            } else {
-                this.valueChange.emit(v?.id);
-                this.objectChange.emit(v);
-                this.object = v;
-            }
-        });
+        // this.formControl.valueChanges.subscribe( v => {
+        //     if (typeof v === 'string') {
+        //         this.updateFilter(v);
+        //     } else {
+        //         this.valueChange.emit(v?.id);
+        //         this.objectChange.emit(v);
+        //         this.object = v;
+        //     }
+        // });
     }
 
     ngOnInit() {
         this.multiService.get(this.objectType).subscribe( objects => {
             this.selectObjects = objects;
-            this.shownObjects = objects;
+            this.shownObjects = this.selectObjects;
             if (this.value) {
                 let o = objects.find((v,i,a) => { return v?.id === this.value});
                 this.formControl.setValue(o);
             }
         });
+        this.formControl.valueChanges.subscribe(value => this.processFormControlChanges(value));
     }
 
     displayText(obj: any): string {
@@ -98,18 +112,64 @@ export class ObjectSelectComponent implements OnInit{
         });
     }
 
-    private updateFilter(search: string = '') {
-        const filters = search.toLowerCase().split(' ');
-
-        this.shownObjects = this.selectObjects.filter(
-            o => {
-                for(let f of filters) {
-                    if (this.displayText(o).toLowerCase().indexOf(f) === -1) {
-                        return false
-                    }
-                }
-
-                return true;
-            })
+    processFormControlChanges(v: string | any) {
+      if (typeof v === 'string') {
+        this.updateFilter(v);
+        this.objectChange.emit(v);
+      }
+      if (typeof (v) === 'object') {
+        if (v) {
+          let new_v: string = v.title
+          if (this.objectType === 'barcode') {
+            new_v = v.barcode;
+          }
+          this.updateFilter(new_v);
+          this.objectChange.emit(new_v);
+        }
+      }
     }
+
+    private updateFilter(search: string) {
+      // if (!search) {
+      //   this.shownObjects = this.selectObjects;
+      //   return;
+      // }
+      const filter = search.toLowerCase().trim().split(" ").join("");
+      this.shownObjects = this.selectObjects.filter(
+        o => {
+          if (this.displayField === 'barcode') {
+            return o.barcode.toLowerCase().trim().split(" ").join("").includes(filter);
+          }
+          else {
+            return o.title.toLowerCase().trim().split(" ").join("").includes(filter);
+          }
+        }
+      );
+    }
+
+    focus() {
+      this.input.nativeElement.focus();
+    }
+
+    setInputs(input: string) {
+      if (input) {
+        this.input.nativeElement.value = input;
+        this.processFormControlChanges(input)
+      }
+    }
+
+    // private updateFilter(search: string = '') {
+    //     const filters = search.toLowerCase().split(' ');
+    //
+    //     this.shownObjects = this.selectObjects.filter(
+    //         o => {
+    //             for(let f of filters) {
+    //                 if (this.displayText(o).toLowerCase().indexOf(f) === -1) {
+    //                     return false
+    //                 }
+    //             }
+    //
+    //             return true;
+    //         })
+    // }
 }

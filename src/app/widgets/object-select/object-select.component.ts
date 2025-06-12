@@ -113,6 +113,8 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     processFormControlChanges(v: string | any) {
+      // console.log('processFormControlChanges');
+      // console.log(v);
       if (typeof v === 'string') {
         this.updateFilter(v);
         this.objectChange.emit(v);
@@ -127,6 +129,7 @@ export class ObjectSelectComponent implements OnInit {
           this.objectChange.emit(new_v);
         }
       }
+      // console.log(this.formControl.value);
     }
 
     private updateFilter(search: string) {
@@ -153,8 +156,9 @@ export class ObjectSelectComponent implements OnInit {
 
     setInputs(input: string) {
       if (input) {
-        this.input.nativeElement.value = input;
-        this.processFormControlChanges(input)
+        this.formControl.reset(input);
+        // this.input.nativeElement.value = input;
+        // this.processFormControlChanges(input)
       }
     }
 

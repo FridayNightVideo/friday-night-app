@@ -61,7 +61,7 @@
       <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
       <div *matNoDataRow class="no-data">
         {{ media.length ? "No results matching '" + searchControl.value + "'" :
-        "No Lots Defined, Click 'Create Media' create one" }}
+        "No Media Defined, Click 'Add' create one" }}
       </div>
     </mat-table>
     <mat-paginator length="{{dataSource ? dataSource.data.length : 0}}" [pageSize]="10" [pageSizeOptions]="[10, 25, 50]"></mat-paginator>

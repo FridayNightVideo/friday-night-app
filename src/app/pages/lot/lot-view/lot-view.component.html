@@ -2,50 +2,62 @@
   <app-navbar></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <app-navbar></app-navbar>
-  </ion-header>
-  <h2 class="ion-margin">Lots</h2>
-  <div class="flex-container ion-margin">
-<!--    <ion-searchbar (ionInput)="handleInput($event)"></ion-searchbar>-->
-    <div class="flex-container table-search add">
-      <mat-form-field appearance="outline" color="accent" style="margin-bottom: -1em; min-width: 20em">
+<!--  <ion-header collapse="condense">-->
+<!--    <app-navbar></app-navbar>-->
+<!--  </ion-header>-->
+  <div class="first">
+    <h2>Lots</h2>
+    <div class="toolbar1">
+      <mat-form-field class="bar" appearance="outline" color="accent">
         <input #searchbar matInput placeholder="Search" [formControl]="searchControl">
         <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">
           <mat-icon>close</mat-icon>
         </button>
         <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>
       </mat-form-field>
+      <button mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>
     </div>
-    <button mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>
   </div>
-  <div class="view ion-margin">
-    <mat-table [dataSource]="dataSource">
-      <ng-container class="one" matColumnDef="title">
-        <mat-header-cell *matHeaderCellDef> Title </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.title}} </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="acquisition_date">
-        <mat-header-cell *matHeaderCellDef> Acquisition Date </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{Lot.convertToDate(element.aquisition_date)}} </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="cost">
-        <mat-header-cell *matHeaderCellDef> Cost </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.cost}} </mat-cell>
-      </ng-container>
-      <ng-container matColumnDef="description">
-        <mat-header-cell *matHeaderCellDef> Description </mat-header-cell>
-        <mat-cell *matCellDef="let element"> {{element.lot_description}} </mat-cell>
-      </ng-container>
-      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-      <div *matNoDataRow class="no-data">
-        {{ lots.length ? "No results matching '" + searchControl.value + "'" :
-        "No Lots Defined, Click 'Create Lot' create one" }}
-      </div>
-    </mat-table>
-    <mat-paginator length="{{dataSource ? dataSource.data.length : 0}}" [pageSize]="10" [pageSizeOptions]="[10, 25, 50]"></mat-paginator>
-  </div>
+<!--  <div class="flex-container ion-margin">-->
+<!--  <div class="flex-container table-search add">-->
+<!--    <mat-form-field appearance="outline" color="accent" style="margin-bottom: -1em; min-width: 20em">-->
+<!--      <input #searchbar matInput placeholder="Search" [formControl]="searchControl">-->
+<!--      <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">-->
+<!--        <mat-icon>close</mat-icon>-->
+<!--      </button>-->
+<!--      <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>-->
+<!--    </mat-form-field>-->
+<!--  </div>-->
+<!--&lt;!&ndash;    <ion-searchbar (ionInput)="handleInput($event)"></ion-searchbar>&ndash;&gt;-->
+<!--    <button mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>-->
+<!--  </div>-->
+<!--  <div class="view ion-margin">-->
+<!--    <mat-table [dataSource]="dataSource">-->
+<!--      <ng-container class="one" matColumnDef="title">-->
+<!--        <mat-header-cell *matHeaderCellDef> Title </mat-header-cell>-->
+<!--        <mat-cell *matCellDef="let element"> {{element.title}} </mat-cell>-->
+<!--      </ng-container>-->
+<!--      <ng-container matColumnDef="acquisition_date">-->
+<!--        <mat-header-cell *matHeaderCellDef> Acquisition Date </mat-header-cell>-->
+<!--        <mat-cell *matCellDef="let element"> {{Lot.convertToDate(element.aquisition_date)}} </mat-cell>-->
+<!--      </ng-container>-->
+<!--      <ng-container matColumnDef="cost">-->
+<!--        <mat-header-cell *matHeaderCellDef> Cost </mat-header-cell>-->
+<!--        <mat-cell *matCellDef="let element"> {{element.cost}} </mat-cell>-->
+<!--      </ng-container>-->
+<!--      <ng-container matColumnDef="description">-->
+<!--        <mat-header-cell *matHeaderCellDef> Description </mat-header-cell>-->
+<!--        <mat-cell *matCellDef="let element"> {{element.lot_description}} </mat-cell>-->
+<!--      </ng-container>-->
+<!--      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>-->
+<!--      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>-->
+<!--      <div *matNoDataRow class="no-data">-->
+<!--        {{ lots.length ? "No results matching '" + searchControl.value + "'" :-->
+<!--        "No Lots Defined, Click 'Add' create one" }}-->
+<!--      </div>-->
+<!--    </mat-table>-->
+<!--    <mat-paginator length="{{dataSource ? dataSource.data.length : 0}}" [pageSize]="10" [pageSizeOptions]="[10, 25, 50]"></mat-paginator>-->
+<!--  </div>-->
   <!--<ion-grid>
     <ion-row>
       <ion-col>

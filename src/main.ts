@@ -19,6 +19,7 @@ import { provideDevfuTransloco } from '@devfu/common';
 import { importProvidersFrom } from '@angular/core';
 import { MatNativeDateModule } from '@angular/material/core';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import {provideAnimations} from '@angular/platform-browser/animations';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -35,6 +36,7 @@ bootstrapApplication(AppComponent, {
     importProvidersFrom(MatNativeDateModule),
     provideDevfuTransloco(),
     provideHttpClient(withInterceptorsFromDi()),
+    provideAnimations(),
     {provide: LOCALE_ID, useValue: 'en-AU'},
     {provide: MAT_DATE_LOCALE, useValue: 'en-AU'},
     {provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: {duration: 3000}}

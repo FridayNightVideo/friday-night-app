@@ -62,9 +62,9 @@ export class MediaDataComponent implements OnInit {
   // @ViewChild('title', { read: ElementRef<IonInput>}) input_title!: ElementRef<IonInput>;
   error: any;
   fieldErrors: { [field: string]: string } = {};
-  //@ViewChild('input') input!: ElementRef<HTMLInputElement>;
+  @ViewChild('input') input!: ElementRef<HTMLInputElement>;
   // @ViewChild(ObjectSelectComponent) input!: ObjectSelectComponent;
-  @ViewChild('barcode') input_barcode!: ObjectSelectComponent;
+  // @ViewChild('barcode') input_barcode!: ObjectSelectComponent;
   @ViewChild('parent') input_parent!: ObjectSelectComponent;
   @ViewChild('lot') input_lot!: ObjectSelectComponent;
   @ViewChild('title') input_title!: ElementRef<HTMLInputElement>;
@@ -104,7 +104,7 @@ export class MediaDataComponent implements OnInit {
       quantity: m.quantity,
       is_working: m.is_working
     });
-    this.input_barcode.setInputs(m.barcode);
+    // this.input_barcode.setInputs(m.barcode);
     if (this.entered_barcode) {
       this.input_parent.setInputs(m.parent);
       this.input_lot.setInputs(m.lot);
@@ -116,7 +116,9 @@ export class MediaDataComponent implements OnInit {
     }
     else {
       this.mediaService.checkForBarcode(this.formGroup.controls['barcode'].value).subscribe(m => {
+        console.log('barcode found');
         this.media = m;
+        console.log(this.media);
         this.setFormGroup(this.media);
       })
     }
@@ -151,7 +153,7 @@ export class MediaDataComponent implements OnInit {
     //   this.parents = media_entries;
     // })
     setTimeout(() => {
-      this.input_barcode.focus();
+      this.input.nativeElement.focus();
     }, 100)
   }
   handleError(error: HttpErrorResponse): void {
@@ -191,7 +193,7 @@ export class MediaDataComponent implements OnInit {
       quantity: newMedia.quantity,
       is_working: newMedia.is_working
     });
-    this.input_barcode.setInputs(newMedia.barcode);
+    // this.input_barcode.setInputs(newMedia.barcode);
     if (this.entered_barcode) {
       this.input_parent.setInputs(newMedia.parent);
       this.input_lot.setInputs(newMedia.lot);
@@ -209,7 +211,7 @@ export class MediaDataComponent implements OnInit {
   backToBarcode() {
     this.entered_barcode = false;
     setTimeout(() => {
-      this.input_barcode.focus();
+      this.input.nativeElement.focus();
     }, 100)
   }
   // uncheckT() {
@@ -230,7 +232,7 @@ export class MediaDataComponent implements OnInit {
     //   this.parents = media_entries;
     // })
     setTimeout(() => {
-      this.input_barcode.focus();
+      this.input.nativeElement.focus();
     }, 50)
   }
   ionViewWillLeave() {
@@ -270,9 +272,13 @@ export class MediaDataComponent implements OnInit {
   //   console.log(event);
   // }
 
-  setBarcode(barcode: string) {
-    if (barcode) {
-      this.formGroup.controls['barcode'].setValue(barcode);
+  setInput(input: string, type: string) {
+    if (input && type === "barcode") {
+      this.formGroup.controls['barcode'].setValue(input);
+    } else if (input && type === "media") {
+      this.formGroup.controls['parent'].setValue(input);
+    } else if (input && type === "lot") {
+      this.formGroup.controls['lot'].setValue(input);
     }
   }
 }

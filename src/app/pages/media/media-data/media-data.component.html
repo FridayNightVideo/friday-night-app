@@ -17,15 +17,15 @@
     </mat-card-header>
     <mat-card-content>
       <div class="top" [formGroup]="formGroup">
-<!--        <mat-form-field appearance="outline">-->
-<!--          <mat-label>Barcode</mat-label>-->
-<!--          <input #input matInput placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)">-->
-<!--          <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('barcode')?.value" (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">-->
-<!--            <mat-icon>close</mat-icon>-->
-<!--          </button>-->
-<!--          <mat-error *ngIf="fieldErrors['barcode']">{{ fieldErrors['barcode'] }}</mat-error>-->
-<!--        </mat-form-field>-->
-        <app-object-select #barcode label="Barcode" objectType="barcode" displayField="barcode" [(value)]="media.barcode" (objectChange)="setBarcode($event)" (keyup)="handleKeyUp($event)"></app-object-select>
+        <mat-form-field appearance="outline">
+          <mat-label>Barcode</mat-label>
+          <input #input matInput placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)">
+          <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('barcode')?.value" (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">
+            <mat-icon>close</mat-icon>
+          </button>
+          <mat-error *ngIf="fieldErrors['barcode']">{{ fieldErrors['barcode'] }}</mat-error>
+        </mat-form-field>
+<!--        <app-object-select #barcode label="Barcode" objectType="barcode" displayField="barcode" [(value)]="media.barcode" (objectChange)="setInput($event, 'barcode')" (keyup)="handleKeyUp($event)"></app-object-select>-->
         @if (entered_barcode) {
           <mat-form-field appearance="outline">
             <mat-label>Title</mat-label>
@@ -43,8 +43,8 @@
 <!--            </button>-->
 <!--            <mat-error *ngIf="fieldErrors['parent']">{{ fieldErrors['parent'] }}</mat-error>-->
 <!--          </mat-form-field>-->
-          <app-object-select #parent label="Select Parent" objectType="media" displayField="title" [(value)]="media.parent" (valueChange)="formGroup.get('parent')?.setValue($event)"></app-object-select>
-          <app-object-select #lot label="Select Lot" objectType="lot" displayField="title" [(value)]="media.lot" (valueChange)="formGroup.get('lot')?.setValue($event)"></app-object-select>
+          <app-object-select #parent label="Select Parent" objectType="media" displayField="title" [(value)]="media.parent" (objectChange)="setInput($event, 'media')"></app-object-select>
+          <app-object-select #lot label="Select Lot" objectType="lot" displayField="title" [(value)]="media.lot" (objectChange)="setInput($event, 'lot')"></app-object-select>
           <!--          <mat-form-field appearance="outline">-->
 <!--            <mat-label>Lot</mat-label>-->
 <!--            <input matInput placeholder="Select Lot..." formControlName="lot">-->

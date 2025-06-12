@@ -1,24 +1,27 @@
 mat-card {
+  margin-left: auto;
+  margin-right: auto;
   display: flex;
-  padding: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
   width: 30%;
+  min-width: 30em;
+  //justify-content: center;
+  align-items: center;
+  overflow: auto;
 }
 ion-toolbar {
   margin-bottom: 1em;
   padding-right: 2em;
   padding-left: 2em;
 }
-div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
 textarea {
   overflow-y: auto;
   overflow-x: hidden;
 }
 mat-form-field {
-  min-width: 20em;
+  min-width: 25em;
+  //width: 25em;
 }
 .descript {
   min-height: 4.5em;
@@ -37,11 +40,13 @@ ion-input, ion-textarea {
   width: 30em;
   margin-left: 1.05em;
 }
-h2 {
-  padding-right: 1em;
-}
+//h2 {
+//  padding-right: 1em;
+//}
 .top {
-  margin-top: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .bottom {
   margin-bottom: 6em;
@@ -64,18 +69,80 @@ h2 {
 .flex-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-left: 9px;
+  justify-content: space-evenly;
+  //margin-left: 9px;
   flex-direction: row;
-  padding-top: 2em;
+  padding-top: 1em;
+  padding-bottom: 1em;
+  width: 100%;
 }
-.toolbar {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-}
+//.toolbar {
+//  display: flex;
+//  flex-direction: row;
+//  align-items: flex-start;
+//}
 .back {
   height: 2em;
   width: 7em;
 }
+h2 {
+  //padding-left: 0.3em;
+  padding-bottom: 0.5em;
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.first {
+  flex-direction: column;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5em;
+  overflow-x: auto;
+}
+p-datePicker {
 
+}
+@media (max-width: 527px) {
+  mat-card {
+    padding-left: 10px;
+    padding-right: 10px;
+    min-width: 20em;
+  }
+  mat-form-field {
+    min-width: 15em;
+  }
+  .flex-container {
+    justify-content: space-between;
+  }
+  button {
+    width: 5em;
+  }
+  .big {
+  width: 8em;
+  }
+}
+@media (max-width: 367px) {
+  mat-card {
+    min-width: 17em;
+  }
+  mat-form-field {
+    min-width: 12em;
+  }
+  .flex-container {
+    justify-content: space-between;
+  }
+  button {
+    width: 3em;
+    padding: 10px;
+  }
+  .big {
+    width: 40%;
+  }
+  .descriptor {
+    width: 94%;
+  }
+}

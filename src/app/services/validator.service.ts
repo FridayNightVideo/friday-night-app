@@ -10,6 +10,9 @@ export class ValidatorService {
 export function validCost() : ValidatorFn {
   return (control:AbstractControl) : ValidationErrors | null => {
     let cost:String = control.value;
+    if (cost === '') {
+      return null;
+    }
     cost = cost.trim().split(" ").join("");
     let currency = "";
     let cost_number = "";

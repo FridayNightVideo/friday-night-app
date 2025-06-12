@@ -19,11 +19,9 @@ import {MatIcon} from '@angular/material/icon';
 import {MatButton, MatFabButton, MatIconButton} from '@angular/material/button';
 import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
 import {min} from 'rxjs';
-import {MAT_DATE_LOCALE} from '@angular/material/core';
 import {Calendar} from 'primeng/calendar';
 import {DatePicker} from 'primeng/datepicker';
 import {FloatLabel} from 'primeng/floatlabel';
-import {provideAnimations} from '@angular/platform-browser/animations';
 
 @Component({
   selector: 'app-lot-data',
@@ -50,9 +48,6 @@ import {provideAnimations} from '@angular/platform-browser/animations';
     Calendar,
     DatePicker,
     FloatLabel
-  ],
-  providers: [
-    {provide: MAT_DATE_LOCALE, useValue: 'en-GB'},
   ]
 })
 export class LotDataComponent implements OnInit {
@@ -76,9 +71,9 @@ export class LotDataComponent implements OnInit {
     let newLot = new Lot();
     this.formGroup = new FormGroup<any>({
       title: new FormControl(newLot.title, [Validators.required]),
-      lot_description: new FormControl(newLot.lot_description, [Validators.required]),
-      aquisition_date: new FormControl(newLot.aquisition_date, [Validators.required]),
-      cost: new FormControl(newLot.cost, [Validators.required, validCost()])
+      lot_description: new FormControl(newLot.lot_description),
+      aquisition_date: new FormControl(newLot.aquisition_date),
+      cost: new FormControl(newLot.cost, [validCost()])
     });
   }
   /*lotForm = new FormGroup({
@@ -157,7 +152,7 @@ export class LotDataComponent implements OnInit {
     this.router.navigateByUrl('/lot').then();
   }
   clearPage() {
-    console.log(this.formGroup.get('aquisition_date')?.value);
+    // console.log(this.formGroup.get('aquisition_date')?.value);
     this.resetForm();
     setTimeout(() => {
       this.input.nativeElement.focus();

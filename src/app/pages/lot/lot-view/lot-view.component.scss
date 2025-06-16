@@ -98,12 +98,115 @@ h2 {
   padding-bottom: 0.5em;
 }
 .bar {
-  margin-bottom: -1em;
-  min-width: 20em;
+  //margin-bottom: 1em;
+  //min-width: 20em;
   padding-right: 1em;
+  width: 15vw;
+  max-width: 26em;
+  //min-width: 10em;
 }
 .toolbar1 {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  //align-items: center;
 }
+mat-card {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  width: 25%;
+  //min-width: 17em;
+  //margin-right: 0.5em;
+  //margin-left: 0.5em;
+}
+.addButton {
+  margin-top: 0.6em;
+}
+.material-symbols-outlined {
+  font-variation-settings:
+   'FILL' 0,
+   'wght' 400,
+   'GRAD' 0,
+   'opsz' 48;
+  font-size: 3.35em;
+  padding-right: 0.3em;
+}
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  padding-left: 5.4em;
+}
+.error {
+  padding-bottom: 0.85em;
+}
+@media (max-width: 1912px) {
+  mat-card {
+    width: 29.76em;
+  }
+  .bar {
+    width: 17.9em;
+  }
+}
+@media (max-width: 700px) {
+  mat-card {
+    width: 73.8%;
+  }
+}
+@media (max-width: 630px) {
+  mat-card {
+    width: 26.46em;
+  }
+}
+//@media (max-width: 495px) {
+//  mat-card {
+//    width: 85.5vw;
+//  }
+//  .bar {
+//    width: 56.79vw;
+//  }
+//}
+@media (max-width: 495px) {
+  mat-card {
+    width: 19.5em;
+  }
+  .bar {
+    width: 13.5em;
+  }
+}
+@media (max-width: 367px) {
+  mat-card {
+    width: 17.5em;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .bar {
+    width: 11.5em;
+  }
+  .toolbar1 {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  h2 {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media (max-width: 335px) {
+    mat-card {
+      width: 16.53em;
+    }
+    mat-card-header {
+      padding-right: 0.4em;
+    }
+    mat-card-content {
+      padding-right: 0.8em;
+    }
+    .bar {
+      width: 10.5em;
+    }
+    .addButton {
+      width: 5.1em;
+      padding-left: 0.1em;
+      padding-right: 0.1em;
+    }
+  }
+}
+

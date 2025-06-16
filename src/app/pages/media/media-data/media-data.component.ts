@@ -22,6 +22,7 @@ import {ValidationError} from '../../../models/validation-error.model';
 import {MatSelectModule} from '@angular/material/select';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
+import {DialogService} from '../../../services/dialog.service';
 
 @Component({
   selector: 'app-media-data',
@@ -68,9 +69,11 @@ export class MediaDataComponent implements OnInit {
   @ViewChild('parent') input_parent!: ObjectSelectComponent;
   @ViewChild('lot') input_lot!: ObjectSelectComponent;
   @ViewChild('title') input_title!: ElementRef<HTMLInputElement>;
-  constructor(private mediaService: MediaService, private lotService: LotService, private router: Router) { }
+  constructor(private mediaService: MediaService, private lotService: LotService, private router: Router, protected dialogService: DialogService) { }
   ngOnInit() {
     this.initFormGroup();
+    this.dialogService.setType('Barcode');
+    // console.log(this.dialogService.type);
     // this.lotService.getLots().subscribe(entries => {
     //   this.lots = entries;
     // })
@@ -123,6 +126,7 @@ export class MediaDataComponent implements OnInit {
       })
     }
     this.entered_barcode = true;
+    this.dialogService.setType('Media');
     setTimeout(() => {
       this.input_title.nativeElement.focus();
     }, 50)
@@ -146,6 +150,7 @@ export class MediaDataComponent implements OnInit {
     this.save();
     this.resetForm();
     this.entered_barcode = false;
+    this.dialogService.setType('Barcode');
     // this.lotService.getLots().subscribe(entries => {
     //   this.lots = entries;
     // })
@@ -205,11 +210,12 @@ export class MediaDataComponent implements OnInit {
       this.input_title.nativeElement.focus();
     }, 50)
   }
-  back() {
-    this.router.navigateByUrl('/media').then();
-  }
+  // back() {
+  //   this.router.navigateByUrl('/media').then();
+  // }
   backToBarcode() {
     this.entered_barcode = false;
+    this.dialogService.setType('Barcode');
     setTimeout(() => {
       this.input.nativeElement.focus();
     }, 100)
@@ -231,6 +237,7 @@ export class MediaDataComponent implements OnInit {
     // this.mediaService.getParents().subscribe(media_entries => {
     //   this.parents = media_entries;
     // })
+    this.dialogService.setType('Barcode');
     setTimeout(() => {
       this.input.nativeElement.focus();
     }, 50)
@@ -238,6 +245,7 @@ export class MediaDataComponent implements OnInit {
   ionViewWillLeave() {
     this.resetForm();
     this.entered_barcode = false;
+    this.dialogService.setType('Barcode');
   }
   // ionViewWillEnter() {
   //

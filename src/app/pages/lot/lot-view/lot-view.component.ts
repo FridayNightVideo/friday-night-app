@@ -26,7 +26,7 @@ import {
   MatTable, MatTableDataSource
 } from '@angular/material/table';
 import {MatPaginator, MatPaginatorIntl} from '@angular/material/paginator';
-import {MatCard} from '@angular/material/card';
+import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 import {MatFormField, MatSuffix} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 
@@ -57,13 +57,19 @@ import {MatInput} from '@angular/material/input';
     MatIconButton,
     MatSuffix,
     NgIf,
-    MatPaginator
+    MatPaginator,
+    NgForOf,
+    MatCard,
+    MatCardTitle,
+    MatCardSubtitle,
+    MatCardHeader,
+    MatCardContent
   ]
 })
 export class LotViewComponent  implements OnInit {
 
   lots: Lot[] = [];
-  //public results = [...this.lots];
+  results: Lot[] = [...this.lots];
   displayedColumns: string[] = ['title', 'acquisition_date', 'cost', 'description'];
   dataSource!: MatTableDataSource<Lot>;
   searchControl: FormControl<string> = new FormControl<any>('');
@@ -76,13 +82,15 @@ export class LotViewComponent  implements OnInit {
   ngOnInit() {
     this.lotService.getLots().subscribe(entries => {
       this.lots = entries;
-      this.dataSource = new MatTableDataSource(this.lots);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.filterPredicate = this.filterEntries;
-      //this.results = this.lots;
+      // this.dataSource = new MatTableDataSource(this.lots);
+      // this.dataSource.paginator = this.paginator;
+      // this.dataSource.filterPredicate = this.filterEntries;
+      this.results = this.lots;
     })
     this.searchControl.valueChanges.subscribe(value => {
-      this.dataSource.filter = value;
+      // this.dataSource.filter = value;
+      const query = value.toLowerCase().trim().split(" ").join("") || '';
+      this.results = this.lots.filter((l) => l.title.toLowerCase().trim().split(" ").join("").includes(query));
     });
   }
   addLot() {
@@ -102,11 +110,13 @@ export class LotViewComponent  implements OnInit {
     this.searchbar.nativeElement.focus();
     this.lotService.getLots().subscribe(entries => {
       this.lots = entries;
-      this.dataSource.data = this.lots;
-      //this.results = this.lots;
+      // this.dataSource.data = this.lots;
+      this.results = this.lots;
     })
     this.searchControl.valueChanges.subscribe(value => {
-      this.dataSource.filter = value;
+      const query = value.toLowerCase().trim().split(" ").join("") || '';
+      this.results = this.lots.filter((l) => l.title.toLowerCase().trim().split(" ").join("").includes(query));
+      // this.dataSource.filter = value;
     });
   }
 

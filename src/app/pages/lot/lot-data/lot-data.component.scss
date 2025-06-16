@@ -4,7 +4,7 @@ mat-card {
   display: flex;
   padding-left: 20px;
   padding-right: 20px;
-  width: 30%;
+  width: 25%;
   min-width: 30em;
   //justify-content: center;
   align-items: center;
@@ -21,7 +21,7 @@ textarea {
 }
 mat-form-field {
   min-width: 25em;
-  //width: 25em;
+  width: 20vw;
 }
 .descript {
   min-height: 4.5em;
@@ -99,12 +99,17 @@ h2 {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  //justify-content: center;
   padding: 1.5em;
   overflow-x: auto;
 }
 p-datePicker {
 
+}
+@media (min-width: 1950px) {
+  .flex-container {
+    justify-content: space-around;
+  }
 }
 @media (max-width: 527px) {
   mat-card {

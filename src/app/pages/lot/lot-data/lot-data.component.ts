@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
 import {
   IonContent,
   IonHeader,
@@ -22,6 +22,9 @@ import {min} from 'rxjs';
 import {Calendar} from 'primeng/calendar';
 import {DatePicker} from 'primeng/datepicker';
 import {FloatLabel} from 'primeng/floatlabel';
+import {MatDialog} from '@angular/material/dialog';
+import {DialogComponent} from '../../../widgets/dialog/dialog.component';
+import {DialogService} from '../../../services/dialog.service';
 
 @Component({
   selector: 'app-lot-data',
@@ -63,9 +66,11 @@ export class LotDataComponent implements OnInit {
   fieldErrors: { [field: string]: string } = {};
   @ViewChild('input') input!: ElementRef<HTMLInputElement>;
   //@ViewChild(IonInput) input!: IonInput;
-  constructor(private lotService: LotService, protected router: Router) {}
+  readonly dialog: MatDialog = inject(MatDialog);
+  constructor(private lotService: LotService, protected router: Router, protected dialogService: DialogService) {}
   ngOnInit() {
     this.initFormGroup();
+    this.dialogService.type = 'Lot';
   }
   initFormGroup() {
     let newLot = new Lot();
@@ -148,9 +153,9 @@ export class LotDataComponent implements OnInit {
   validate(): boolean {
     return this.formGroup.valid;
   }
-  back() {
-    this.router.navigateByUrl('/lot').then();
-  }
+  // openDialog() {
+  //   this.dialog.open(DialogComponent, {});
+  // }
   clearPage() {
     // console.log(this.formGroup.get('aquisition_date')?.value);
     this.resetForm();

@@ -9,12 +9,36 @@ export class Lot {
   ) {
   }
   public static convertToDate(date: any): string {
-    let dateObj = new Date(date);
-    return dateObj.toLocaleDateString('en-GB');
+    if (date) {
+      let dateObj = new Date(date);
+      return dateObj.toLocaleDateString('en-GB');
+    }
+    else {
+      return '';
+    }
+  }
+  public static displayCost(cost: string): string {
+    if (cost) {
+      return '(' + cost + ')';
+    }
+    else {
+      return '';
+    }
   }
 
   public static assign(l: Lot | any) {
-    l.aquisition_date.setHours(11);
+    if (l.aquisition_date) {
+      l.aquisition_date.setHours(11);
+    }
+    if (!l.cost) {
+      l.cost = null;
+    }
+    if (l.lot_description) {
+      l.lot_description = l.lot_description.trim();
+      if (!l.lot_description) {
+        l.lot_description = null;
+      }
+    }
     const newObj = Object.assign(new Lot(), l);
 
     return newObj;

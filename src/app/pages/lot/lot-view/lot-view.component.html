@@ -15,8 +15,34 @@
         </button>
         <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>
       </mat-form-field>
-      <button mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>
+      <button class="addButton" mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>
     </div>
+    <ng-container *ngFor="let lot of results">
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <div mat-card-avatar>
+            <span class="material-symbols-outlined">home_storage</span>
+          </div>
+          <mat-card-title>{{lot.title}}</mat-card-title>
+          <mat-card-subtitle>{{Lot.convertToDate(lot.aquisition_date)}} {{Lot.displayCost(lot.cost)}}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <span>{{lot.lot_description}}</span>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
+    <mat-card class="error" appearance="outlined" *ngIf="results.length === 0 && lots.length !== 0">
+      <mat-card-header>
+        <mat-card-title>No Lot Found</mat-card-title>
+        <mat-card-subtitle>Try another search</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+    <mat-card class="error" appearance="outlined" *ngIf="lots.length === 0">
+      <mat-card-header>
+        <mat-card-title>No Lots Defined</mat-card-title>
+        <mat-card-subtitle>Click 'Add' to create one</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
   </div>
 <!--  <div class="flex-container ion-margin">-->
 <!--  <div class="flex-container table-search add">-->

@@ -5,8 +5,8 @@
 <!--  <ion-header collapse="condense">-->
 <!--    <app-navbar></app-navbar>-->
 <!--  </ion-header>-->
-  <div class="first">
-    @if (!entered_barcode) {
+  @if (!entered_barcode) {
+    <div class="initial">
       <mat-card>
         <div class="top">
           <mat-card-header>
@@ -25,12 +25,14 @@
             </div>
             <div class="start-flex-container">
               <button mat-stroked-button (click)="dialogService.openDialog()">Cancel</button>
-              <button mat-flat-button color="primary" (click)="findBarcode()">Next</button>
+              <button class="next" mat-flat-button color="primary" (click)="findBarcode()">Next</button>
             </div>
           </mat-card-content>
         </div>
       </mat-card>
-    } @else {
+    </div>
+  } @else {
+    <div class="first">
       <mat-card class="full">
         <div class="top">
           <mat-card-header>
@@ -112,8 +114,8 @@
           </mat-card-content>
         </div>
       </mat-card>
-    }
-  </div>
+    </div>
+  }
 </ion-content>
 <!--    <mat-card>-->
 <!--      <div class="top">-->

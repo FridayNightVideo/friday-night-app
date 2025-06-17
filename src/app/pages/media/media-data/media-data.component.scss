@@ -88,6 +88,15 @@
 //mat-card {
 //  width: 90vw;
 //}
+.initial {
+  padding: 1.5em;
+  //padding: 1.5em 1.5em 1em;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-x: auto;
+  align-items: center;
+}
 .first {
   flex-direction: column;
   height: 100%;
@@ -139,8 +148,10 @@ app-object-select {
 .horizontal_r {
   margin-left: 1em;
 }
+//.next {
+//  width: 6.4em;
+//}
 .start {
-  padding-top: 0.8em;
   width: 20vw;
   min-width: 26.5em;
 }
@@ -310,6 +321,12 @@ app-object-select {
   .right {
     width: 68.5%;
   }
+  mat-card {
+    min-width: 25em;
+  }
+  .start {
+    min-width: 21.5em;
+  }
 }
 @media (max-width: 471px) {
   .full {
@@ -332,6 +349,26 @@ app-object-select {
   }
   .right {
     width: 68.9%;
+  }
+}
+@media (max-width: 455px) {
+  mat-card {
+    min-width: 20em;
+  }
+  .start {
+    min-width: 16.5em;
+  }
+}
+@media (max-width: 375px) {
+  mat-card {
+    min-width: 18.5em;
+  }
+  .start {
+    min-width: 16em;
+  }
+  .initial {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
   }
 }
 @media (max-width: 359px) {
@@ -357,7 +394,7 @@ app-object-select {
     width: 70%;
   }
 }
-@media (max-width: 343px) {
+@media (max-width: 343px) or ((max-width: 351px) and (max-height: 827px)) {
   .full {
     min-width: 16.5em;
     height: 48em;

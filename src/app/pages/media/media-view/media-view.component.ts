@@ -29,6 +29,7 @@ import {
 } from '@angular/material/table';
 import {Lot} from '../../../models/lot.model';
 import {MatPaginator, MatPaginatorIntl} from '@angular/material/paginator';
+import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 
 @Component({
   selector: 'app-media-view',
@@ -58,13 +59,19 @@ import {MatPaginator, MatPaginatorIntl} from '@angular/material/paginator';
     MatTable,
     MatNoDataRow,
     MatHeaderCellDef,
-    MatPaginator
+    MatPaginator,
+    MatCard,
+    MatCardContent,
+    MatCardHeader,
+    MatCardSubtitle,
+    MatCardTitle,
+    NgForOf
   ]
 })
 export class MediaViewComponent  implements OnInit {
 
   media: Media[] = [];
-  //public results = [...this.media];
+  public results = [...this.media];
   displayedColumns: string[] = ['title', 'media_type', 'parent', 'lot', 'barcode', 'ordinal', 'quantity', 'media_condition', 'working'];
   dataSource!: MatTableDataSource<Media>;
   searchControl: FormControl<string> = new FormControl<any>('');
@@ -77,13 +84,15 @@ export class MediaViewComponent  implements OnInit {
   ngOnInit() {
     this.mediaService.getParents().subscribe(media_entries => {
       this.media = media_entries;
-      this.dataSource = new MatTableDataSource(this.media);
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.filterPredicate = this.filterEntries;
-      //this.results = this.media;
+      // this.dataSource = new MatTableDataSource(this.media);
+      // this.dataSource.paginator = this.paginator;
+      // this.dataSource.filterPredicate = this.filterEntries;
+      this.results = this.media;
     })
     this.searchControl.valueChanges.subscribe(value => {
-      this.dataSource.filter = value;
+      // this.dataSource.filter = value;
+      const query = value.toLowerCase().trim().split(" ").join("") || '';
+      this.results = this.media.filter((m) => m.title.toLowerCase().trim().split(" ").join("").includes(query) || m.barcode?.toLowerCase().trim().split(" ").join("").includes(query));
     });
   }
   addMedia() {
@@ -105,11 +114,13 @@ export class MediaViewComponent  implements OnInit {
     this.searchbar.nativeElement.focus();
     this.mediaService.getParents().subscribe(media_entries => {
       this.media = media_entries;
-      this.dataSource.data = this.media;
-      //this.results = this.media;
+      // this.dataSource.data = this.media;
+      this.results = this.media;
     })
     this.searchControl.valueChanges.subscribe(value => {
-      this.dataSource.filter = value;
+      // this.dataSource.filter = value;
+      const query = value.toLowerCase().trim().split(" ").join("") || '';
+      this.results = this.media.filter((m) => m.title.toLowerCase().trim().split(" ").join("").includes(query) || m.barcode?.toLowerCase().trim().split(" ").join("").includes(query));
     });
   }
 

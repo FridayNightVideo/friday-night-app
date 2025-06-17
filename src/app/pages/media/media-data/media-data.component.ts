@@ -114,14 +114,15 @@ export class MediaDataComponent implements OnInit {
     }
   }
   findBarcode() {
-    if (this.formGroup.controls['barcode'].value === '') {
+    let input_barcode: string = this.formGroup.controls['barcode'].value.trim();
+    if (input_barcode === '') {
       this.resetForm();
     }
     else {
-      this.mediaService.checkForBarcode(this.formGroup.controls['barcode'].value).subscribe(m => {
-        console.log('barcode found');
+      this.mediaService.checkForBarcode(input_barcode).subscribe(m => {
+        // console.log('barcode found');
         this.media = m;
-        console.log(this.media);
+        // console.log(this.media);
         this.setFormGroup(this.media);
       })
     }

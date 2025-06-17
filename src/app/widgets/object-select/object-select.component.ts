@@ -19,6 +19,7 @@ import {MatFormField, MatInput, MatSuffix, MatError, MatLabel} from '@angular/ma
 import {NgForOf, NgIf} from '@angular/common';
 import {MatIcon} from '@angular/material/icon';
 import {Media} from '../../models/media.model';
+import {Lot} from '../../models/lot.model';
 
 
 @Component({
@@ -57,7 +58,7 @@ export class ObjectSelectComponent implements OnInit {
 
     selectObjects: any[] = [];
     shownObjects: any[] = [...this.selectObjects];
-    formControl: FormControl = new FormControl('');
+    formControl: FormControl = new FormControl<string | Lot>('');
     @ViewChild('input') input!: ElementRef<HTMLInputElement>;
 
     constructor(protected multiService: MultiService, private dialogService: DialogService) {
@@ -102,6 +103,13 @@ export class ObjectSelectComponent implements OnInit {
         }
 
         return Object.values(obj).toString();
+    }
+
+    displayValue(obj: any): string {
+      if (this.displayField) {
+        return obj[this.displayField];
+      }
+      return '';
     }
 
     createNew() {
@@ -155,10 +163,18 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     setInputs(input: string) {
+      // console.log(input);
       if (input) {
+        // console.log(input);
         this.formControl.reset(input);
+        // console.log(this.formControl.value);
         // this.input.nativeElement.value = input;
         // this.processFormControlChanges(input)
+      }
+      else if (input === '') {
+        // console.log('no input');
+        this.formControl.reset();
+        // console.log(this.formControl.value);
       }
     }
 

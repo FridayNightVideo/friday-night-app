@@ -29,7 +29,14 @@ import {
 } from '@angular/material/table';
 import {Lot} from '../../../models/lot.model';
 import {MatPaginator, MatPaginatorIntl} from '@angular/material/paginator';
-import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
+import {
+  MatCard,
+  MatCardAvatar,
+  MatCardContent,
+  MatCardHeader,
+  MatCardSubtitle,
+  MatCardTitle
+} from '@angular/material/card';
 
 @Component({
   selector: 'app-media-view',
@@ -65,7 +72,8 @@ import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} f
     MatCardHeader,
     MatCardSubtitle,
     MatCardTitle,
-    NgForOf
+    NgForOf,
+    MatCardAvatar
   ]
 })
 export class MediaViewComponent  implements OnInit {

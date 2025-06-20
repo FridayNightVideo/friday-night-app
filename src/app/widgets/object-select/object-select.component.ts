@@ -166,7 +166,20 @@ export class ObjectSelectComponent implements OnInit {
       // console.log(input);
       if (input) {
         // console.log(input);
-        this.formControl.reset(input);
+        for (let i= 0; i < this.selectObjects.length; i++) {
+          if (this.objectType === 'lot') {
+            if (this.selectObjects[i].title === input) {
+              this.formControl.reset(i);
+              break;
+            }
+          } else if (this.objectType === 'media') {
+            if (this.selectObjects[i].title === input) {
+              this.formControl.reset(i);
+              break;
+            }
+          }
+        }
+        // this.formControl.reset(input);
         // console.log(this.formControl.value);
         // this.input.nativeElement.value = input;
         // this.processFormControlChanges(input)

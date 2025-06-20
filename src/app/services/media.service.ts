@@ -18,10 +18,12 @@ export class MediaService extends CoreService {
     this.cache.invalidateCollection();
     return this.http.post<Media>(this.endpoint(), JSON.stringify(media), this.options);
   }
-  checkForBarcode(barcode: string): Observable<Media> {
-    return this.cache.return(barcode, this.http.get<Media>(this.endpoint(barcode), this.options));
+  checkForBarcode(barcode: string): Observable<Media[]> {
+    this.cache.invalidateCollection();
+    return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(barcode), this.options));
   }
   getParents(): Observable<Media[]> {
+    this.cache.invalidateCollection();
     return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(), this.options));
   }
   getParentsWithBarcode(): Observable<Media[]> {

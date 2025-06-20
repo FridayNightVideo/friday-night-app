@@ -108,10 +108,11 @@ export class MediaDataComponent implements OnInit {
       is_working: m.is_working
     });
     // this.input_barcode.setInputs(m.barcode);
-    if (this.entered_barcode) {
-      this.input_parent.setInputs(m.parent);
-      this.input_lot.setInputs(m.lot);
-    }
+    this.input_parent.setInputs(m.parent);
+    this.input_lot.setInputs(m.lot);
+    // if (this.entered_barcode) {
+    //
+    // }
   }
   findBarcode() {
     let input_barcode: string = this.formGroup.controls['barcode'].value.trim();
@@ -119,11 +120,21 @@ export class MediaDataComponent implements OnInit {
       this.resetForm();
     }
     else {
+      console.log(input_barcode);
       this.mediaService.checkForBarcode(input_barcode).subscribe(m => {
+        console.log(m);
+        if (m.length == 1) {
+          this.media = m[0];
+          console.log(this.media);
+          this.setFormGroup(this.media);
+        }
+        else {
+          // this.dialogService.openBarcodeDialog();
+        }
         // console.log('barcode found');
-        this.media = m;
-        // console.log(this.media);
-        this.setFormGroup(this.media);
+        // this.media = m;
+        // // console.log(this.media);
+        // this.setFormGroup(this.media);
       })
     }
     this.entered_barcode = true;

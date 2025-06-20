@@ -18,6 +18,7 @@ export class LotService extends CoreService {
     return this.http.post<Lot>(this.endpoint(), JSON.stringify(lot), this.options);
   }
   getLots(): Observable<Lot[]> {
+    this.cache.invalidateCollection();
     return this.cache.returnAll(this.http.get<Lot[]>(this.endpoint(), this.options));
   }
 }

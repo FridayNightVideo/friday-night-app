@@ -1,8 +1,6 @@
 <ion-header [translucent]="true">
   <app-navbar></app-navbar>
-</ion-header>
-<ion-content [fullscreen]="true">
-  <div class="first">
+  <div class="top">
     <h2>Library</h2>
     <div class="toolbar1">
       <mat-form-field class="bar" appearance="outline" color="accent">
@@ -14,10 +12,33 @@
       </mat-form-field>
       <button class="addButton" mat-flat-button (click)="addMedia()"><mat-icon>add</mat-icon><span>Add</span></button>
     </div>
+  </div>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <div class="first">
+<!--    <h2>Library</h2>-->
+<!--    <div class="toolbar1">-->
+<!--      <mat-form-field class="bar" appearance="outline" color="accent">-->
+<!--        <input #searchbar matInput placeholder="Search" [formControl]="searchControl">-->
+<!--        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">-->
+<!--          <mat-icon>close</mat-icon>-->
+<!--        </button>-->
+<!--        <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>-->
+<!--      </mat-form-field>-->
+<!--      <button class="addButton" mat-flat-button (click)="addMedia()"><mat-icon>add</mat-icon><span>Add</span></button>-->
+<!--    </div>-->
     <ng-container *ngFor="let media of results">
       <mat-card appearance="outlined">
         <mat-card-header>
-          <div mat-card-avatar class="{{media.media_type}}"></div>
+          @if (media.media_type === 'Collection') {
+            <div mat-card-avatar class="none"><mat-icon class="Collection">video_library</mat-icon></div>
+          } @else if (media.media_type === 'Case') {
+            <div mat-card-avatar class="type"><span class="material-symbols-outlined">books_movies_and_music</span></div>
+          } @else if (media.media_type === 'UHD') {
+            <div mat-card-avatar class="type"><mat-icon class="UHD">4k</mat-icon></div>
+          } @else {
+            <div mat-card-avatar class="{{media.media_type}}"></div>
+          }
           <mat-card-title>{{media.title}}
             @if (Media.displayWorking(media.is_working) === 'true') {
               <mat-icon class="verified">verified</mat-icon>
@@ -27,7 +48,7 @@
           </mat-card-title>
           <mat-card-subtitle>{{media.barcode}} {{Media.displayLot(media.lot)}}</mat-card-subtitle>
           <mat-card-subtitle>{{media.parent}} {{Media.displayOrdinal(media.ordinal)}}</mat-card-subtitle>
-          <span class="quantity">{{Media.displayQuantity(media.quantity)}}</span>
+<!--          <span class="quantity">{{Media.displayQuantity(media.quantity)}}</span>-->
         </mat-card-header>
       </mat-card>
     </ng-container>

@@ -15,4 +15,7 @@ export class DialogService {
   setType(type: string) {
     this.type = type;
   }
+  openBarcodeDialog() {
+    this.dialog.open(DialogComponent, {});
+  }
 }

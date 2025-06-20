@@ -1,11 +1,6 @@
 <ion-header [translucent]="true">
   <app-navbar></app-navbar>
-</ion-header>
-<ion-content [fullscreen]="true">
-<!--  <ion-header collapse="condense">-->
-<!--    <app-navbar></app-navbar>-->
-<!--  </ion-header>-->
-  <div class="first">
+  <div class="top">
     <h2>Lots</h2>
     <div class="toolbar1">
       <mat-form-field class="bar" appearance="outline" color="accent">
@@ -17,11 +12,30 @@
       </mat-form-field>
       <button class="addButton" mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>
     </div>
+  </div>
+</ion-header>
+<ion-content [fullscreen]="true">
+<!--  <ion-header collapse="condense">-->
+<!--    <app-navbar></app-navbar>-->
+<!--  </ion-header>-->
+  <div class="first">
+<!--    <h2>Lots</h2>-->
+<!--    <div class="toolbar1">-->
+<!--      <mat-form-field class="bar" appearance="outline" color="accent">-->
+<!--        <input #searchbar matInput placeholder="Search" [formControl]="searchControl">-->
+<!--        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">-->
+<!--          <mat-icon>close</mat-icon>-->
+<!--        </button>-->
+<!--        <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>-->
+<!--      </mat-form-field>-->
+<!--      <button class="addButton" mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>-->
+<!--    </div>-->
     <ng-container *ngFor="let lot of results">
       <mat-card appearance="outlined">
         <mat-card-header>
           <div mat-card-avatar>
-            <span class="material-symbols-outlined">home_storage</span>
+<!--            <span class="material-symbols-outlined">home_storage</span>-->
+            <mat-icon class="lot">subscriptions</mat-icon>
           </div>
           <mat-card-title>{{lot.title}}</mat-card-title>
           <mat-card-subtitle>{{Lot.convertToDate(lot.aquisition_date)}} {{Lot.displayCost(lot.cost)}}</mat-card-subtitle>

@@ -3,13 +3,15 @@ import {CacheHelper, CoreService} from '@devfu/common';
 import {HttpClient} from '@angular/common/http';
 import {Media} from '../models/media.model';
 import {Observable} from 'rxjs';
-import {Lot} from '../models/lot.model';
+import {MediaView} from '../models/media-view.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MediaService extends CoreService {
   cache = new CacheHelper<Media>();
+  cacheView = new CacheHelper<MediaView>()
+
   constructor(protected http: HttpClient) {
     super('media');
     console.log('MediaService Ready...');
@@ -22,12 +24,25 @@ export class MediaService extends CoreService {
     this.cache.invalidateCollection();
     return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(barcode), this.options));
   }
-  getParents(): Observable<Media[]> {
-    this.cache.invalidateCollection();
-    return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(), this.options));
+  getMedia(mediaID: number): Observable<Media> {
+    return this.cache.return(mediaID,
+      this.http.get<Media>(this.endpoint(mediaID), this.options)
+    );
+  }
+  updateMedia(media: Media): Observable<Media> {
+    this.cache.invalidate(media.id);
+    return this.http.put<Media>(this.endpoint(media.id), JSON.stringify(media), this.options);
+  }
+  getParents(): Observable<MediaView[]> {
+    this.cacheView.invalidateCollection();
+    return this.cacheView.returnAll(this.http.get<MediaView[]>(this.endpoint(), this.options));
   }
   getParentsWithBarcode(): Observable<Media[]> {
     this.cache.invalidateCollection();
     return this.cache.returnAll(this.http.get<Media[]>(this.buildEndpoint('media', 1, 'barcode'), this.options));
+  }
+  deleteMedia(mediaID: number): Observable<any> {
+    this.cache.invalidate(mediaID);
+    return this.http.delete<any>(this.endpoint(mediaID), this.options);
   }
 }

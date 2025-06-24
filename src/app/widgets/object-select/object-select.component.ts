@@ -47,7 +47,7 @@ export class ObjectSelectComponent implements OnInit {
     @Output() valueChange = new EventEmitter<number>();
     @Input() object: any;
     @Output() objectChange = new EventEmitter<any>();
-
+    @Input() disabled:boolean = false;
     @Input() label: string = 'Select';
     @Input() objectType: string = '';
     @Input() displayFn!: Function;
@@ -58,7 +58,7 @@ export class ObjectSelectComponent implements OnInit {
 
     selectObjects: any[] = [];
     shownObjects: any[] = [...this.selectObjects];
-    formControl: FormControl = new FormControl<string | Lot>('');
+    formControl: FormControl = new FormControl<any>('');
     @ViewChild('input') input!: ElementRef<HTMLInputElement>;
 
     constructor(protected multiService: MultiService, private dialogService: DialogService) {
@@ -74,15 +74,18 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.multiService.get(this.objectType).subscribe( objects => {
-            this.selectObjects = objects;
-            this.shownObjects = this.selectObjects;
-            if (this.value) {
-                let o = objects.find((v,i,a) => { return v?.id === this.value});
-                this.formControl.setValue(o);
-            }
-        });
-        this.formControl.valueChanges.subscribe(value => this.processFormControlChanges(value));
+      if (this.disabled) {
+        this.formControl.disable();
+      }
+      this.multiService.get(this.objectType).subscribe( objects => {
+          this.selectObjects = objects;
+          this.shownObjects = this.selectObjects;
+          if (this.value) {
+              let o = objects.find((v,i,a) => { return v?.id === this.value});
+              this.formControl.setValue(o);
+          }
+      });
+      this.formControl.valueChanges.subscribe(value => this.processFormControlChanges(value));
     }
 
     displayText(obj: any): string {
@@ -112,6 +115,16 @@ export class ObjectSelectComponent implements OnInit {
       return '';
     }
 
+    enable() {
+      this.disabled = false;
+      this.formControl.enable();
+    }
+
+    disable() {
+      this.disabled = true;
+      this.formControl.disable();
+    }
+
     createNew() {
         let component = editComponentFactory(this.objectType);
         this.dialogService.open<typeof component>(component, {}).subscribe((x: any) => {
@@ -121,74 +134,87 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     processFormControlChanges(v: string | any) {
-      // console.log('processFormControlChanges');
-      // console.log(v);
       if (typeof v === 'string') {
         this.updateFilter(v);
         this.objectChange.emit(v);
       }
       if (typeof (v) === 'object') {
+        // if (v) {
+        //   let new_v: string = v.title
+        //   if (this.objectType === 'barcode') {
+        //     new_v = v.barcode;
+        //   }
+        //   this.updateFilter(new_v);
+        //   this.objectChange.emit(new_v);
+        // }
         if (v) {
-          let new_v: string = v.title
-          if (this.objectType === 'barcode') {
-            new_v = v.barcode;
-          }
-          this.updateFilter(new_v);
-          this.objectChange.emit(new_v);
+          this.updateFilter(v);
+          this.objectChange.emit(v);
         }
       }
       // console.log(this.formControl.value);
     }
 
-    private updateFilter(search: string) {
+    private updateFilter(search: string | Media | Lot) {
       // if (!search) {
       //   this.shownObjects = this.selectObjects;
       //   return;
       // }
-      const filter = search.toLowerCase().trim().split(" ").join("");
-      this.shownObjects = this.selectObjects.filter(
-        o => {
-          if (this.displayField === 'barcode') {
-            return o.barcode.toLowerCase().trim().split(" ").join("").includes(filter);
+      if (typeof search === 'object') {
+        this.shownObjects = this.selectObjects.filter(v => search.id == v.id);
+      }
+      else {
+        const filter = search.toLowerCase().trim().split(" ").join("");
+        this.shownObjects = this.selectObjects.filter(
+          o => {
+            if (this.displayField === 'barcode') {
+              return o.barcode.toLowerCase().trim().split(" ").join("").includes(filter);
+            }
+            else {
+              return o.title.toLowerCase().trim().split(" ").join("").includes(filter);
+            }
           }
-          else {
-            return o.title.toLowerCase().trim().split(" ").join("").includes(filter);
-          }
-        }
-      );
+        );
+      }
     }
 
     focus() {
       this.input.nativeElement.focus();
     }
 
-    setInputs(input: string) {
-      // console.log(input);
+    setInputs(input: number) {
       if (input) {
-        // console.log(input);
-        for (let i= 0; i < this.selectObjects.length; i++) {
-          if (this.objectType === 'lot') {
-            if (this.selectObjects[i].title === input) {
-              this.formControl.reset(i);
-              break;
-            }
-          } else if (this.objectType === 'media') {
-            if (this.selectObjects[i].title === input) {
-              this.formControl.reset(i);
-              break;
+        setTimeout(() => {
+          for (let i = 0; i < this.selectObjects.length; i++) {
+            if (this.selectObjects[i].id == input) {
+              this.formControl.reset(this.selectObjects[i]);
             }
           }
-        }
+        }, 200)
+        // console.log(input);
+        // for (let i= 0; i < this.selectObjects.length; i++) {
+        //   if (this.objectType === 'lot') {
+        //     if (this.selectObjects[i].title === input) {
+        //       this.formControl.reset(i);
+        //       break;
+        //     }
+        //   } else if (this.objectType === 'media') {
+        //     if (this.selectObjects[i].title === input) {
+        //       this.formControl.reset(i);
+        //       break;
+        //     }
+        //   }
+        // }
         // this.formControl.reset(input);
         // console.log(this.formControl.value);
         // this.input.nativeElement.value = input;
         // this.processFormControlChanges(input)
       }
-      else if (input === '') {
-        // console.log('no input');
-        this.formControl.reset();
-        // console.log(this.formControl.value);
-      }
+      // else if (input === '') {
+      //   // console.log('no input');
+      //   this.formControl.reset();
+      //   // console.log(this.formControl.value);
+      // }
     }
 
     // private updateFilter(search: string = '') {

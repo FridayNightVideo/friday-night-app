@@ -19,7 +19,7 @@
         }
     </mat-autocomplete>
     <mat-error *ngIf="error">{{ error }}</mat-error>
-    <button matSuffix mat-icon-button (click)="formControl.setValue('')" [disabled]="!formControl.value">
+    <button matSuffix mat-icon-button (click)="formControl.setValue('')" [disabled]="!formControl.value || disabled">
         <mat-icon class="clear-field" matSuffix>close</mat-icon>
     </button>
     <button matSuffix mat-icon-button *ngIf="enableNew" (click)="createNew()">

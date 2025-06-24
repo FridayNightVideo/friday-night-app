@@ -1,42 +1,29 @@
-import {ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {
-  IonButton,
-  IonButtons,
-  IonCol,
   IonContent,
-  IonGrid,
-  IonHeader,
-  IonRow,
-  IonSearchbar, IonToolbar
+  IonHeader
 } from '@ionic/angular/standalone';
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {NgForOf, NgIf} from '@angular/common';
 import {MediaService} from '../../../services/media.service';
-import {Media} from '../../../models/media.model';
 import {Router} from '@angular/router';
 import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatFormField, MatSuffix} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
 import {MatInput} from '@angular/material/input';
-import {
-  MatCell,
-  MatCellDef,
-  MatColumnDef,
-  MatHeaderCell, MatHeaderCellDef,
-  MatHeaderRow, MatHeaderRowDef, MatNoDataRow, MatRow, MatRowDef, MatTable,
-  MatTableDataSource
-} from '@angular/material/table';
 import {Lot} from '../../../models/lot.model';
-import {MatPaginator, MatPaginatorIntl} from '@angular/material/paginator';
 import {
   MatCard,
   MatCardAvatar,
-  MatCardContent,
   MatCardHeader,
   MatCardSubtitle,
   MatCardTitle
 } from '@angular/material/card';
+import {DialogService} from '@devfu/common';
+import {DialogComponent} from '../../../widgets/dialog/dialog.component';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {MediaView} from '../../../models/media-view.model';
 
 @Component({
   selector: 'app-media-view',
@@ -55,20 +42,7 @@ import {
     MatSuffix,
     NgIf,
     ReactiveFormsModule,
-    MatCell,
-    MatCellDef,
-    MatColumnDef,
-    MatHeaderCell,
-    MatHeaderRow,
-    MatHeaderRowDef,
-    MatRow,
-    MatRowDef,
-    MatTable,
-    MatNoDataRow,
-    MatHeaderCellDef,
-    MatPaginator,
     MatCard,
-    MatCardContent,
     MatCardHeader,
     MatCardSubtitle,
     MatCardTitle,
@@ -78,16 +52,17 @@ import {
 })
 export class MediaViewComponent  implements OnInit {
 
-  media: Media[] = [];
+  media: MediaView[] = [];
   public results = [...this.media];
-  displayedColumns: string[] = ['title', 'media_type', 'parent', 'lot', 'barcode', 'ordinal', 'quantity', 'media_condition', 'working'];
-  dataSource!: MatTableDataSource<Media>;
+  clickedClear: boolean = false;
+  // displayedColumns: string[] = ['title', 'media_type', 'parent', 'lot', 'barcode', 'ordinal', 'quantity', 'media_condition', 'working'];
+  // dataSource!: MatTableDataSource<Media>;
   searchControl: FormControl<string> = new FormControl<any>('');
   @ViewChild('searchbar') searchbar!: ElementRef<HTMLInputElement>;
-  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator = new MatPaginator(new MatPaginatorIntl(), ChangeDetectorRef.prototype);
+  // @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator = new MatPaginator(new MatPaginatorIntl(), ChangeDetectorRef.prototype);
   //@ViewChild(IonSearchbar) searchbar!: IonSearchbar;
 
-  constructor(private mediaService: MediaService, protected router: Router) { }
+  constructor(private snackBar:MatSnackBar, private mediaService: MediaService, protected router: Router, private dialogService: DialogService) { }
 
   ngOnInit() {
     this.mediaService.getParents().subscribe(media_entries => {
@@ -105,6 +80,41 @@ export class MediaViewComponent  implements OnInit {
   }
   addMedia() {
     this.router.navigateByUrl('/media/create').then();
+  }
+  deleteMedia(current_media: MediaView) {
+    this.clickedClear = true;
+    this.dialogService.open<DialogComponent>(DialogComponent, {
+      data: {
+        title: "Delete Media?",
+        content: "Are you sure you want to permanently delete this media?",
+        positive_action: "Confirm",
+        negative_action: "Cancel"
+      }
+    }).subscribe(dialog => {
+      if (dialog === 'confirm') {
+        this.mediaService.deleteMedia(current_media.id).subscribe({
+          next: () => {
+            // this.router.navigate([this.back]).then(() => {
+            //     this.snackBar.open(`Contact '${this.contact.name}' deleted`, 'Dismiss');
+            //   }
+            // );
+            this.mediaService.getParents().subscribe(media_entries => {
+              this.media = media_entries;
+              this.results = this.media;
+            })
+            this.snackBar.open(`Media '${current_media.title}' deleted`, 'Dismiss');
+          }, error: (err) => {
+            console.log(err);
+          }
+        });
+      }
+    })
+  }
+  view(current_media: MediaView) {
+    if (!this.clickedClear) {
+      this.router.navigateByUrl(`/media/${current_media.id}`).then();
+    }
+    this.clickedClear = false;
   }
   // handleInput(event: Event) {
   //   const target = event.target as HTMLIonSearchbarElement;
@@ -132,6 +142,6 @@ export class MediaViewComponent  implements OnInit {
     });
   }
 
-  protected readonly Media = Media;
+  protected readonly Media = MediaView;
   protected readonly Lot = Lot;
 }

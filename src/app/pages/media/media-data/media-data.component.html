@@ -24,7 +24,7 @@
               </mat-form-field>
             </div>
             <div class="start-flex-container">
-              <button mat-stroked-button (click)="dialogService.openDialog()">Cancel</button>
+              <button mat-stroked-button (click)="cancel()">Cancel</button>
               <button class="next" mat-flat-button color="primary" (click)="findBarcode()">Next</button>
             </div>
           </mat-card-content>
@@ -104,7 +104,7 @@
             </div>
             <div class="flex-container">
               <div class="left">
-                <button class="bottom" mat-stroked-button (click)="dialogService.openDialog()">Cancel</button>
+                <button class="bottom" mat-stroked-button (click)="cancel()">Cancel</button>
               </div>
               <div class="right">
                 <button class="bottom" [disabled]="!validate()" mat-flat-button color="primary" (click)="saveCurrent()">Save</button>

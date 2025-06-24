@@ -28,7 +28,7 @@
 <!--      <button class="addButton" mat-flat-button (click)="addMedia()"><mat-icon>add</mat-icon><span>Add</span></button>-->
 <!--    </div>-->
     <ng-container *ngFor="let media of results">
-      <mat-card appearance="outlined">
+      <mat-card appearance="outlined" (click)="view(media)">
         <mat-card-header>
           @if (media.media_type === 'Collection') {
             <div mat-card-avatar class="none"><mat-icon class="Collection">video_library</mat-icon></div>
@@ -46,8 +46,12 @@
               <mat-icon class="dangerous">dangerous</mat-icon>
             }
           </mat-card-title>
-          <mat-card-subtitle>{{media.barcode}} {{Media.displayLot(media.lot)}}</mat-card-subtitle>
-          <mat-card-subtitle>{{media.parent}} {{Media.displayOrdinal(media.ordinal)}}</mat-card-subtitle>
+          <mat-card-subtitle>{{media.barcode}} {{Media.displayInput(media.lot)}}</mat-card-subtitle>
+          <mat-card-subtitle>{{Media.displayInput(media.quantity.toString())}}</mat-card-subtitle>
+          <mat-card-subtitle>{{media.parent}} {{Media.displayInput(media.ordinal)}}</mat-card-subtitle>
+          <button mat-icon-button matSuffix color="primary" type="button" (click)="deleteMedia(media)" aria-label="Clear">
+            <mat-icon>close</mat-icon>
+          </button>
 <!--          <span class="quantity">{{Media.displayQuantity(media.quantity)}}</span>-->
         </mat-card-header>
       </mat-card>

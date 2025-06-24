@@ -1,5 +1,6 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {
+  MAT_DIALOG_DATA,
   MatDialogActions,
   MatDialogClose,
   MatDialogContent,
@@ -7,9 +8,6 @@ import {
   MatDialogTitle
 } from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
-import {LotService} from '../../services/lot.service';
-import {Router} from '@angular/router';
-import {DialogService} from '../../services/dialog.service';
 
 @Component({
   selector: 'app-dialog',
@@ -24,14 +22,13 @@ import {DialogService} from '../../services/dialog.service';
   ]
 })
 export class DialogComponent {
-  readonly dialogRef = inject(MatDialogRef<DialogComponent>);
-  constructor(private router: Router, protected dialogService: DialogService) {}
-  back() {
-    if (this.dialogService.type === 'Lot') {
-      this.router.navigateByUrl('/lot').then();
-    }
-    else {
-      this.router.navigateByUrl('/media').then();
-    }
+  protected dialogRef = inject(MatDialogRef<DialogComponent>);
+  protected data = inject(MAT_DIALOG_DATA);
+  constructor() {}
+  cancel() {
+    this.dialogRef.close('cancel');
+  }
+  confirm () {
+    this.dialogRef.close('confirm');
   }
 }

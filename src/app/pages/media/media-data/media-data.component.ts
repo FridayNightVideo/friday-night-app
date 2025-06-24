@@ -8,21 +8,20 @@ import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {Media} from '../../../models/media.model';
 import {HttpErrorResponse} from '@angular/common/http';
 import {Router} from '@angular/router';
-import {Lot} from '../../../models/lot.model';
 import {MediaService} from '../../../services/media.service';
 import {LotService} from '../../../services/lot.service';
 import {NgIf} from '@angular/common';
 import {ObjectSelectComponent} from '../../../widgets/object-select/object-select.component';
-import {MatButton, MatFabButton, MatIconButton} from '@angular/material/button';
+import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
 import {MatError, MatFormField, MatSuffix} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
 import {MatInput, MatLabel} from '@angular/material/input';
 import {ValidationError} from '../../../models/validation-error.model';
 import {MatSelectModule} from '@angular/material/select';
-import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
-import {DialogService} from '../../../services/dialog.service';
+import {DialogService} from '@devfu/common';
+import {DialogComponent} from '../../../widgets/dialog/dialog.component';
 
 @Component({
   selector: 'app-media-data',
@@ -38,7 +37,6 @@ import {DialogService} from '../../../services/dialog.service';
     MatCardContent,
     MatCardHeader,
     MatError,
-    MatFabButton,
     MatFormField,
     MatIcon,
     MatIconButton,
@@ -69,10 +67,10 @@ export class MediaDataComponent implements OnInit {
   @ViewChild('parent') input_parent!: ObjectSelectComponent;
   @ViewChild('lot') input_lot!: ObjectSelectComponent;
   @ViewChild('title') input_title!: ElementRef<HTMLInputElement>;
-  constructor(private mediaService: MediaService, private lotService: LotService, private router: Router, protected dialogService: DialogService) { }
+  constructor(private mediaService: MediaService, private lotService: LotService, private router: Router, private dialogService: DialogService) { }
   ngOnInit() {
     this.initFormGroup();
-    this.dialogService.setType('Barcode');
+    // this.dialogService.setType('Barcode');
     // console.log(this.dialogService.type);
     // this.lotService.getLots().subscribe(entries => {
     //   this.lots = entries;
@@ -125,7 +123,7 @@ export class MediaDataComponent implements OnInit {
         console.log(m);
         if (m.length == 1) {
           this.media = m[0];
-          console.log(this.media);
+          //console.log(this.media);
           this.setFormGroup(this.media);
         }
         else {
@@ -138,10 +136,40 @@ export class MediaDataComponent implements OnInit {
       })
     }
     this.entered_barcode = true;
-    this.dialogService.setType('Media');
+    // this.dialogService.setType('Media');
     setTimeout(() => {
       this.input_title.nativeElement.focus();
     }, 50)
+  }
+  cancel() {
+    if (this.entered_barcode) {
+      this.dialogService.open<DialogComponent>(DialogComponent, {
+        data: {
+          title: "Cancel Media",
+          content: "Are you sure you would like to cancel this media entry?",
+          positive_action: "Yes",
+          negative_action: "No"
+        }
+      }).subscribe(dialog => {
+        if (dialog === 'confirm') {
+          this.router.navigateByUrl('/media').then();
+        }
+      })
+    }
+    else {
+      this.dialogService.open<DialogComponent>(DialogComponent, {
+        data: {
+          title: "Cancel Barcode",
+          content: "Are you sure you would like to cancel this barcode entry?",
+          positive_action: "Yes",
+          negative_action: "No"
+        }
+      }).subscribe(dialog => {
+        if (dialog === 'confirm') {
+          this.router.navigateByUrl('/media').then();
+        }
+      })
+    }
   }
   save() {
     if (!this.validate()) {
@@ -162,7 +190,7 @@ export class MediaDataComponent implements OnInit {
     this.save();
     this.resetForm();
     this.entered_barcode = false;
-    this.dialogService.setType('Barcode');
+    // this.dialogService.setType('Barcode');
     // this.lotService.getLots().subscribe(entries => {
     //   this.lots = entries;
     // })
@@ -227,7 +255,7 @@ export class MediaDataComponent implements OnInit {
   // }
   backToBarcode() {
     this.entered_barcode = false;
-    this.dialogService.setType('Barcode');
+    // this.dialogService.setType('Barcode');
     setTimeout(() => {
       this.input.nativeElement.focus();
     }, 100)
@@ -249,7 +277,7 @@ export class MediaDataComponent implements OnInit {
     // this.mediaService.getParents().subscribe(media_entries => {
     //   this.parents = media_entries;
     // })
-    this.dialogService.setType('Barcode');
+    // this.dialogService.setType('Barcode');
     setTimeout(() => {
       this.input.nativeElement.focus();
     }, 50)
@@ -257,7 +285,7 @@ export class MediaDataComponent implements OnInit {
   ionViewWillLeave() {
     this.resetForm();
     this.entered_barcode = false;
-    this.dialogService.setType('Barcode');
+    // this.dialogService.setType('Barcode');
   }
   // ionViewWillEnter() {
   //

@@ -16,15 +16,12 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {NgIf} from '@angular/common';
 import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
 import {MatIcon} from '@angular/material/icon';
-import {MatButton, MatFabButton, MatIconButton} from '@angular/material/button';
-import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
+import {MatButton, MatIconButton} from '@angular/material/button';
 import {min} from 'rxjs';
-import {Calendar} from 'primeng/calendar';
 import {DatePicker} from 'primeng/datepicker';
-import {FloatLabel} from 'primeng/floatlabel';
 import {MatDialog} from '@angular/material/dialog';
 import {DialogComponent} from '../../../widgets/dialog/dialog.component';
-import {DialogService} from '../../../services/dialog.service';
+import {DialogService} from '@devfu/common';
 
 @Component({
   selector: 'app-lot-data',
@@ -43,14 +40,8 @@ import {DialogService} from '../../../services/dialog.service';
     MatCardHeader,
     MatIcon,
     MatIconButton,
-    MatDatepickerInput,
-    MatDatepickerToggle,
-    MatDatepicker,
     MatButton,
-    MatFabButton,
-    Calendar,
-    DatePicker,
-    FloatLabel
+    DatePicker
   ]
 })
 export class LotDataComponent implements OnInit {
@@ -60,17 +51,16 @@ export class LotDataComponent implements OnInit {
   //   date: new FormControl(null)
   // })
   date: Date = new Date();
-  protected readonly minDate: Date = new Date(1500, 0, 1);
-  protected readonly maxDate: Date = new Date(this.date.getFullYear()+1, this.date.getMonth(), this.date.getDate());
+  // protected readonly minDate: Date = new Date(1500, 0, 1);
+  // protected readonly maxDate: Date = new Date(this.date.getFullYear()+1, this.date.getMonth(), this.date.getDate());
   error: any;
   fieldErrors: { [field: string]: string } = {};
   @ViewChild('input') input!: ElementRef<HTMLInputElement>;
   //@ViewChild(IonInput) input!: IonInput;
   readonly dialog: MatDialog = inject(MatDialog);
-  constructor(private lotService: LotService, protected router: Router, protected dialogService: DialogService) {}
+  constructor(private lotService: LotService, protected router: Router, private dialogService: DialogService) {}
   ngOnInit() {
     this.initFormGroup();
-    this.dialogService.type = 'Lot';
   }
   initFormGroup() {
     let newLot = new Lot();
@@ -94,6 +84,20 @@ export class LotDataComponent implements OnInit {
     else {
       return `${maxLength - input.length} characters remaining`;
     }
+  }
+  cancel() {
+    this.dialogService.open<DialogComponent>(DialogComponent, {
+      data: {
+        title: "Cancel Lot",
+        content: "Are you sure you would like to cancel this lot entry?",
+        positive_action: "Yes",
+        negative_action: "No"
+      }
+    }).subscribe(dialog => {
+      if (dialog === 'confirm') {
+        this.router.navigateByUrl('/lot').then();
+      }
+    })
   }
   save() {
     if (!this.validate()) {

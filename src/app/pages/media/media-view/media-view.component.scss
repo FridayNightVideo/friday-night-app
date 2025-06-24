@@ -196,6 +196,7 @@ mat-card-header {
   align-items: center;
   justify-content: space-between;
   padding-top: 0.5em;
+  padding-right: 0.3em ;
 }
 mat-card-title, mat-card-subtitle {
   min-width: 21em;
@@ -222,6 +223,18 @@ mat-card-title, mat-card-subtitle {
   margin-left: 0.5em;
   width: 4em;
 }
+//.card {
+//  display: flex;
+//  flex-direction: row;
+//  align-items: center;
+//  justify-content: space-between;
+//}
+//.card_content {
+//  display: flex;
+//  flex-direction: column;
+//  align-items: center;
+//  justify-content: center;
+//}
 @media (max-width: 711px) {
   mat-card {
     min-width: 35em;

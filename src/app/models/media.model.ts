@@ -3,8 +3,8 @@
 export class Media {
   constructor(public id: number = 0,
               public media_type: string = '',
-              public parent: string = '',
-              public lot: string = '',
+              public parent: number = 0,
+              public lot: number = 0,
               public barcode: string = '',
               public ordinal: string = '',
               public quantity: number = 1,
@@ -12,30 +12,6 @@ export class Media {
               public is_working: string = 'true',
               public title: string = ''
   ) {
-  }
-  public static displayLot(lot: string): string {
-    if (lot) {
-      return '(' + lot + ')';
-    }
-    else {
-      return '';
-    }
-  }
-  public static displayOrdinal(ordinal: string): string {
-    if (ordinal) {
-      return '(' + ordinal + ')';
-    }
-    else {
-      return '';
-    }
-  }
-  public static displayWorking(working: string): string {
-    if (Number(working) == 0) {
-      return 'false';
-    }
-    else {
-      return 'true';
-    }
   }
   public static displayQuantity(quantity: number): string {
     if (quantity) {

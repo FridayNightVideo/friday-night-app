@@ -21,4 +21,8 @@ export class LotService extends CoreService {
     this.cache.invalidateCollection();
     return this.cache.returnAll(this.http.get<Lot[]>(this.endpoint(), this.options));
   }
+  deleteLot(lotID: number): Observable<any> {
+    this.cache.invalidate(lotID);
+    return this.http.delete<any>(this.endpoint(lotID), this.options);
+  }
 }

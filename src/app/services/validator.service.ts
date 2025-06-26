@@ -7,6 +7,28 @@ import {AbstractControl, ValidationErrors, ValidatorFn} from '@angular/forms';
 export class ValidatorService {
   constructor() {}
 }
+export function validObject() : ValidatorFn {
+  return (control:AbstractControl) : ValidationErrors | null => {
+    let object:number = control.value;
+    if (object == -1) {
+      return ({validObject: true});
+    }
+    else {
+      return null;
+    }
+  }
+}
+export function validObjectSelect() : ValidatorFn {
+  return (control:AbstractControl): ValidationErrors | null => {
+    if (typeof control.value === 'number') {
+      let object:number = control.value;
+      if (object == -1) {
+        return ({validObjectSelect: true});
+      }
+    }
+    return null;
+  }
+}
 export function validCost() : ValidatorFn {
   return (control:AbstractControl) : ValidationErrors | null => {
     let cost:String = control.value;

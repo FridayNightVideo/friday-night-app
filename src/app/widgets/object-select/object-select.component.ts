@@ -5,11 +5,9 @@ import {
   Input,
   OnInit,
   Output,
-  SimpleChanges,
-  Type,
   ViewChild
 } from '@angular/core';
-import {FormControl, ReactiveFormsModule} from '@angular/forms';
+import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MultiService} from '../../services/multi.service';
 import {editComponentFactory} from '../../helpers/edit-component.factory';
 import {DialogService} from '@devfu/common';
@@ -20,6 +18,7 @@ import {NgForOf, NgIf} from '@angular/common';
 import {MatIcon} from '@angular/material/icon';
 import {Media} from '../../models/media.model';
 import {Lot} from '../../models/lot.model';
+import {validObjectSelect} from '../../services/validator.service';
 
 
 @Component({
@@ -58,7 +57,9 @@ export class ObjectSelectComponent implements OnInit {
 
     selectObjects: any[] = [];
     shownObjects: any[] = [...this.selectObjects];
-    formControl: FormControl = new FormControl<any>('');
+    formControl: FormControl = new FormControl<any>('', [validObjectSelect()]);
+    loop: boolean = false;
+    currentInput: string = '';
     @ViewChild('input') input!: ElementRef<HTMLInputElement>;
 
     constructor(protected multiService: MultiService, private dialogService: DialogService) {
@@ -77,14 +78,21 @@ export class ObjectSelectComponent implements OnInit {
       if (this.disabled) {
         this.formControl.disable();
       }
-      this.multiService.get(this.objectType).subscribe( objects => {
+      if (this.object) {
+        this.selectObjects = this.object;
+        this.shownObjects = this.selectObjects;
+        this.formControl.setValidators([Validators.required]);
+      }
+      else {
+        this.multiService.get(this.objectType).subscribe( objects => {
           this.selectObjects = objects;
           this.shownObjects = this.selectObjects;
           if (this.value) {
-              let o = objects.find((v,i,a) => { return v?.id === this.value});
-              this.formControl.setValue(o);
+            let o = objects.find((v,i,a) => { return v?.id === this.value});
+            this.formControl.setValue(o);
           }
-      });
+        });
+      }
       this.formControl.valueChanges.subscribe(value => this.processFormControlChanges(value));
     }
 
@@ -96,7 +104,20 @@ export class ObjectSelectComponent implements OnInit {
         }
 
         if (this.displayField) {
-            return obj[this.displayField];
+          if (typeof obj === 'number') {
+            for (let e = 0; e < this.selectObjects.length; e++) {
+              if (obj == this.selectObjects[e]['id']) {
+                return this.selectObjects[e][this.displayField];
+              }
+            }
+            if (obj == -1) {
+              return this.currentInput;
+            }
+          }
+          else if (obj === '') {
+            return '';
+          }
+          return obj[this.displayField];
         }
 
         for(let v of Object.values(obj)) {
@@ -125,6 +146,13 @@ export class ObjectSelectComponent implements OnInit {
       this.formControl.disable();
     }
 
+    refresh() {
+      this.multiService.get(this.objectType).subscribe( objects => {
+        this.selectObjects = objects;
+        this.shownObjects = this.selectObjects;
+      });
+    }
+
     createNew() {
         let component = editComponentFactory(this.objectType);
         this.dialogService.open<typeof component>(component, {}).subscribe((x: any) => {
@@ -134,23 +162,56 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     processFormControlChanges(v: string | any) {
-      if (typeof v === 'string') {
-        this.updateFilter(v);
-        this.objectChange.emit(v);
-      }
-      if (typeof (v) === 'object') {
-        // if (v) {
-        //   let new_v: string = v.title
-        //   if (this.objectType === 'barcode') {
-        //     new_v = v.barcode;
-        //   }
-        //   this.updateFilter(new_v);
-        //   this.objectChange.emit(new_v);
-        // }
-        if (v) {
+      if (!this.loop) {
+        if (typeof v === 'string') {
           this.updateFilter(v);
-          this.objectChange.emit(v);
+          if (v === '') {
+            this.objectChange.emit(v);
+            this.loop = true;
+            this.currentInput = v;
+            this.formControl.setValue(v);
+          }
+          else {
+            let counter = 0;
+            let uniqueID = 0;
+            for (let j = 0; j < this.selectObjects.length; j++) {
+              if (this.selectObjects[j].title === v) {
+                counter++;
+                uniqueID = this.selectObjects[j].id;
+              }
+            }
+            if (counter == 1 && uniqueID > 0) {
+              this.objectChange.emit(uniqueID);
+              this.loop = true;
+              this.formControl.setValue(uniqueID);
+            }
+            else {
+              this.objectChange.emit(-1);
+              this.loop = true;
+              this.currentInput = v;
+              this.formControl.setValue(-1);
+            }
+          }
         }
+        if (typeof (v) === 'object') {
+          // if (v) {
+          //   let new_v: string = v.title
+          //   if (this.objectType === 'barcode') {
+          //     new_v = v.barcode;
+          //   }
+          //   this.updateFilter(new_v);
+          //   this.objectChange.emit(new_v);
+          // }
+          if (v) {
+            this.updateFilter(v);
+            this.objectChange.emit(v);
+            this.loop = true;
+            this.formControl.setValue(v.id);
+          }
+        }
+      }
+      else {
+        this.loop = false;
       }
       // console.log(this.formControl.value);
     }
@@ -187,7 +248,7 @@ export class ObjectSelectComponent implements OnInit {
         setTimeout(() => {
           for (let i = 0; i < this.selectObjects.length; i++) {
             if (this.selectObjects[i].id == input) {
-              this.formControl.reset(this.selectObjects[i]);
+              this.formControl.reset(this.selectObjects[i].id);
             }
           }
         }, 200)

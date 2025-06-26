@@ -11,8 +11,8 @@ export const routes: Routes = [
   {path: 'dashboard', canActivate: [requiresLogin], component: MediaViewComponent},
   {path: 'media', canActivate: [requiresLogin], component: MediaViewComponent},
   {path: 'lot', canActivate: [requiresLogin], component: LotViewComponent},
-  {path: 'media/:id', canActivate: [requiresLogin], component: MediaEditComponent},
   {path: 'media/create', canActivate: [requiresLogin], component: MediaDataComponent},
+  {path: 'media/:id', canActivate: [requiresLogin], component: MediaEditComponent},
   {path: 'lot/create', canActivate: [requiresLogin], component: LotDataComponent},
   {path: 'login', component: LoginComponent},
   ...ERROR_ROUTES

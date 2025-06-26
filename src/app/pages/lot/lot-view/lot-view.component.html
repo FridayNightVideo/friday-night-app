@@ -32,17 +32,22 @@
 <!--    </div>-->
     <ng-container *ngFor="let lot of results">
       <mat-card appearance="outlined">
-        <mat-card-header>
-          <div mat-card-avatar>
-<!--            <span class="material-symbols-outlined">home_storage</span>-->
-            <mat-icon class="lot">subscriptions</mat-icon>
-          </div>
-          <mat-card-title>{{lot.title}}</mat-card-title>
-          <mat-card-subtitle>{{Lot.convertToDate(lot.aquisition_date)}} {{Lot.displayCost(lot.cost)}}</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <span>{{lot.lot_description}}</span>
-        </mat-card-content>
+        <div class="card">
+          <mat-card-header>
+            <div mat-card-avatar>
+              <!--            <span class="material-symbols-outlined">home_storage</span>-->
+              <mat-icon class="lot">subscriptions</mat-icon>
+            </div>
+            <mat-card-title>{{lot.title}}</mat-card-title>
+            <mat-card-subtitle>{{Lot.convertToDate(lot.aquisition_date)}} {{Lot.displayCost(lot.cost)}}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <span>{{lot.lot_description}}</span>
+          </mat-card-content>
+        </div>
+        <button mat-icon-button matSuffix color="primary" type="button" (click)="deleteLot(lot)" aria-label="Clear">
+          <mat-icon>close</mat-icon>
+        </button>
       </mat-card>
     </ng-container>
     <mat-card class="error" appearance="outlined" *ngIf="results.length === 0 && lots.length !== 0">

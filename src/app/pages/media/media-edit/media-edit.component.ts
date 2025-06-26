@@ -18,7 +18,7 @@ import {ObjectSelectComponent} from '../../../widgets/object-select/object-selec
 import {HttpErrorResponse} from '@angular/common/http';
 import {ValidationError} from '../../../models/validation-error.model';
 import {DialogComponent} from '../../../widgets/dialog/dialog.component';
-import {Lot} from '../../../models/lot.model';
+import {validObject} from '../../../services/validator.service';
 
 @Component({
   selector: 'app-media-edit',
@@ -83,8 +83,8 @@ export class MediaEditComponent  implements OnInit {
     this.formGroup = new FormGroup<any>({
       barcode: new FormControl(newMedia.barcode),
       title: new FormControl(newMedia.title, [Validators.required]),
-      parent: new FormControl(newMedia.parent),
-      lot: new FormControl(newMedia.lot),
+      parent: new FormControl(newMedia.parent, [validObject()]),
+      lot: new FormControl(newMedia.lot, [validObject()]),
       media_type: new FormControl(newMedia.media_type, [Validators.required]),
       media_condition: new FormControl(newMedia.media_condition, [Validators.required]),
       ordinal: new FormControl(newMedia.ordinal),
@@ -137,7 +137,10 @@ export class MediaEditComponent  implements OnInit {
       }
       this.media = Media.assign(this.formGroup.value);
       let handleResult = {
-        next: () => this.reset(),
+        next: () => {
+          this.reset();
+          this.input_parent.refresh();
+        },
         error: (e: HttpErrorResponse) => this.handleError(e)
       };
       this.media.id = this.mediaID;
@@ -195,11 +198,34 @@ export class MediaEditComponent  implements OnInit {
     //
     // }
   }
-  setInput(input: Media|Lot, type: string) {
+  setInput(input: any, type: string) {
     // if (input && type === "barcode") {
     //   this.formGroup.controls['barcode'].setValue(input);
     // } else
-    if (input && type === "media") {
+    if (!input) {
+      if (type === 'media') {
+        this.formGroup.controls['parent'].setValue(0);
+      }
+      else if (type === 'lot') {
+        this.formGroup.controls['lot'].setValue(0);
+      }
+    } else if (typeof input === 'number') {
+      if (type === 'media') {
+        if (input == -1) {
+          this.formGroup.controls['parent'].setValue(-1);
+        }
+        else {
+          this.formGroup.controls['parent'].setValue(input);
+        }
+      } else if (type === 'lot') {
+        if (input == -1) {
+          this.formGroup.controls['lot'].setValue(-1);
+        }
+        else {
+          this.formGroup.controls['lot'].setValue(input);
+        }
+      }
+    } else if (input && type === "media") {
       this.formGroup.controls['parent'].setValue(input.id);
     } else if (input && type === "lot") {
       this.formGroup.controls['lot'].setValue(input.id);

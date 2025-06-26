@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {
   IonContent,
   IonHeader
@@ -11,10 +11,12 @@ import {Lot} from '../../../models/lot.model';
 import {LotService} from '../../../services/lot.service';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
-import {MatPaginator, MatPaginatorIntl} from '@angular/material/paginator';
 import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 import {MatFormField, MatSuffix} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
+import {DialogComponent} from '../../../widgets/dialog/dialog.component';
+import {DialogService} from '@devfu/common';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-lot-view',
@@ -44,14 +46,15 @@ export class LotViewComponent  implements OnInit {
 
   lots: Lot[] = [];
   results: Lot[] = [...this.lots];
+  clickedClear: boolean = false;
   // displayedColumns: string[] = ['title', 'acquisition_date', 'cost', 'description'];
   // dataSource!: MatTableDataSource<Lot>;
   searchControl: FormControl<string> = new FormControl<any>('');
   @ViewChild('searchbar') searchbar!: ElementRef<HTMLInputElement>;
-  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator = new MatPaginator(new MatPaginatorIntl(), ChangeDetectorRef.prototype);
+  // @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator = new MatPaginator(new MatPaginatorIntl(), ChangeDetectorRef.prototype);
   //@ViewChild(IonSearchbar) searchbar!: IonSearchbar;
 
-  constructor(private lotService: LotService, protected router: Router) { }
+  constructor(private snackBar:MatSnackBar, private lotService: LotService, protected router: Router, private dialogService: DialogService) { }
 
   ngOnInit() {
     this.lotService.getLots().subscribe(entries => {
@@ -92,6 +95,35 @@ export class LotViewComponent  implements OnInit {
       this.results = this.lots.filter((l) => l.title.toLowerCase().trim().split(" ").join("").includes(query));
       // this.dataSource.filter = value;
     });
+  }
+  deleteLot(current_lot: Lot) {
+    this.clickedClear = true;
+    this.dialogService.open<DialogComponent>(DialogComponent, {
+      data: {
+        title: "Delete Lot?",
+        content: "Are you sure you want to permanently delete this lot?",
+        positive_action: "Confirm",
+        negative_action: "Cancel"
+      }
+    }).subscribe(dialog => {
+      if (dialog === 'confirm') {
+        this.lotService.deleteLot(current_lot.id).subscribe({
+          next: () => {
+            // this.router.navigate([this.back]).then(() => {
+            //     this.snackBar.open(`Contact '${this.contact.name}' deleted`, 'Dismiss');
+            //   }
+            // );
+            this.lotService.getLots().subscribe(media_entries => {
+              this.lots = media_entries;
+              this.results = this.lots;
+            })
+            this.snackBar.open(`Lot '${current_lot.title}' deleted`, 'Dismiss');
+          }, error: (err) => {
+            console.log(err);
+          }
+        });
+      }
+    })
   }
 
   protected readonly Lot = Lot;

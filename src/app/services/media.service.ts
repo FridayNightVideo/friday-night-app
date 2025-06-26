@@ -22,7 +22,7 @@ export class MediaService extends CoreService {
   }
   checkForBarcode(barcode: string): Observable<Media[]> {
     this.cache.invalidateCollection();
-    return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(barcode), this.options));
+    return this.cache.returnAll(this.http.get<Media[]>(this.buildEndpoint('media', 'create', barcode), this.options));
   }
   getMedia(mediaID: number): Observable<Media> {
     return this.cache.return(mediaID,
@@ -36,6 +36,10 @@ export class MediaService extends CoreService {
   getParents(): Observable<MediaView[]> {
     this.cacheView.invalidateCollection();
     return this.cacheView.returnAll(this.http.get<MediaView[]>(this.endpoint(), this.options));
+  }
+  getParentsWithID(): Observable<Media[]> {
+    this.cache.invalidateCollection();
+    return this.cache.returnAll(this.http.get<Media[]>(this.buildEndpoint('media', 1, 'parent'), this.options));
   }
   getParentsWithBarcode(): Observable<Media[]> {
     this.cache.invalidateCollection();

@@ -17,7 +17,7 @@ export class MultiService {
 
     get(entityType: string): Observable<any[]> {
         if (entityType === 'media') {
-          return this.mediaService.getParents();
+          return this.mediaService.getParentsWithID();
         }
         if (entityType === 'lot') {
           return this.lotService.getLots();

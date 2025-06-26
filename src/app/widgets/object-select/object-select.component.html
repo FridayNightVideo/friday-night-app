@@ -11,7 +11,7 @@
         </mat-option>
         @if (objectType !== 'barcode') {
           <mat-option [disabled]="true" *ngIf="formControl.value && shownObjects.length === 0">
-            No results for '{{ formControl.value }}'
+            No results for '{{ displayText(formControl.value) }}'
           </mat-option>
           <mat-option [disabled]="true" *ngIf="selectObjects.length === 0">
             No {{ objectType }} entries available

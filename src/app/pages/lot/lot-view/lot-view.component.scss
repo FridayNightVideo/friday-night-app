@@ -130,6 +130,22 @@ mat-card {
   //margin-right: 0.5em;
   //margin-left: 0.5em;
 }
+.lots:hover {
+  cursor: pointer;
+  background-color: rgb(245, 245, 245);
+}
+.lots:focus {
+  background-color: rgb(245, 245, 245);
+  outline: none;
+}
+.no_click_lots:hover {
+  cursor: pointer;
+  background-color: rgb(250, 249, 253);
+}
+.no_click_lots:focus {
+  background-color: rgb(245, 245, 245);
+  outline: none;
+}
 .card {
   display: flex;
   flex-direction: column;

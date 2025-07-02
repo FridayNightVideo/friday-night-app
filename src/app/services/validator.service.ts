@@ -32,7 +32,7 @@ export function validObjectSelect() : ValidatorFn {
 export function validCost() : ValidatorFn {
   return (control:AbstractControl) : ValidationErrors | null => {
     let cost:String = control.value;
-    if (cost === '') {
+    if (cost === '' || !cost) {
       return null;
     }
     cost = cost.trim().split(" ").join("");

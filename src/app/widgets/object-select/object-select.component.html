@@ -3,7 +3,7 @@
     <input #input type="text"
            matInput
            [formControl]="formControl"
-           [matAutocomplete]="auto">
+           [matAutocomplete]="auto" (keyup)="handleKeyUp($event)">
     <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayText.bind(this)">
         <mat-option *ngFor="let obj of shownObjects"
                     [value]="obj">
@@ -19,7 +19,7 @@
         }
     </mat-autocomplete>
     <mat-error *ngIf="error">{{ error }}</mat-error>
-    <button matSuffix mat-icon-button (click)="formControl.setValue('')" [disabled]="!formControl.value || disabled">
+    <button matSuffix mat-icon-button (click)="formControl.reset(null)" [disabled]="!formControl.value || disabled">
         <mat-icon class="clear-field" matSuffix>close</mat-icon>
     </button>
     <button matSuffix mat-icon-button *ngIf="enableNew" (click)="createNew()">

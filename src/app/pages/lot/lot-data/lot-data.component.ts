@@ -6,7 +6,7 @@ import {
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {validCost} from '../../../services/validator.service';
-import {Router} from '@angular/router';
+import {Navigation, Router} from '@angular/router';
 import {Lot} from '../../../models/lot.model';
 import {HttpErrorResponse} from '@angular/common/http';
 import {LotService} from '../../../services/lot.service';
@@ -17,12 +17,11 @@ import {NgIf} from '@angular/common';
 import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
 import {MatIcon} from '@angular/material/icon';
 import {MatButton, MatIconButton} from '@angular/material/button';
-import {min} from 'rxjs';
 import {DatePicker} from 'primeng/datepicker';
 import {MatDialog} from '@angular/material/dialog';
 import {DialogComponent} from '../../../widgets/dialog/dialog.component';
 import {DialogService} from '@devfu/common';
-
+import {FloatLabel} from 'primeng/floatlabel';
 @Component({
   selector: 'app-lot-data',
   templateUrl: './lot-data.component.html',
@@ -41,26 +40,29 @@ import {DialogService} from '@devfu/common';
     MatIcon,
     MatIconButton,
     MatButton,
-    DatePicker
+    DatePicker,
+    FloatLabel
   ]
 })
 export class LotDataComponent implements OnInit {
   lot: Lot = new Lot();
   formGroup!: FormGroup;
-  // formGroup2: FormGroup = new FormGroup<any>({
-  //   date: new FormControl(null)
-  // })
   date: Date = new Date();
-  // protected readonly minDate: Date = new Date(1500, 0, 1);
-  // protected readonly maxDate: Date = new Date(this.date.getFullYear()+1, this.date.getMonth(), this.date.getDate());
+  current_navigation: Navigation | null = null;
+  protected readonly minDate: Date = new Date(1500, 0, 1);
+  protected readonly maxDate: Date = new Date(this.date.getFullYear()+1, this.date.getMonth(), this.date.getDate());
   error: any;
   fieldErrors: { [field: string]: string } = {};
   @ViewChild('input') input!: ElementRef<HTMLInputElement>;
-  //@ViewChild(IonInput) input!: IonInput;
+  @ViewChild(DatePicker) date_picker!: DatePicker;
   readonly dialog: MatDialog = inject(MatDialog);
   constructor(private lotService: LotService, protected router: Router, private dialogService: DialogService) {}
   ngOnInit() {
     this.initFormGroup();
+    this.current_navigation = this.router.getCurrentNavigation();
+    if (this.current_navigation != null) {
+      this.formGroup.get('title')?.reset(this.current_navigation.extras.state?.['title']);
+    }
   }
   initFormGroup() {
     let newLot = new Lot();
@@ -71,12 +73,6 @@ export class LotDataComponent implements OnInit {
       cost: new FormControl(newLot.cost, [validCost()])
     });
   }
-  /*lotForm = new FormGroup({
-    title: new FormControl('', [Validators.required]),
-    description: new FormControl('', [Validators.required]),
-    cost: new FormControl('', [Validators.required, validCost()]),
-    aquisition_date: new FormControl('', [Validators.required])
-  })*/
   customCounterFormatter(input: string, maxLength: number) {
     if (input == null) {
       return `${1000} characters remaining`;
@@ -113,9 +109,6 @@ export class LotDataComponent implements OnInit {
     this.save();
     this.router.navigateByUrl('/lot').then();
   }
-  // handleError(error: HttpErrorResponse): void {
-  //   console.log(error);
-  // }
   handleError(error: HttpErrorResponse): void {
     let ve: ValidationError = error.error;
     if (!ve?.message) {
@@ -141,14 +134,6 @@ export class LotDataComponent implements OnInit {
     this.save();
     this.clearPage();
   }
-  /*onSubmit() {
-    this.lot_api.saveLot(this.formGroup).subscribe((response) => {console.log(response)});
-    this.resetForm();
-  }
-  submitNew() {
-    this.onSubmit();
-    this.router.navigateByUrl('/dashboard').then();
-  }*/
   resetForm(){
     this.formGroup.reset({
       title: '', description: '', cost: '', aquisition_date: ''
@@ -157,9 +142,6 @@ export class LotDataComponent implements OnInit {
   validate(): boolean {
     return this.formGroup.valid;
   }
-  // openDialog() {
-  //   this.dialog.open(DialogComponent, {});
-  // }
   clearPage() {
     // console.log(this.formGroup.get('aquisition_date')?.value);
     this.resetForm();
@@ -167,15 +149,41 @@ export class LotDataComponent implements OnInit {
       this.input.nativeElement.focus();
     }, 50)
   }
-  /*ionViewWillLeave() {
-    this.resetForm();
-  }*/
+  addPlaceholder() {
+    this.date_picker.placeholder = "Select Date...";
+  }
+  removePlaceholder() {
+    this.date_picker.placeholder = "";
+  }
   ionViewWillEnter() {
     setTimeout(() => {
       this.input.nativeElement.focus();
-    }, 50)
-    this.resetForm();
+    }, 50);
+    if (this.current_navigation != null) {
+      if (this.current_navigation.extras.state?.['title'] == null) {
+        this.resetForm();
+      }
+    }
+    else {
+      this.resetForm();
+    }
   }
-
-  protected readonly min = min;
+  ionViewWillLeave() {
+    this.current_navigation = null;
+  }
+  handleKeyUp(event: KeyboardEvent) {
+    if (event.key === "Enter") {
+      if (event.altKey && event.ctrlKey) {
+        this.cancel();
+      } else if (event.ctrlKey) {
+        if (this.validate()) {
+          this.saveCurrent();
+        }
+      } else if (event.altKey) {
+        if (this.validate()) {
+          this.saveAndNew();
+        }
+      }
+    }
+  }
 }

@@ -4,7 +4,7 @@ import {
   IonHeader
 } from '@ionic/angular/standalone';
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
-import {NgForOf, NgIf} from '@angular/common';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {MediaService} from '../../../services/media.service';
 import {Router} from '@angular/router';
 import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -47,7 +47,8 @@ import {MediaView} from '../../../models/media-view.model';
     MatCardSubtitle,
     MatCardTitle,
     NgForOf,
-    MatCardAvatar
+    MatCardAvatar,
+    NgClass
   ]
 })
 export class MediaViewComponent  implements OnInit {
@@ -58,6 +59,7 @@ export class MediaViewComponent  implements OnInit {
   // displayedColumns: string[] = ['title', 'media_type', 'parent', 'lot', 'barcode', 'ordinal', 'quantity', 'media_condition', 'working'];
   // dataSource!: MatTableDataSource<Media>;
   searchControl: FormControl<string> = new FormControl<any>('');
+  style: boolean = false;
   @ViewChild('searchbar') searchbar!: ElementRef<HTMLInputElement>;
   // @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator = new MatPaginator(new MatPaginatorIntl(), ChangeDetectorRef.prototype);
   //@ViewChild(IonSearchbar) searchbar!: IonSearchbar;
@@ -71,7 +73,7 @@ export class MediaViewComponent  implements OnInit {
       // this.dataSource.paginator = this.paginator;
       // this.dataSource.filterPredicate = this.filterEntries;
       this.results = this.media;
-    })
+    });
     this.searchControl.valueChanges.subscribe(value => {
       // this.dataSource.filter = value;
       const query = value.toLowerCase().trim().split(" ").join("") || '';
@@ -79,7 +81,12 @@ export class MediaViewComponent  implements OnInit {
     });
   }
   addMedia() {
-    this.router.navigateByUrl('/media/create').then();
+    this.router.navigateByUrl('/media/create', {
+      state: {
+        barcode: this.searchbar.nativeElement.value
+      }
+    }).then();
+    // this.router.navigateByUrl('/media/create').then();
   }
   deleteMedia(current_media: MediaView) {
     this.clickedClear = true;
@@ -116,6 +123,20 @@ export class MediaViewComponent  implements OnInit {
     }
     this.clickedClear = false;
   }
+  addStyling() {
+    this.style = true;
+  }
+  removeStyling() {
+    this.style = false;
+  }
+  getStyle(): string {
+    if (this.style) {
+      return 'no_click_media';
+    }
+    else {
+      return 'media';
+    }
+  }
   // handleInput(event: Event) {
   //   const target = event.target as HTMLIonSearchbarElement;
   //   const query = target.value?.toLowerCase().trim().split(" ").join("") || '';
@@ -129,6 +150,8 @@ export class MediaViewComponent  implements OnInit {
     if (this.router.url === '/dashboard') {
       this.router.navigateByUrl('/media').then();
     }
+    this.style = false;
+    this.searchControl.reset('');
     this.searchbar.nativeElement.focus();
     this.mediaService.getParents().subscribe(media_entries => {
       this.media = media_entries;
@@ -141,7 +164,15 @@ export class MediaViewComponent  implements OnInit {
       this.results = this.media.filter((m) => m.title.toLowerCase().trim().split(" ").join("").includes(query) || m.barcode?.toLowerCase().trim().split(" ").join("").includes(query));
     });
   }
-
+  handleKeyUp(event: KeyboardEvent) {
+    if (event.key === 'Enter' && event.ctrlKey) {
+      this.router.navigateByUrl('/media/create', {
+        state: {
+          barcode: this.searchbar.nativeElement.value
+        }
+      }).then();
+    }
+  }
   protected readonly Media = MediaView;
   protected readonly Lot = Lot;
 }

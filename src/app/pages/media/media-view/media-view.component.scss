@@ -125,6 +125,22 @@ mat-card {
   //margin-right: 0.5em;
   //margin-left: 0.5em;
 }
+.media:hover {
+  cursor: pointer;
+  background-color: rgb(245, 245, 245);
+}
+.media:focus {
+  background-color: rgb(245, 245, 245);
+  outline: none;
+}
+.no_click_media:hover {
+  cursor: pointer;
+  background-color: rgb(250, 249, 253);
+}
+.no_click_media:focus {
+  background-color: rgb(245, 245, 245);
+  outline: none;
+}
 .material-symbols-outlined {
   font-variation-settings:
     'FILL' 0,

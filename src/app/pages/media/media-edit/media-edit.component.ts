@@ -58,6 +58,7 @@ export class MediaEditComponent  implements OnInit {
   left_button: string = 'Back';
   right_button: string = 'Edit';
   @ViewChild('input') input!: ElementRef<HTMLInputElement>;
+  @ViewChild('back', {read: ElementRef}) back_button!: ElementRef<HTMLButtonElement>;
   @ViewChild('parent') input_parent!: ObjectSelectComponent;
   @ViewChild('lot') input_lot!: ObjectSelectComponent;
 
@@ -101,6 +102,9 @@ export class MediaEditComponent  implements OnInit {
       // is_working: new FormControl({value: newMedia.is_working, disabled: true}, [Validators.required])
     });
     this.formGroup.disable();
+    setTimeout(() => {
+      this.back_button.nativeElement.focus();
+    }, 10);
   }
   reset() {
     this.editing = false;
@@ -110,6 +114,7 @@ export class MediaEditComponent  implements OnInit {
     this.formGroup.disable();
     this.input_parent.disable();
     this.input_lot.disable();
+    this.back_button.nativeElement.focus();
   }
   cancel() {
     if (this.editing) {
@@ -154,6 +159,7 @@ export class MediaEditComponent  implements OnInit {
       this.left_button = 'Cancel';
       this.right_button = 'Save';
       this.input.nativeElement.focus();
+      this.input.nativeElement.setSelectionRange(this.input.nativeElement.value.length, this.input.nativeElement.value.length);
     }
   }
   handleError(error: HttpErrorResponse): void {
@@ -255,5 +261,29 @@ export class MediaEditComponent  implements OnInit {
     this.formGroup.disable();
     this.input_parent.disable();
     this.input_lot.disable();
+    this.back_button.nativeElement.focus();
+  }
+  ionViewWillEnter() {
+    this.back_button.nativeElement.focus();
+  }
+  handleKeyUp(event: KeyboardEvent) {
+    if (event.key === "Enter") {
+      if (event.altKey && event.ctrlKey) {
+        this.cancel();
+      } else if (event.ctrlKey) {
+        if (this.validate()) {
+          this.edit();
+        }
+      }
+    }
+  }
+  handleKeyEntry(key: string) {
+    if (key === 'cancel') {
+      this.cancel();
+    } else if (this.validate()) {
+      if (key === 'save') {
+        this.edit();
+      }
+    }
   }
 }

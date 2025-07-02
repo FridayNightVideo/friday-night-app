@@ -23,26 +23,16 @@ mat-form-field {
   min-width: 25em;
   width: 20vw;
 }
+//.date {
+//  //min-width: 25em;
+//  width: 80vw;
+//}
 .descript {
   min-height: 4.5em;
 }
 .middle {
   padding-top: 1em;
 }
-/*div {
-  border: 1px solid black;
-  margin-right: 5em;
-}*/
-/*ion-button {
-  border-radius: 30px;
-}*/
-ion-input, ion-textarea {
-  width: 30em;
-  margin-left: 1.05em;
-}
-//h2 {
-//  padding-right: 1em;
-//}
 .top {
   display: flex;
   flex-direction: column;
@@ -76,17 +66,11 @@ ion-input, ion-textarea {
   padding-bottom: 1em;
   width: 100%;
 }
-//.toolbar {
-//  display: flex;
-//  flex-direction: row;
-//  align-items: flex-start;
-//}
 .back {
   height: 2em;
   width: 7em;
 }
 h2 {
-  //padding-left: 0.3em;
   padding-bottom: 0.5em;
 }
 .entry {
@@ -99,12 +83,8 @@ h2 {
   height: 100%;
   display: flex;
   align-items: center;
-  //justify-content: center;
   padding: 1.5em;
   overflow-x: auto;
-}
-p-datePicker {
-
 }
 @media (min-width: 1950px) {
   .flex-container {

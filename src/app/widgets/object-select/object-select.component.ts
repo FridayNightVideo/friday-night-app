@@ -46,6 +46,7 @@ export class ObjectSelectComponent implements OnInit {
     @Output() valueChange = new EventEmitter<number>();
     @Input() object: any;
     @Output() objectChange = new EventEmitter<any>();
+    @Output() keyEntry = new EventEmitter<string>();
     @Input() disabled:boolean = false;
     @Input() label: string = 'Select';
     @Input() objectType: string = '';
@@ -143,7 +144,12 @@ export class ObjectSelectComponent implements OnInit {
 
     disable() {
       this.disabled = true;
+      this.input.nativeElement.blur();
       this.formControl.disable();
+    }
+
+    validate(): boolean {
+      return this.formControl.valid;
     }
 
     refresh() {
@@ -163,51 +169,58 @@ export class ObjectSelectComponent implements OnInit {
 
     processFormControlChanges(v: string | any) {
       if (!this.loop) {
-        if (typeof v === 'string') {
-          this.updateFilter(v);
-          if (v === '') {
-            this.objectChange.emit(v);
-            this.loop = true;
-            this.currentInput = v;
-            this.formControl.setValue(v);
-          }
-          else {
-            let counter = 0;
-            let uniqueID = 0;
-            for (let j = 0; j < this.selectObjects.length; j++) {
-              if (this.selectObjects[j].title === v) {
-                counter++;
-                uniqueID = this.selectObjects[j].id;
-              }
-            }
-            if (counter == 1 && uniqueID > 0) {
-              this.objectChange.emit(uniqueID);
-              this.loop = true;
-              this.formControl.setValue(uniqueID);
-            }
-            else {
-              this.objectChange.emit(-1);
+        if (v) {
+          if (typeof v === 'string') {
+            this.updateFilter(v);
+            if (v === '') {
+              this.objectChange.emit(v);
               this.loop = true;
               this.currentInput = v;
-              this.formControl.setValue(-1);
+              this.formControl.setValue(v);
+            } else {
+              let counter = 0;
+              let uniqueID = 0;
+              for (let j = 0; j < this.selectObjects.length; j++) {
+                if (this.selectObjects[j].title === v) {
+                  counter++;
+                  uniqueID = this.selectObjects[j].id;
+                }
+              }
+              if (counter == 1 && uniqueID > 0) {
+                this.objectChange.emit(uniqueID);
+                this.loop = true;
+                this.formControl.setValue(uniqueID);
+              } else {
+                this.objectChange.emit(-1);
+                this.loop = true;
+                this.currentInput = v;
+                this.formControl.setValue(-1);
+              }
+            }
+          }
+          if (typeof (v) === 'object') {
+            // if (v) {
+            //   let new_v: string = v.title
+            //   if (this.objectType === 'barcode') {
+            //     new_v = v.barcode;
+            //   }
+            //   this.updateFilter(new_v);
+            //   this.objectChange.emit(new_v);
+            // }
+            if (v) {
+              this.updateFilter(v);
+              this.objectChange.emit(v);
+              this.loop = true;
+              this.formControl.setValue(v.id);
             }
           }
         }
-        if (typeof (v) === 'object') {
-          // if (v) {
-          //   let new_v: string = v.title
-          //   if (this.objectType === 'barcode') {
-          //     new_v = v.barcode;
-          //   }
-          //   this.updateFilter(new_v);
-          //   this.objectChange.emit(new_v);
-          // }
-          if (v) {
-            this.updateFilter(v);
-            this.objectChange.emit(v);
-            this.loop = true;
-            this.formControl.setValue(v.id);
-          }
+        else {
+          this.updateFilter('');
+          this.objectChange.emit('');
+          this.loop = true;
+          this.currentInput = '';
+          this.formControl.setValue('');
         }
       }
       else {
@@ -244,14 +257,16 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     setInputs(input: number) {
-      if (input) {
-        setTimeout(() => {
-          for (let i = 0; i < this.selectObjects.length; i++) {
-            if (this.selectObjects[i].id == input) {
-              this.formControl.reset(this.selectObjects[i].id);
+      if (input == 0) {
+        this.formControl.reset(0);
+      } else if (input) {
+          setTimeout(() => {
+            for (let i = 0; i < this.selectObjects.length; i++) {
+              if (this.selectObjects[i].id == input) {
+                this.formControl.reset(this.selectObjects[i].id);
+              }
             }
-          }
-        }, 200)
+          }, 200)
         // console.log(input);
         // for (let i= 0; i < this.selectObjects.length; i++) {
         //   if (this.objectType === 'lot') {
@@ -278,6 +293,19 @@ export class ObjectSelectComponent implements OnInit {
       // }
     }
 
+    handleKeyUp(event: KeyboardEvent) {
+      if (event.key === 'Enter') {
+        if (event.altKey && event.ctrlKey) {
+          this.keyEntry.emit('cancel');
+        } else if (this.validate()) {
+          if (event.ctrlKey) {
+            this.keyEntry.emit('save');
+          } else if (event.altKey) {
+            this.keyEntry.emit('save and new');
+          }
+        }
+      }
+    }
     // private updateFilter(search: string = '') {
     //     const filters = search.toLowerCase().split(' ');
     //

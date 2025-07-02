@@ -20,6 +20,28 @@ export class MediaView {
       return '';
     }
   }
+  public static displayOrdinal(input: string, input_type: string): string {
+    if (input) {
+      if (input_type === 'Case') {
+        return '(Season ' + input + ')';
+      }
+      return '(' + input + ')';
+    }
+    else {
+      return '';
+    }
+  }
+  public static displayQuantity(input: number): string {
+    if (input) {
+      if (input == 1) {
+        return '(' + input.toString() + ' disc)';
+      }
+      return '(' + input.toString() + ' discs)';
+    }
+    else {
+      return '';
+    }
+  }
   // public static displayOrdinal(ordinal: string): string {
   //   if (ordinal) {
   //     return '(' + ordinal + ')';

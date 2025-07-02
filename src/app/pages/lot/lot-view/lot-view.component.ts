@@ -6,7 +6,7 @@ import {
 import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
-import {NgForOf, NgIf} from '@angular/common';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {Lot} from '../../../models/lot.model';
 import {LotService} from '../../../services/lot.service';
 import {MatButton, MatIconButton} from '@angular/material/button';
@@ -39,7 +39,8 @@ import {MatSnackBar} from '@angular/material/snack-bar';
     MatCardTitle,
     MatCardSubtitle,
     MatCardHeader,
-    MatCardContent
+    MatCardContent,
+    NgClass
   ]
 })
 export class LotViewComponent  implements OnInit {
@@ -50,6 +51,7 @@ export class LotViewComponent  implements OnInit {
   // displayedColumns: string[] = ['title', 'acquisition_date', 'cost', 'description'];
   // dataSource!: MatTableDataSource<Lot>;
   searchControl: FormControl<string> = new FormControl<any>('');
+  style: boolean = false;
   @ViewChild('searchbar') searchbar!: ElementRef<HTMLInputElement>;
   // @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator = new MatPaginator(new MatPaginatorIntl(), ChangeDetectorRef.prototype);
   //@ViewChild(IonSearchbar) searchbar!: IonSearchbar;
@@ -63,7 +65,7 @@ export class LotViewComponent  implements OnInit {
       // this.dataSource.paginator = this.paginator;
       // this.dataSource.filterPredicate = this.filterEntries;
       this.results = this.lots;
-    })
+    });
     this.searchControl.valueChanges.subscribe(value => {
       // this.dataSource.filter = value;
       const query = value.toLowerCase().trim().split(" ").join("") || '';
@@ -71,7 +73,12 @@ export class LotViewComponent  implements OnInit {
     });
   }
   addLot() {
-    this.router.navigateByUrl('/lot/create').then();
+    // this.router.navigateByUrl('/lot/create').then();
+    this.router.navigateByUrl('/lot/create', {
+      state: {
+        title: this.searchbar.nativeElement.value
+      }
+    }).then();
   }
   /*handleInput(event: Event) {
     const target = event.target as HTMLIonSearchbarElement;
@@ -84,6 +91,8 @@ export class LotViewComponent  implements OnInit {
   }
   ionViewWillEnter() {
     //this.searchbar.setFocus().then();
+    this.style = false;
+    this.searchControl.reset('');
     this.searchbar.nativeElement.focus();
     this.lotService.getLots().subscribe(entries => {
       this.lots = entries;
@@ -125,6 +134,34 @@ export class LotViewComponent  implements OnInit {
       }
     })
   }
-
+  view(current_lot: Lot) {
+    if (!this.clickedClear) {
+      this.router.navigateByUrl(`/lot/${current_lot.id}`).then();
+    }
+    this.clickedClear = false;
+  }
+  addStyling() {
+    this.style = true;
+  }
+  removeStyling() {
+    this.style = false;
+  }
+  getStyle(): string {
+    if (this.style) {
+      return 'no_click_lots';
+    }
+    else {
+      return 'lots';
+    }
+  }
+  handleKeyUp(event: KeyboardEvent) {
+    if (event.key === 'Enter' && event.ctrlKey) {
+      this.router.navigateByUrl('/lot/create', {
+        state: {
+          title: this.searchbar.nativeElement.value
+        }
+      }).then();
+    }
+  }
   protected readonly Lot = Lot;
 }

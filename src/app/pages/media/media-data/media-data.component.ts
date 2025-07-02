@@ -7,7 +7,7 @@ import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Media} from '../../../models/media.model';
 import {HttpErrorResponse} from '@angular/common/http';
-import {Router} from '@angular/router';
+import {Navigation, Router} from '@angular/router';
 import {MediaService} from '../../../services/media.service';
 import {LotService} from '../../../services/lot.service';
 import {NgIf} from '@angular/common';
@@ -66,6 +66,9 @@ export class MediaDataComponent implements OnInit {
   fieldErrors: { [field: string]: string } = {};
   currentLot: number = -1;
   currentParent: number = -1;
+  currentMediaType: string = 'no type';
+  clickedClear: boolean = false;
+  current_navigation: Navigation | null = null;
   @ViewChild('input') input!: ElementRef<HTMLInputElement>;
   // @ViewChild(ObjectSelectComponent) input!: ObjectSelectComponent;
   // @ViewChild('barcode') input_barcode!: ObjectSelectComponent;
@@ -75,6 +78,10 @@ export class MediaDataComponent implements OnInit {
   constructor(private snackBar:MatSnackBar, private mediaService: MediaService, private lotService: LotService, private router: Router, private dialogService: DialogService) { }
   ngOnInit() {
     this.initFormGroup();
+    this.current_navigation = this.router.getCurrentNavigation();
+    if (this.current_navigation != null) {
+      this.formGroup.get('barcode')?.reset(this.current_navigation.extras.state?.['barcode']);
+    }
     // this.dialogService.setType('Barcode');
     // console.log(this.dialogService.type);
     // this.lotService.getLots().subscribe(entries => {
@@ -125,13 +132,24 @@ export class MediaDataComponent implements OnInit {
       this.resetForm();
       if (this.currentLot != -1) {
         this.formGroup.controls['lot'].setValue(this.currentLot);
-        this.input_lot.setInputs(this.currentLot);
+        setTimeout(() => {
+          this.input_lot.setInputs(this.currentLot);
+        }, 200)
       }
       if (this.currentParent != -1) {
         this.formGroup.controls['parent'].setValue(this.currentParent);
-        this.input_parent.setInputs(this.currentParent);
+        setTimeout(() => {
+          this.input_parent.setInputs(this.currentParent);
+        }, 200)
+      }
+      if (this.currentMediaType !== 'no type') {
+        this.formGroup.controls['media_type'].setValue(this.currentMediaType);
       }
       this.entered_barcode = true;
+      setTimeout(() => {
+        this.input_parent.setInputs(0);
+        this.input_lot.setInputs(0);
+      }, 200)
       setTimeout(() => {
         this.input_title.nativeElement.focus();
       }, 50)
@@ -140,7 +158,18 @@ export class MediaDataComponent implements OnInit {
       this.mediaService.checkForBarcode(input_barcode).subscribe(m => {
         if (m.length == 1) {
           this.media = m[0];
-          this.currentParent = -1;
+          if (this.media.id == 0) {
+            if (this.currentParent != -1) {
+              this.media.parent = this.currentParent;
+            }
+            if (this.currentMediaType !== 'no type') {
+              this.media.media_type = this.currentMediaType;
+            }
+          }
+          else {
+            this.currentParent = -1;
+            this.currentMediaType = 'no type';
+          }
           if (this.currentLot != -1) {
             this.media.lot = this.currentLot;
           }
@@ -168,6 +197,7 @@ export class MediaDataComponent implements OnInit {
                 }
               }
               this.currentParent = -1;
+              this.currentMediaType = 'no type';
               if (this.currentLot != -1) {
                 this.media.lot = this.currentLot;
               }
@@ -227,18 +257,22 @@ export class MediaDataComponent implements OnInit {
       error: (e: HttpErrorResponse) => this.handleError(e)
     };
     this.mediaService.createMedia(this.media).subscribe(handleResult);
-    this.snackBar.open(`Media '${this.media.title}' saved`, 'Dismiss');
+    setTimeout(() => {
+      this.snackBar.open(`Media '${this.media.title}' saved`, 'Dismiss');
+    }, 200);
   }
   saveCurrent() {
     this.save();
     this.currentLot = -1;
     this.currentParent = -1;
+    this.currentMediaType = 'no type';
     this.router.navigateByUrl('/media').then();
   }
   saveAndNew() {
     this.save();
     this.currentLot = this.media.lot;
     this.currentParent = this.media.parent;
+    this.currentMediaType = this.media.media_type;
     this.resetForm();
     this.entered_barcode = false;
     // this.dialogService.setType('Barcode');
@@ -332,6 +366,7 @@ export class MediaDataComponent implements OnInit {
     // this.dialogService.setType('Barcode');
     this.currentLot = -1;
     this.currentParent = -1;
+    this.currentMediaType = 'no type';
     setTimeout(() => {
       this.input.nativeElement.focus();
     }, 50)
@@ -341,13 +376,67 @@ export class MediaDataComponent implements OnInit {
     // this.currentLot = -1;
     this.resetForm();
     this.entered_barcode = false;
+    this.current_navigation = null;
     // this.dialogService.setType('Barcode');
   }
 
   handleKeyUp(event: KeyboardEvent) {
+    // if (!this.clickedClear) {
+    //   if (event.key === "Enter") {
+    //     if (event.altKey && event.ctrlKey) {
+    //       console.log('cancel');
+    //     } else if (event.ctrlKey) {
+    //       if (!this.entered_barcode) {
+    //         this.findBarcode();
+    //       }
+    //       else {
+    //         if (this.validate()) {
+    //           console.log('save');
+    //         }
+    //       }
+    //     } else if (event.altKey) {
+    //       if (this.entered_barcode) {
+    //         if (this.validate()) {
+    //           console.log('save and new');
+    //         }
+    //       }
+    //     }
+    //   }
+    // }
+    // this.clickedClear = false;
     if (event.key === "Enter") {
-      this.findBarcode();
+      if (event.altKey && event.ctrlKey) {
+        this.cancel();
+      } else if (event.ctrlKey) {
+        if (!this.entered_barcode) {
+          this.findBarcode();
+        }
+        else {
+          if (this.validate()) {
+            this.saveCurrent();
+          }
+        }
+      } else if (event.altKey) {
+        if (this.entered_barcode) {
+          if (this.validate()) {
+            this.saveAndNew();
+          }
+        }
+      }
     }
+    // if (event.key === "Enter") {
+    //   if (event.ctrlKey && event.altKey) {
+    //     console.log('cancel');
+    //   }
+    //   // if (!this.entered_barcode) {
+    //   //   this.findBarcode();
+    //   // }
+    //   // else {
+    //   //   if (this.validate()) {
+    //   //     console.log('save');
+    //   //   }
+    //   // }
+    // }
   }
   // handleEnterRadioSelectT(event: KeyboardEvent) {
   //   if (event.key === "Enter") {
@@ -360,7 +449,7 @@ export class MediaDataComponent implements OnInit {
   //   }
   // }
   handleKeyDown(event: KeyboardEvent) {
-    let allowed_press = ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight"];
+    let allowed_press = ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight", "Enter"];
     if (allowed_press.includes(event.key)) {
       return true;
     }
@@ -410,4 +499,21 @@ export class MediaDataComponent implements OnInit {
       this.formGroup.controls['lot'].setValue(input.id);
     }
   }
+  handleKeyEntry(key: string) {
+    if (key === 'cancel') {
+      this.cancel();
+    } else if (this.validate()) {
+      if (key === 'save') {
+        this.saveCurrent();
+      } else if (key === 'save and new') {
+        this.saveAndNew();
+      }
+    }
+  }
+  // clear(field:string, event: KeyboardEvent | MouseEvent) {
+  //   // if (event.detail == 0) {
+  //   //   this.clickedClear = true;
+  //   // }
+  //   this.formGroup.get(field)?.setValue('');
+  // }
 }

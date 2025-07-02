@@ -25,4 +25,13 @@ export class LotService extends CoreService {
     this.cache.invalidate(lotID);
     return this.http.delete<any>(this.endpoint(lotID), this.options);
   }
+  getLot(lotID: number): Observable<Lot> {
+    return this.cache.return(lotID,
+      this.http.get<Lot>(this.endpoint(lotID), this.options)
+    );
+  }
+  updateLot(lot: Lot): Observable<Lot> {
+    this.cache.invalidate(lot.id);
+    return this.http.put<Lot>(this.endpoint(lot.id), JSON.stringify(lot), this.options);
+  }
 }

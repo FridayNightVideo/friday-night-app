@@ -20,6 +20,9 @@ import { importProvidersFrom } from '@angular/core';
 import { MatNativeDateModule } from '@angular/material/core';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {provideAnimations} from '@angular/platform-browser/animations';
+import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
+import {providePrimeNG} from 'primeng/config';
+import Material from '@primeng/themes/material';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -39,6 +42,12 @@ bootstrapApplication(AppComponent, {
     provideAnimations(),
     {provide: LOCALE_ID, useValue: 'en-AU'},
     {provide: MAT_DATE_LOCALE, useValue: 'en-AU'},
-    {provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: {duration: 3000}}
+    {provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: {duration: 3000}},
+    provideAnimationsAsync(),
+    providePrimeNG({
+      theme: {
+        preset: Material
+      }
+    })
   ],
 });

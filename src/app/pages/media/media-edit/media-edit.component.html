@@ -15,7 +15,7 @@
           <div class="entry" [formGroup]="formGroup">
             <mat-form-field appearance="outline">
               <mat-label>Barcode</mat-label>
-              <input #input matInput placeholder="Barcode of media..." formControlName="barcode">
+              <input #input matInput placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)">
               <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('barcode')?.value || !editing" (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">
                 <mat-icon>close</mat-icon>
               </button>
@@ -24,19 +24,19 @@
             <div class="row">
               <mat-form-field class="horizontal_l" appearance="outline">
                 <mat-label>Title</mat-label>
-                <input matInput placeholder="Name of media..." formControlName="title">
+                <input matInput placeholder="Name of media..." formControlName="title" (keyup)="handleKeyUp($event)">
                 <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value || !editing" (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
                   <mat-icon>close</mat-icon>
                 </button>
                 <mat-error *ngIf="fieldErrors['title']">{{ fieldErrors['title'] }}</mat-error>
               </mat-form-field>
-              <app-object-select class="horizontal_r" #parent [disabled]="true" label="Select Parent" objectType="media" displayField="title" [(value)]="media.parent" (objectChange)="setInput($event, 'media')"></app-object-select>
+              <app-object-select class="horizontal_r" #parent [disabled]="true" label="Select Parent" objectType="media" displayField="title" [(value)]="media.parent" (objectChange)="setInput($event, 'media')" (keyEntry)="handleKeyEntry($event)"></app-object-select>
             </div>
             <div class="row">
-              <app-object-select class="horizontal_l" #lot [disabled]="true" label="Select Lot" objectType="lot" displayField="title" [(value)]="media.lot" (objectChange)="setInput($event, 'lot')"></app-object-select>
+              <app-object-select class="horizontal_l" #lot [disabled]="true" label="Select Lot" objectType="lot" displayField="title" [(value)]="media.lot" (objectChange)="setInput($event, 'lot')" (keyEntry)="handleKeyEntry($event)"></app-object-select>
               <mat-form-field class="horizontal_r" appearance="outline">
                 <mat-label>Media Type</mat-label>
-                <mat-select placeholder="Select Type..." formControlName="media_type">
+                <mat-select placeholder="Select Type..." formControlName="media_type" (keyup)="handleKeyUp($event)">
                   @for (type of media_types; track type) {
                     <mat-option [value]="type">{{type}}</mat-option>
                   }
@@ -47,19 +47,19 @@
             <div class="row">
               <mat-form-field class="horizontal_l" appearance="outline">
                 <mat-label>Ordinal</mat-label>
-                <input matInput type="number" min="1" placeholder="Series Number Of Media..." formControlName="ordinal" (keydown)="handleKeyDown($event)">
+                <input matInput type="number" min="1" placeholder="Series Number Of Media..." formControlName="ordinal" (keydown)="handleKeyDown($event)" (keyup)="handleKeyUp($event)">
                 <mat-error *ngIf="fieldErrors['ordinal']">{{ fieldErrors['ordinal'] }}</mat-error>
               </mat-form-field>
               <mat-form-field class="horizontal_r" appearance="outline">
                 <mat-label>Quantity</mat-label>
-                <input matInput type="number" min="1" placeholder="Number of discs..." formControlName="quantity">
+                <input matInput type="number" min="1" placeholder="Number of discs..." formControlName="quantity" (keyup)="handleKeyUp($event)">
                 <mat-error *ngIf="fieldErrors['quantity']">{{ fieldErrors['quantity'] }}</mat-error>
               </mat-form-field>
             </div>
             <div class="row">
               <mat-form-field class="horizontal_l" appearance="outline">
                 <mat-label>Media Condition</mat-label>
-                <input matInput placeholder="Condition of media..." formControlName="media_condition">
+                <input matInput placeholder="Condition of media..." formControlName="media_condition" (keyup)="handleKeyUp($event)">
                 <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('media_condition')?.value || !editing" (click)="formGroup.get('media_condition')?.setValue('')" aria-label="Clear">
                   <mat-icon>close</mat-icon>
                 </button>
@@ -67,7 +67,7 @@
               </mat-form-field>
               <div class="working">
                 <mat-label class="working_label_{{editing}}">Working:</mat-label>
-                <mat-radio-group formControlName="is_working">
+                <mat-radio-group formControlName="is_working" (keyup)="handleKeyUp($event)">
                   <mat-radio-button class="begin" value="true">True</mat-radio-button>
                   <mat-radio-button value="false">False</mat-radio-button>
                 </mat-radio-group>
@@ -77,7 +77,7 @@
           </div>
           <div class="flex-container">
             <div class="left">
-              <button class="bottom" mat-stroked-button (click)="cancel()">{{left_button}}</button>
+              <button #back class="bottom" mat-stroked-button (click)="cancel()">{{left_button}}</button>
             </div>
             <div class="right">
               <button class="bottom" [disabled]="!validate()" mat-flat-button color="primary" (click)="edit()">{{right_button}}</button>

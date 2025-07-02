@@ -4,7 +4,7 @@
     <h2>Lots</h2>
     <div class="toolbar1">
       <mat-form-field class="bar" appearance="outline" color="accent">
-        <input #searchbar matInput placeholder="Search" [formControl]="searchControl">
+        <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
         <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">
           <mat-icon>close</mat-icon>
         </button>
@@ -31,7 +31,7 @@
 <!--      <button class="addButton" mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>-->
 <!--    </div>-->
     <ng-container *ngFor="let lot of results">
-      <mat-card appearance="outlined">
+      <mat-card [ngClass]="getStyle()" appearance="outlined" (click)="view(lot)" tabindex="0">
         <div class="card">
           <mat-card-header>
             <div mat-card-avatar>
@@ -45,7 +45,7 @@
             <span>{{lot.lot_description}}</span>
           </mat-card-content>
         </div>
-        <button mat-icon-button matSuffix color="primary" type="button" (click)="deleteLot(lot)" aria-label="Clear">
+        <button class="delete" mat-icon-button matSuffix color="primary" type="button" (click)="deleteLot(lot)" (mouseenter)="addStyling()" (mouseleave)="removeStyling()" aria-label="Clear">
           <mat-icon>close</mat-icon>
         </button>
       </mat-card>
@@ -53,7 +53,7 @@
     <mat-card class="error" appearance="outlined" *ngIf="results.length === 0 && lots.length !== 0">
       <mat-card-header>
         <mat-card-title>No Lot Found</mat-card-title>
-        <mat-card-subtitle>Try another search</mat-card-subtitle>
+        <mat-card-subtitle>Try another search or click 'Add'</mat-card-subtitle>
       </mat-card-header>
     </mat-card>
     <mat-card class="error" appearance="outlined" *ngIf="lots.length === 0">

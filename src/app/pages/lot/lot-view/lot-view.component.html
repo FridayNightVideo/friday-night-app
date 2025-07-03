@@ -1,17 +1,41 @@
 <ion-header [translucent]="true">
-  <app-navbar></app-navbar>
-  <div class="top">
-    <h2>Lots</h2>
-    <div class="toolbar1">
-      <mat-form-field class="bar" appearance="outline" color="accent">
-        <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
-        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">
-          <mat-icon>close</mat-icon>
-        </button>
-        <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>
-      </mat-form-field>
-      <button class="addButton" mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>
-    </div>
+<!--  <app-navbar></app-navbar>-->
+<!--  <div class="top">-->
+<!--    <h2>Lots</h2>-->
+<!--    <div class="toolbar1">-->
+<!--      <mat-form-field class="bar" appearance="outline" color="accent">-->
+<!--        <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">-->
+<!--        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">-->
+<!--          <mat-icon>close</mat-icon>-->
+<!--        </button>-->
+<!--        <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>-->
+<!--      </mat-form-field>-->
+<!--      <button class="addButton" mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>-->
+<!--    </div>-->
+<!--  </div>-->
+  <div class="nav-content-wrapper">
+<!--    <div class="left-toolbar">-->
+      <div class="start-toolbar">
+        <div class="logo-wrapper" (click)="add_media()">
+          <img src="assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
+  <!--          <span style="padding-right: 0.5em;">Friday-Nights</span>-->
+        </div>
+        <button class="library" mat-fab extended (click)="add_media()"><mat-icon style="margin-right: 0.25em;">video_library</mat-icon>Library</button>
+        <button class="lot-button" mat-fab extended (click)="add_lot()"><mat-icon style="margin-right: 0.3em;">subscriptions</mat-icon>Lots</button>
+      </div>
+      <div class="toolbar1">
+        <mat-form-field class="bar" appearance="outline" color="accent">
+          <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
+          <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">
+            <mat-icon>close</mat-icon>
+          </button>
+          <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>
+        </mat-form-field>
+  <!--      <button class="end-buttons" mat-flat-button (click)="addLot()"><mat-icon>add</mat-icon><span>Add</span></button>-->
+        <button mat-mini-fab class="add" (click)="addLot()"><mat-icon>add</mat-icon></button>
+      </div>
+<!--    </div>-->
+    <button class="logout" mat-fab extended (click)="logout()"><mat-icon style="margin-right: 0.3em;">logout</mat-icon>Logout</button>
   </div>
 </ion-header>
 <ion-content [fullscreen]="true">

@@ -3,19 +3,18 @@ import {
   IonContent,
   IonHeader
 } from '@ionic/angular/standalone';
-import {NavbarComponent} from '../../../widgets/navbar/navbar.component';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {Lot} from '../../../models/lot.model';
 import {LotService} from '../../../services/lot.service';
-import {MatButton, MatIconButton} from '@angular/material/button';
+import {MatFabButton, MatIconButton, MatMiniFabButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 import {MatFormField, MatSuffix} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {DialogComponent} from '../../../widgets/dialog/dialog.component';
-import {DialogService} from '@devfu/common';
+import {AuthenticationService, DialogService} from '@devfu/common';
 import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
@@ -25,10 +24,8 @@ import {MatSnackBar} from '@angular/material/snack-bar';
   imports: [
     IonContent,
     IonHeader,
-    NavbarComponent,
     ReactiveFormsModule,
     MatIcon,
-    MatButton,
     MatFormField,
     MatInput,
     MatIconButton,
@@ -40,7 +37,9 @@ import {MatSnackBar} from '@angular/material/snack-bar';
     MatCardSubtitle,
     MatCardHeader,
     MatCardContent,
-    NgClass
+    NgClass,
+    MatFabButton,
+    MatMiniFabButton
   ]
 })
 export class LotViewComponent  implements OnInit {
@@ -56,7 +55,7 @@ export class LotViewComponent  implements OnInit {
   // @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator = new MatPaginator(new MatPaginatorIntl(), ChangeDetectorRef.prototype);
   //@ViewChild(IonSearchbar) searchbar!: IonSearchbar;
 
-  constructor(private snackBar:MatSnackBar, private lotService: LotService, protected router: Router, private dialogService: DialogService) { }
+  constructor(private snackBar:MatSnackBar, private lotService: LotService, protected router: Router, private dialogService: DialogService, protected auth: AuthenticationService) { }
 
   ngOnInit() {
     this.lotService.getLots().subscribe(entries => {
@@ -153,6 +152,16 @@ export class LotViewComponent  implements OnInit {
     else {
       return 'lots';
     }
+  }
+  logout() {
+    this.auth.logout();
+    this.router.navigateByUrl('/login').then();
+  }
+  add_media() {
+    this.router.navigateByUrl('/media').then();
+  }
+  add_lot() {
+    location.reload();
   }
   handleKeyUp(event: KeyboardEvent) {
     if (event.key === 'Enter' && event.ctrlKey) {

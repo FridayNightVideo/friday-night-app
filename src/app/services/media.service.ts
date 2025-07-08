@@ -33,9 +33,27 @@ export class MediaService extends CoreService {
     this.cache.invalidate(media.id);
     return this.http.put<Media>(this.endpoint(media.id), JSON.stringify(media), this.options);
   }
-  getParents(): Observable<MediaView[]> {
+  getParents(page: number, filter: string): Observable<MediaView[]> {
     this.cacheView.invalidateCollection();
-    return this.cacheView.returnAll(this.http.get<MediaView[]>(this.endpoint(), this.options));
+    if (page > 0) {
+      if (filter === '') {
+        return this.cacheView.returnAll(this.http.get<MediaView[]>(this.buildEndpoint('media', 'empty_filter', page), this.options));
+      }
+      else {
+        return this.cacheView.returnAll(this.http.get<MediaView[]>(this.buildEndpoint('media', 'all', page, filter), this.options));
+      }
+    }
+    else {
+      if (filter === '') {
+        return this.cacheView.returnAll(this.http.get<MediaView[]>(this.buildEndpoint('media', 'initial'), this.options));
+      }
+      else {
+        return this.cacheView.returnAll(this.http.get<MediaView[]>(this.buildEndpoint('media', 'first_page', filter), this.options));
+      }
+    }
+  }
+  getCount(filter: string): Observable<number> {
+    return this.http.get<number>(this.buildEndpoint('media', 'count', filter));
   }
   getParentsWithID(): Observable<Media[]> {
     this.cache.invalidateCollection();

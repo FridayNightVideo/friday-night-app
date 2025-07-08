@@ -21,6 +21,28 @@ export class LotService extends CoreService {
     this.cache.invalidateCollection();
     return this.cache.returnAll(this.http.get<Lot[]>(this.endpoint(), this.options));
   }
+  getViewLots(page: number, filter: string): Observable<Lot[]> {
+    this.cache.invalidateCollection();
+    if (page > 0) {
+      if (filter === '') {
+        return this.cache.returnAll(this.http.get<Lot[]>(this.buildEndpoint('lot', 'empty_filter', page), this.options));
+      }
+      else {
+        return this.cache.returnAll(this.http.get<Lot[]>(this.buildEndpoint('lot', 'all', page, filter), this.options));
+      }
+    }
+    else {
+      if (filter === '') {
+        return this.cache.returnAll(this.http.get<Lot[]>(this.buildEndpoint('lot', 'initial'), this.options));
+      }
+      else {
+        return this.cache.returnAll(this.http.get<Lot[]>(this.buildEndpoint('lot', 'first_page', filter), this.options));
+      }
+    }
+  }
+  getCount(filter: string): Observable<number> {
+    return this.http.get<number>(this.buildEndpoint('lot', 'count', filter));
+  }
   deleteLot(lotID: number): Observable<any> {
     this.cache.invalidate(lotID);
     return this.http.delete<any>(this.endpoint(lotID), this.options);

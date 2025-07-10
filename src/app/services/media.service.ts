@@ -59,10 +59,10 @@ export class MediaService extends CoreService {
     this.cache.invalidateCollection();
     return this.cache.returnAll(this.http.get<Media[]>(this.buildEndpoint('media', 1, 'parent'), this.options));
   }
-  getParentsWithBarcode(): Observable<Media[]> {
-    this.cache.invalidateCollection();
-    return this.cache.returnAll(this.http.get<Media[]>(this.buildEndpoint('media', 1, 'barcode'), this.options));
-  }
+  // getParentsWithBarcode(): Observable<Media[]> {
+  //   this.cache.invalidateCollection();
+  //   return this.cache.returnAll(this.http.get<Media[]>(this.buildEndpoint('media', 1, 'barcode'), this.options));
+  // }
   deleteMedia(mediaID: number): Observable<any> {
     this.cache.invalidate(mediaID);
     return this.http.delete<any>(this.endpoint(mediaID), this.options);

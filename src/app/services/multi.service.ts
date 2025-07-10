@@ -22,9 +22,9 @@ export class MultiService {
         if (entityType === 'lot') {
           return this.lotService.getLots();
         }
-        if (entityType === 'barcode') {
-          return this.mediaService.getParentsWithBarcode();
-        }
+        // if (entityType === 'barcode') {
+        //   return this.mediaService.getParentsWithBarcode();
+        // }
 
         throw new Error(`Tried to use MultiService with '${entityType}' which didn't exist.`);
     }

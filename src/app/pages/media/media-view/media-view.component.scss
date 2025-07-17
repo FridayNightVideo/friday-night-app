@@ -1,392 +1,249 @@
-//mat-card {
-//  display: flex;
-//  padding: 20px;
-//}
-//ion-toolbar {
-//  margin-bottom: 1em;
-//  padding-right: 2em;
-//}
-////div {
-////  border: 1px solid black;
-////  margin-right: 5em;
-////}
-//.checkbox-right {
-//  border: 0;
-//  margin-right: 0;
-//  margin-bottom: 6em;
-//  margin-left: 10em;
-//}
-//ion-input, ion-textarea, ion-select {
-//  width: 30em;
-//  margin-left: 1.05em;
-//}
-//ion-label {
-//  width: 30em;
-//  margin-left: 0.25em;
-//  font-size: 1.2em;
-//}
-//ion-radio {
-//  padding-left: 5.5em;
-//  padding-right: 1.6em;
-//}
-//h1 {
-//  padding-top: 0.3%;
-//  font-size: 2em;
-//}
-//.top {
-//  margin-top: 1.05em;
-//  margin-bottom: 6em;
-//}
-//.bottom {
-//  margin-bottom: 6em;
-//}
-//.bottom-right {
-//  margin-bottom: 6em;
-//  margin-left: 10em;
-//}
-//.top-right {
-//  margin-top: 1.05em;
-//  margin-bottom: 6em;
-//  margin-left: 10em;
-//}
-//.adjacent {
-//  padding-right: 1em;
-//}
-//.far {
-//  padding-right: 2em;
-//}
-//.flex-container {
-//  display: flex;
-//  align-items: center;
-//  margin-left: 9px;
-//}
-///*ion-searchbar {
-//  width: 25%;
-//}*/
-////mat-header-cell, mat-cell {
-////max-width: 10%;
-////}
-//.view {
-//  position: relative;
-//  //width: 37%;
-//  min-height: 40%;
-//  max-height: 80%;
-//  overflow-y: scroll;
-//  overflow-x: hidden;
-//}
-//.add {
-//  padding-right: 20px;
-//}
-.top {
-  flex-direction: column;
-  //height: 100%;
-  display: flex;
-  align-items: center;
-  //justify-content: center;
-  padding: 0;
-  overflow-x: auto;
-}
-.first {
-  flex-direction: column;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  //justify-content: center;
-  padding: 1.5em;
-  overflow-x: auto;
+.search-toolbar-with-heading {
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    overflow-x: auto;
 }
 h2 {
-  padding-bottom: 0.5em;
-  position: sticky;
+    padding-bottom: 0.5em;
+    position: sticky;
 }
-.bar {
-  //margin-bottom: 1em;
-  min-width: 30em;
-  padding-right: 1em;
-  width: 25vw;
-  //max-width: 30em;
-  //min-width: 10em;
+.search-toolbar {
+    display: flex;
+    flex-direction: row;
+    position: sticky;
 }
-.toolbar1 {
-  display: flex;
-  flex-direction: row;
-  //align-items: center;
-  position: sticky;
+.scan-barcode-button {
+    background-color: white;
+    color: black;
+    width: 5.5em;
+    height: 2.7em;
+    margin-right: 1.5em;
+    padding-right: 0.1em;
+    padding-left: 0.7em;
 }
-.addButton {
-  margin-top: 0.6em;
+.searchbar-field {
+    min-width: 30em;
+    padding-right: 1em;
+    width: 25vw;
+}
+.add-button {
+    margin-top: 0.6em;
+}
+.view-screen {
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.5em;
+    overflow-x: auto;
 }
 mat-card {
-  margin-top: 0.5em;
-  margin-bottom: 0.5em;
-  width: 35%;
-  min-width: 41em;
-  padding-bottom: 0.5em;
-  //margin-right: 0.5em;
-  //margin-left: 0.5em;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    width: 35%;
+    min-width: 41em;
+    padding-bottom: 0.5em;
 }
 .media:hover {
-  cursor: pointer;
-  background-color: rgb(245, 245, 245);
+    cursor: pointer;
+    background-color: rgb(245, 245, 245);
 }
 .media:focus {
-  background-color: rgb(245, 245, 245);
-  outline: none;
+    background-color: rgb(245, 245, 245);
+    outline: none;
 }
-.no_click_media:hover {
-  cursor: pointer;
-  background-color: rgb(250, 249, 253);
+.no-click-media:hover {
+    cursor: pointer;
+    background-color: rgb(250, 249, 253);
 }
-.no_click_media:focus {
-  background-color: rgb(245, 245, 245);
-  outline: none;
-}
-.material-symbols-outlined {
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
-  font-size: 3.25em;
-  padding-right: 0.3em;
-}
-.scan {
-  background-color: white;
-  color: black;
-  width: 5.5em;
-  height: 2.7em;
-  margin-right: 1.5em;
-  padding-right: 0.1em;
-  padding-left: 0.7em;
-}
-//.UHD {
-//  font-variation-settings:
-//    'FILL' 0,
-//    'wght' 400,
-//    'GRAD' 0,
-//    'opsz' 24;
-//  font-size: 3.35em;
-//  padding-right: 0.3em;
-//}
-.BD {
-  background-image: url("../../../../assets/blu-ray.png");
-  background-size: cover;
-  width: 4.5em;
-  height: 3.5em;
-  margin-bottom: 0;
-}
-.DVD {
-  background-image: url("../../../../assets/DVD.png");
-  background-size: cover;
-  width: 3.7em;
-  height: 2.35em;
-  margin-bottom: 0;
-  margin-left: 0.5em;
-}
-//.Collection {
-//  width: 5em;
-//  height: 5em;
-//}
-//.Case {
-//  font-variation-settings:
-//    'FILL' 0,
-//    'wght' 400,
-//    'GRAD' 0,
-//    'opsz' 24;
-//  font-size: 3.35em;
-//  padding-right: 0.3em;
-//}
-mat-card-content {
-  display: flex;
-  flex-direction: column;
-  padding-left: 5.4em;
-}
-.error {
-  padding-bottom: 0.85em;
-}
-.verified {
-  color: darkgreen;
-  padding-top: 0.1em;
-}
-.dangerous {
-  color: darkred;
-}
-.quantity {
-  font-size: 1.5em;
-  //padding-bottom: 0.2em;
-  width: 2.8em;
-  text-align: right;
+.no-click-media:focus {
+    background-color: rgb(245, 245, 245);
+    outline: none;
 }
 mat-card-header {
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 0.5em;
-  padding-right: 0.3em ;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.5em;
+    padding-right: 0.3em ;
+}
+.collection-image {
+    margin-bottom: 0.1em;
+    margin-left: 0.5em;
+    width: 4em;
+}
+.collection-icon {
+    font-size: 2.9em;
+    height: 1em;
+    width: 1em;
+}
+.case-and-uhd-image {
+    margin-bottom: 0.5em;
+    margin-left: 0.3em;
+    width: 4em;
+}
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+    font-size: 3.25em;
+    padding-right: 0.3em;
+}
+.uhd-icon {
+    font-size: 3.3em;
+    height: 1em;
+    width: 1em;
+}
+.bd {
+    background-image: url("../../../../assets/blu-ray.png");
+    background-size: cover;
+    width: 4.5em;
+    height: 3.5em;
+    margin-bottom: 0;
+}
+.dvd {
+    background-image: url("../../../../assets/DVD.png");
+    background-size: cover;
+    width: 3.7em;
+    height: 2.35em;
+    margin-bottom: 0;
+    margin-left: 0.5em;
 }
 mat-card-title, mat-card-subtitle {
-  min-width: 21em;
-  width: 24vw;
+    min-width: 21em;
+    width: 24vw;
 }
-.Collection {
-  font-size: 2.9em;
-  height: 1em;
-  width: 1em;
-}
-.UHD {
-  font-size: 3.3em;
-  height: 1em;
-  width: 1em;
-  //padding-bottom: 1em;
-}
-.type {
-  margin-bottom: 0.5em;
-  margin-left: 0.3em;
-  width: 4em;
-}
-.none {
-  margin-bottom: 0.1em;
-  margin-left: 0.5em;
-  width: 4em;
-}
-//.card {
-//  display: flex;
-//  flex-direction: row;
-//  align-items: center;
-//  justify-content: space-between;
-//}
-//.card_content {
-//  display: flex;
-//  flex-direction: column;
-//  align-items: center;
-//  justify-content: center;
-//}
-@media (max-width: 711px) {
-  mat-card {
-    min-width: 35em;
-  }
-  .bar {
-    min-width: 27em;
-  }
-  mat-card-title, mat-card-subtitle {
-    min-width: 18em;
-  }
-}
-@media (max-width: 615px) {
-  mat-card {
-    min-width: 30em;
-  }
-  .bar {
-    min-width: 23em;
-  }
-  mat-card-title, mat-card-subtitle {
-    min-width: 15.3em;
-  }
-  mat-card-header {
-    padding-left: 0;
-  }
-}
-@media (max-width: 535px) {
-  mat-card {
-    min-width: 25em;
-  }
-  .bar {
-    min-width: 18.5em;
-  }
-  mat-card-title, mat-card-subtitle {
-    min-width: 11.6em;
-  }
-}
-@media (max-width: 455px) {
-  mat-card {
-    min-width: 20em;
-  }
-  .bar {
-    min-width: 13.5em;
-  }
-  mat-card-title, mat-card-subtitle {
-    min-width: 9.9em;
-  }
-  .material-symbols-outlined {
-    font-size: 2.2em;
-  }
-  .DVD {
-    width: 2.2em;
-    height: 1.5em;
-  }
-  .BD {
-    width: 3em;
-    height: 2.4em;
-  }
-  .Collection {
-    font-size: 2.2em;
-  }
-  .UHD {
-    font-size: 2.2em;
-  }
-  .none {
-    width: 2.5em;
-  }
-  .type {
-    width: 2.5em;
-  }
-  .quantity {
-    font-size: 1.15em;
-    width: 2.8em;
-  }
-}
-@media (max-width: 375px) {
-  mat-card {
-    min-width: 16.55em;
-  }
-  .bar {
-    min-width: 12.5em;
-  }
-  mat-card-title, mat-card-subtitle {
-    min-width: 9.7em;
-  }
-  mat-card-title {
-    font-size: 1.1em;
-  }
-  .material-symbols-outlined {
-    font-size: 1.75em;
-  }
-  .DVD {
-    width: 1.9em;
-    height: 1.2em;
-  }
-  .BD {
-    width: 2.5em;
-    height: 1.7em;
-  }
-  .Collection {
-    font-size: 1.75em;
-  }
-  .UHD {
-    font-size: 1.75em;
-  }
-  .none {
-    width: 1.9em;
-  }
-  .type {
-    width: 2em;
-  }
-  .quantity {
-    font-size: 1.15em;
-    width: 2.8em;
-  }
-  .verified {
+.is-working-icon {
     color: darkgreen;
     padding-top: 0.1em;
-    font-size: 1.2em;
-  }
-  .dangerous {
+}
+.not-working-icon {
     color: darkred;
-    font-size: 1.2em;
-    padding-top: 0.1em;
-  }
-  .addButton {
-    width: 1.5em;
-    padding: 0;
-    padding-left: 0.3em;
-  }
+}
+.error-card {
+    padding-bottom: 0.85em;
+}
+@media (max-width: 711px) {
+    .searchbar-field {
+        min-width: 27em;
+    }
+    mat-card {
+        min-width: 35em;
+    }
+    mat-card-title, mat-card-subtitle {
+        min-width: 18em;
+    }
+}
+@media (max-width: 615px) {
+    .searchbar-field {
+        min-width: 23em;
+    }
+    mat-card {
+        min-width: 30em;
+    }
+    mat-card-header {
+        padding-left: 0;
+    }
+    mat-card-title, mat-card-subtitle {
+        min-width: 15.3em;
+    }
+}
+@media (max-width: 535px) {
+    .searchbar-field {
+        min-width: 18.5em;
+    }
+    mat-card {
+        min-width: 25em;
+    }
+    mat-card-title, mat-card-subtitle {
+        min-width: 11.6em;
+    }
+}
+@media (max-width: 455px) {
+    .searchbar-field {
+        min-width: 13.5em;
+    }
+    mat-card {
+        min-width: 20em;
+    }
+    .collection-image {
+        width: 2.5em;
+    }
+    .collection-icon {
+        font-size: 2.2em;
+    }
+    .case-and-uhd-image {
+        width: 2.5em;
+    }
+    .material-symbols-outlined {
+        font-size: 2.2em;
+    }
+    .uhd-icon {
+        font-size: 2.2em;
+    }
+    .bd {
+        width: 3em;
+        height: 2.4em;
+    }
+    .dvd {
+        width: 2.2em;
+        height: 1.5em;
+    }
+    mat-card-title, mat-card-subtitle {
+        min-width: 9.9em;
+    }
+}
+@media (max-width: 375px) {
+    .searchbar-field {
+        min-width: 12.5em;
+    }
+    .add-button {
+        width: 1.5em;
+        padding: 0 0 0 0.3em;
+    }
+    mat-card {
+        min-width: 16.55em;
+    }
+    .collection-image {
+        width: 1.9em;
+    }
+    .collection-icon {
+        font-size: 1.75em;
+    }
+    .case-and-uhd-image {
+        width: 2em;
+    }
+    .material-symbols-outlined {
+        font-size: 1.75em;
+    }
+    .uhd-icon {
+        font-size: 1.75em;
+    }
+    .bd {
+        width: 2.5em;
+        height: 1.7em;
+    }
+    .dvd {
+        width: 1.9em;
+        height: 1.2em;
+    }
+    mat-card-title, mat-card-subtitle {
+        min-width: 9.7em;
+    }
+    mat-card-title {
+        font-size: 1.1em;
+    }
+    .is-working-icon {
+        color: darkgreen;
+        padding-top: 0.1em;
+        font-size: 1.2em;
+    }
+    .not-working-icon {
+        color: darkred;
+        font-size: 1.2em;
+        padding-top: 0.1em;
+    }
 }

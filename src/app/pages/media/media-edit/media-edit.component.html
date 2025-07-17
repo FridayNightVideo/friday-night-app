@@ -1,361 +1,124 @@
 <ion-header [translucent]="true">
-  <app-navbar></app-navbar>
+    <app-navbar></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-  <!--  <ion-header collapse="condense">-->
-  <!--    <app-navbar></app-navbar>-->
-  <!--  </ion-header>-->
-  <div class="first">
-    <mat-card class="full">
-      <div class="top">
-        <mat-card-header>
-          <h2>{{media.title}}</h2>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="entry" [formGroup]="formGroup">
-            <mat-form-field appearance="outline">
-              <mat-label>Barcode</mat-label>
-              <input #input matInput placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)">
-              <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('barcode')?.value || !editing" (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">
-                <mat-icon>close</mat-icon>
-              </button>
-              <mat-error *ngIf="fieldErrors['barcode']">{{ fieldErrors['barcode'] }}</mat-error>
-            </mat-form-field>
-            <div class="row">
-              <mat-form-field class="horizontal_l" appearance="outline">
-                <mat-label>Title</mat-label>
-                <input matInput placeholder="Name of media..." formControlName="title" (keyup)="handleKeyUp($event)">
-                <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value || !editing" (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
-                  <mat-icon>close</mat-icon>
-                </button>
-                <mat-error *ngIf="fieldErrors['title']">{{ fieldErrors['title'] }}</mat-error>
-              </mat-form-field>
-              <app-object-select class="horizontal_r" #parent [disabled]="true" label="Select Parent" objectType="media" displayField="title" [(value)]="media.parent" (objectChange)="setInput($event, 'media')" (keyEntry)="handleKeyEntry($event)"></app-object-select>
+    <div class="view-screen">
+        <mat-card class="view-and-edit-card">
+            <div class="view-and-edit-card-content">
+                <mat-card-header>
+                    <h2>{{media.title}}</h2>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="form" [formGroup]="formGroup">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Barcode</mat-label>
+                            <input #barcode matInput placeholder="Barcode of media..." formControlName="barcode"
+                                   (keyup)="handleKeyUp($event)">
+                            <button mat-icon-button matSuffix color="primary" type="button"
+                                    [disabled]="!formGroup.get('barcode')?.value || !editing"
+                                    (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                            @if (fieldErrors['barcode']) {
+                                <mat-error>{{ fieldErrors['barcode'] }}</mat-error>
+                            }
+                        </mat-form-field>
+                        <div class="row">
+                            <mat-form-field class="left-input-field" appearance="outline">
+                                <mat-label>Title</mat-label>
+                                <input matInput placeholder="Name of media..." formControlName="title"
+                                       (keyup)="handleKeyUp($event)">
+                                <button mat-icon-button matSuffix color="primary" type="button"
+                                        [disabled]="!formGroup.get('title')?.value || !editing"
+                                        (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                                @if (fieldErrors['title']) {
+                                    <mat-error>{{ fieldErrors['title'] }}</mat-error>
+                                }
+                            </mat-form-field>
+                            <app-object-select class="right-input-field" #parent [disabled]="true" label="Select Parent"
+                                               objectType="media" displayField="title" [(value)]="media.parent"
+                                               (objectChange)="setObjectSelectFormControlValue($event, 'media')"
+                                               (keyEntry)="handleKeyEntry($event)"></app-object-select>
+                        </div>
+                        <div class="row">
+                            <app-object-select class="left-input-field" #lot [disabled]="true" label="Select Lot"
+                                               objectType="lot" displayField="title" [(value)]="media.lot"
+                                               (objectChange)="setObjectSelectFormControlValue($event, 'lot')"
+                                               (keyEntry)="handleKeyEntry($event)"></app-object-select>
+                            <mat-form-field class="right-input-field" appearance="outline">
+                                <mat-label>Media Type</mat-label>
+                                <mat-select placeholder="Select Type..." formControlName="media_type"
+                                            (keyup)="handleKeyUp($event)">
+                                    @for (type of media_types; track type) {
+                                        <mat-option [value]="type">{{type}}</mat-option>
+                                    }
+                                </mat-select>
+                                @if (fieldErrors['media_type']) {
+                                    <mat-error>{{ fieldErrors['media_type'] }}</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="row">
+                            <mat-form-field class="left-input-field" appearance="outline">
+                                <mat-label>Ordinal</mat-label>
+                                <input matInput type="number" min="1" placeholder="Series Number Of Media..."
+                                       formControlName="ordinal" (keydown)="handleKeyDown($event)"
+                                       (keyup)="handleKeyUp($event)">
+                                @if (fieldErrors['ordinal']) {
+                                    <mat-error>{{ fieldErrors['ordinal'] }}</mat-error>
+                                }
+                            </mat-form-field>
+                            <mat-form-field class="right-input-field" appearance="outline">
+                                <mat-label>Quantity</mat-label>
+                                <input matInput type="number" min="1" placeholder="Number of discs..."
+                                       formControlName="quantity" (keyup)="handleKeyUp($event)">
+                                @if (fieldErrors['quantity']) {
+                                    <mat-error>{{ fieldErrors['quantity'] }}</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                        <div class="row">
+                            <mat-form-field class="left-input-field" appearance="outline">
+                                <mat-label>Media Condition</mat-label>
+                                <input matInput placeholder="Condition of media..." formControlName="media_condition"
+                                       (keyup)="handleKeyUp($event)">
+                                <button mat-icon-button matSuffix color="primary" type="button"
+                                        [disabled]="!formGroup.get('media_condition')?.value || !editing"
+                                        (click)="formGroup.get('media_condition')?.setValue('')"
+                                        aria-label="Clear">
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                                @if (fieldErrors['media_condition']) {
+                                    <mat-error>{{ fieldErrors['media_condition'] }}</mat-error>
+                                }
+                            </mat-form-field>
+                            <div class="working-field">
+                                <mat-label class="working-label-{{editing}}">Working:</mat-label>
+                                <mat-radio-group formControlName="is_working" (keyup)="handleKeyUp($event)">
+                                    <mat-radio-button class="true-button" value="true">True</mat-radio-button>
+                                    <mat-radio-button value="false">False</mat-radio-button>
+                                </mat-radio-group>
+                                @if (fieldErrors['is_working']) {
+                                    <mat-error>{{ fieldErrors['is_working'] }}</mat-error>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <div>
+                            <button #back class="button" mat-stroked-button (click)="backOrCancel()">{{left_button}}</button>
+                        </div>
+                        <div>
+                            <button class="button" [disabled]="!validate()" mat-flat-button color="primary"
+                                    (click)="editOrSave()">
+                                {{right_button}}
+                            </button>
+                        </div>
+                    </div>
+                </mat-card-content>
             </div>
-            <div class="row">
-              <app-object-select class="horizontal_l" #lot [disabled]="true" label="Select Lot" objectType="lot" displayField="title" [(value)]="media.lot" (objectChange)="setInput($event, 'lot')" (keyEntry)="handleKeyEntry($event)"></app-object-select>
-              <mat-form-field class="horizontal_r" appearance="outline">
-                <mat-label>Media Type</mat-label>
-                <mat-select placeholder="Select Type..." formControlName="media_type" (keyup)="handleKeyUp($event)">
-                  @for (type of media_types; track type) {
-                    <mat-option [value]="type">{{type}}</mat-option>
-                  }
-                </mat-select>
-                <mat-error *ngIf="fieldErrors['media_type']">{{ fieldErrors['media_type'] }}</mat-error>
-              </mat-form-field>
-            </div>
-            <div class="row">
-              <mat-form-field class="horizontal_l" appearance="outline">
-                <mat-label>Ordinal</mat-label>
-                <input matInput type="number" min="1" placeholder="Series Number Of Media..." formControlName="ordinal" (keydown)="handleKeyDown($event)" (keyup)="handleKeyUp($event)">
-                <mat-error *ngIf="fieldErrors['ordinal']">{{ fieldErrors['ordinal'] }}</mat-error>
-              </mat-form-field>
-              <mat-form-field class="horizontal_r" appearance="outline">
-                <mat-label>Quantity</mat-label>
-                <input matInput type="number" min="1" placeholder="Number of discs..." formControlName="quantity" (keyup)="handleKeyUp($event)">
-                <mat-error *ngIf="fieldErrors['quantity']">{{ fieldErrors['quantity'] }}</mat-error>
-              </mat-form-field>
-            </div>
-            <div class="row">
-              <mat-form-field class="horizontal_l" appearance="outline">
-                <mat-label>Media Condition</mat-label>
-                <input matInput placeholder="Condition of media..." formControlName="media_condition" (keyup)="handleKeyUp($event)">
-                <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('media_condition')?.value || !editing" (click)="formGroup.get('media_condition')?.setValue('')" aria-label="Clear">
-                  <mat-icon>close</mat-icon>
-                </button>
-                <mat-error *ngIf="fieldErrors['media_condition']">{{ fieldErrors['media_condition'] }}</mat-error>
-              </mat-form-field>
-              <div class="working">
-                <mat-label class="working_label_{{editing}}">Working:</mat-label>
-                <mat-radio-group formControlName="is_working" (keyup)="handleKeyUp($event)">
-                  <mat-radio-button class="begin" value="true">True</mat-radio-button>
-                  <mat-radio-button value="false">False</mat-radio-button>
-                </mat-radio-group>
-                <mat-error *ngIf="fieldErrors['is_working']">{{ fieldErrors['is_working'] }}</mat-error>
-              </div>
-            </div>
-          </div>
-          <div class="flex-container">
-            <div class="left">
-              <button #back class="bottom" mat-stroked-button (click)="cancel()">{{left_button}}</button>
-            </div>
-            <div class="right">
-              <button class="bottom" [disabled]="!validate()" mat-flat-button color="primary" (click)="edit()">{{right_button}}</button>
-            </div>
-          </div>
-        </mat-card-content>
-      </div>
-    </mat-card>
-  </div>
+        </mat-card>
+    </div>
 </ion-content>
-<!--    <mat-card>-->
-<!--      <div class="top">-->
-<!--        <mat-card-header>-->
-<!--          <h2>Add New Physical Media</h2>-->
-<!--&lt;!&ndash;          <div class="toolbar">&ndash;&gt;-->
-<!--&lt;!&ndash;            <h2>Add New Physical Media</h2>&ndash;&gt;-->
-<!--&lt;!&ndash;            <button mat-fab extended class="back" (click)="back()">&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-icon>arrow_back</mat-icon>&ndash;&gt;-->
-<!--&lt;!&ndash;              Back&ndash;&gt;-->
-<!--&lt;!&ndash;            </button>&ndash;&gt;-->
-<!--&lt;!&ndash;          </div>&ndash;&gt;-->
-<!--        </mat-card-header>-->
-<!--        <mat-card-content>-->
-<!--          <div class="entry" [formGroup]="formGroup">-->
-<!--            @if (!entered_barcode) {-->
-<!--&lt;!&ndash;              <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-label>Barcode</mat-label>&ndash;&gt;-->
-<!--&lt;!&ndash;                <input #input matInput placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)">&ndash;&gt;-->
-<!--&lt;!&ndash;                <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('barcode')?.value" (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">&ndash;&gt;-->
-<!--&lt;!&ndash;                  <mat-icon>close</mat-icon>&ndash;&gt;-->
-<!--&lt;!&ndash;                </button>&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-error *ngIf="fieldErrors['barcode']">{{ fieldErrors['barcode'] }}</mat-error>&ndash;&gt;-->
-<!--&lt;!&ndash;              </mat-form-field>&ndash;&gt;-->
-<!--            } @else {-->
-<!--              <div class="row">-->
-<!--                <mat-form-field appearance="outline">-->
-<!--                  <mat-label>Barcode</mat-label>-->
-<!--                  <input #input matInput placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)">-->
-<!--                  <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('barcode')?.value" (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">-->
-<!--                    <mat-icon>close</mat-icon>-->
-<!--                  </button>-->
-<!--                  <mat-error *ngIf="fieldErrors['barcode']">{{ fieldErrors['barcode'] }}</mat-error>-->
-<!--                </mat-form-field>-->
-<!--                <mat-form-field appearance="outline">-->
-<!--                  <mat-label>Title</mat-label>-->
-<!--                  <input #title matInput placeholder="Name of media..." formControlName="title">-->
-<!--                  <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value" (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">-->
-<!--                    <mat-icon>close</mat-icon>-->
-<!--                  </button>-->
-<!--                  <mat-error *ngIf="fieldErrors['title']">{{ fieldErrors['title'] }}</mat-error>-->
-<!--                </mat-form-field>-->
-<!--              </div>-->
-<!--              <app-object-select #parent label="Select Parent" objectType="media" displayField="title" [(value)]="media.parent" (objectChange)="setInput($event, 'media')"></app-object-select>-->
-<!--              <app-object-select #lot label="Select Lot" objectType="lot" displayField="title" [(value)]="media.lot" (objectChange)="setInput($event, 'lot')"></app-object-select>-->
-<!--              <mat-form-field appearance="outline">-->
-<!--                <mat-label>Media Type</mat-label>-->
-<!--                <mat-select placeholder="Select Type..." formControlName="media_type">-->
-<!--                  @for (type of media_types; track type) {-->
-<!--                    <mat-option [value]="type">{{type}}</mat-option>-->
-<!--                  }-->
-<!--                </mat-select>-->
-<!--                <mat-error *ngIf="fieldErrors['media_type']">{{ fieldErrors['media_type'] }}</mat-error>-->
-<!--              </mat-form-field>-->
-<!--              <mat-form-field appearance="outline">-->
-<!--                <mat-label>Ordinal</mat-label>-->
-<!--                <input matInput type="number" min="1" placeholder="Series Number Of Media..." formControlName="ordinal" (keydown)="handleKeyDown($event)">-->
-<!--                <mat-error *ngIf="fieldErrors['ordinal']">{{ fieldErrors['ordinal'] }}</mat-error>-->
-<!--              </mat-form-field>-->
-<!--              <mat-form-field appearance="outline">-->
-<!--                <mat-label>Quantity</mat-label>-->
-<!--                <input matInput type="number" min="1" value="1" placeholder="Number of discs..." formControlName="quantity">-->
-<!--                <mat-error *ngIf="fieldErrors['quantity']">{{ fieldErrors['quantity'] }}</mat-error>-->
-<!--              </mat-form-field>-->
-<!--              <mat-form-field appearance="outline">-->
-<!--                <mat-label>Media Condition</mat-label>-->
-<!--                <input matInput placeholder="Condition of media..." formControlName="media_condition">-->
-<!--                <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('media_condition')?.value" (click)="formGroup.get('media_condition')?.setValue('')" aria-label="Clear">-->
-<!--                  <mat-icon>close</mat-icon>-->
-<!--                </button>-->
-<!--                <mat-error *ngIf="fieldErrors['media_condition']">{{ fieldErrors['media_condition'] }}</mat-error>-->
-<!--              </mat-form-field>-->
-<!--              <mat-label>Working:</mat-label>-->
-<!--              <mat-radio-group formControlName="is_working">-->
-<!--                <mat-radio-button value="true">True</mat-radio-button>-->
-<!--                <mat-radio-button value="false">False</mat-radio-button>-->
-<!--              </mat-radio-group>-->
-<!--              <mat-error *ngIf="fieldErrors['is_working']">{{ fieldErrors['is_working'] }}</mat-error>-->
-<!--            }-->
-<!--    &lt;!&ndash;        <app-object-select #barcode label="Barcode" objectType="barcode" displayField="barcode" [(value)]="media.barcode" (objectChange)="setInput($event, 'barcode')" (keyup)="handleKeyUp($event)"></app-object-select>&ndash;&gt;-->
-<!--    &lt;!&ndash;        @if (entered_barcode) {&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-label>Title</mat-label>&ndash;&gt;-->
-<!--&lt;!&ndash;                <input #title matInput placeholder="Name of media..." formControlName="title">&ndash;&gt;-->
-<!--&lt;!&ndash;                <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value" (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">&ndash;&gt;-->
-<!--&lt;!&ndash;                  <mat-icon>close</mat-icon>&ndash;&gt;-->
-<!--&lt;!&ndash;                </button>&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-error *ngIf="fieldErrors['title']">{{ fieldErrors['title'] }}</mat-error>&ndash;&gt;-->
-<!--&lt;!&ndash;              </mat-form-field>&ndash;&gt;-->
-<!--    &lt;!&ndash;          <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--    &lt;!&ndash;            <mat-label>Parent</mat-label>&ndash;&gt;-->
-<!--    &lt;!&ndash;            <input matInput placeholder="Select Parent..." formControlName="parent">&ndash;&gt;-->
-<!--    &lt;!&ndash;            <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!formGroup.get('parent')?.value" (click)="formGroup.get('parent')?.setValue('')" aria-label="Clear">&ndash;&gt;-->
-<!--    &lt;!&ndash;              <mat-icon>close</mat-icon>&ndash;&gt;-->
-<!--    &lt;!&ndash;            </button>&ndash;&gt;-->
-<!--    &lt;!&ndash;            <mat-error *ngIf="fieldErrors['parent']">{{ fieldErrors['parent'] }}</mat-error>&ndash;&gt;-->
-<!--    &lt;!&ndash;          </mat-form-field>&ndash;&gt;-->
-<!--&lt;!&ndash;              <app-object-select #parent label="Select Parent" objectType="media" displayField="title" [(value)]="media.parent" (objectChange)="setInput($event, 'media')"></app-object-select>&ndash;&gt;-->
-<!--&lt;!&ndash;              <app-object-select #lot label="Select Lot" objectType="lot" displayField="title" [(value)]="media.lot" (objectChange)="setInput($event, 'lot')"></app-object-select>&ndash;&gt;-->
-<!--              &lt;!&ndash;          <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--    &lt;!&ndash;            <mat-label>Lot</mat-label>&ndash;&gt;-->
-<!--    &lt;!&ndash;            <input matInput placeholder="Select Lot..." formControlName="lot">&ndash;&gt;-->
-<!--    &lt;!&ndash;            <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('lot')?.value" (click)="formGroup.get('lot')?.setValue('')" aria-label="Clear">&ndash;&gt;-->
-<!--    &lt;!&ndash;              <mat-icon>close</mat-icon>&ndash;&gt;-->
-<!--    &lt;!&ndash;            </button>&ndash;&gt;-->
-<!--    &lt;!&ndash;            <mat-error *ngIf="fieldErrors['lot']">{{ fieldErrors['lot'] }}</mat-error>&ndash;&gt;-->
-<!--    &lt;!&ndash;          </mat-form-field>&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-label>Media Type</mat-label>&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-select placeholder="Select Type..." formControlName="media_type">&ndash;&gt;-->
-<!--&lt;!&ndash;                  @for (type of media_types; track type) {&ndash;&gt;-->
-<!--&lt;!&ndash;                    <mat-option [value]="type">{{type}}</mat-option>&ndash;&gt;-->
-<!--&lt;!&ndash;                  }&ndash;&gt;-->
-<!--&lt;!&ndash;                </mat-select>&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-error *ngIf="fieldErrors['media_type']">{{ fieldErrors['media_type'] }}</mat-error>&ndash;&gt;-->
-<!--&lt;!&ndash;              </mat-form-field>&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-label>Ordinal</mat-label>&ndash;&gt;-->
-<!--&lt;!&ndash;                <input matInput type="number" min="1" placeholder="Series Number Of Media..." formControlName="ordinal" (keydown)="handleKeyDown($event)">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-error *ngIf="fieldErrors['ordinal']">{{ fieldErrors['ordinal'] }}</mat-error>&ndash;&gt;-->
-<!--&lt;!&ndash;              </mat-form-field>&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-label>Quantity</mat-label>&ndash;&gt;-->
-<!--&lt;!&ndash;                <input matInput type="number" min="1" value="1" placeholder="Number of discs..." formControlName="quantity">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-error *ngIf="fieldErrors['quantity']">{{ fieldErrors['quantity'] }}</mat-error>&ndash;&gt;-->
-<!--&lt;!&ndash;              </mat-form-field>&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-form-field appearance="outline">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-label>Media Condition</mat-label>&ndash;&gt;-->
-<!--&lt;!&ndash;                <input matInput placeholder="Condition of media..." formControlName="media_condition">&ndash;&gt;-->
-<!--&lt;!&ndash;                <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('media_condition')?.value" (click)="formGroup.get('media_condition')?.setValue('')" aria-label="Clear">&ndash;&gt;-->
-<!--&lt;!&ndash;                  <mat-icon>close</mat-icon>&ndash;&gt;-->
-<!--&lt;!&ndash;                </button>&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-error *ngIf="fieldErrors['media_condition']">{{ fieldErrors['media_condition'] }}</mat-error>&ndash;&gt;-->
-<!--&lt;!&ndash;              </mat-form-field>&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-label>Working:</mat-label>&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-radio-group formControlName="is_working">&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-radio-button value="true">True</mat-radio-button>&ndash;&gt;-->
-<!--&lt;!&ndash;                <mat-radio-button value="false">False</mat-radio-button>&ndash;&gt;-->
-<!--&lt;!&ndash;              </mat-radio-group>&ndash;&gt;-->
-<!--&lt;!&ndash;              <mat-error *ngIf="fieldErrors['is_working']">{{ fieldErrors['is_working'] }}</mat-error>&ndash;&gt;-->
-<!--    &lt;!&ndash;            &lt;!&ndash;        <mat-form-field appearance="outline">&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-label>Description</mat-label>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <textarea matInput class="descript" maxlength="1000" placeholder="Description of lot..." formControlName="lot_description"></textarea>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-hint align="end">{{customCounterFormatter(formGroup.get('lot_description')?.value, 1000)}}</mat-hint>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-error *ngIf="fieldErrors['lot_description']">{{ fieldErrors['lot_description'] }}</mat-error>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;        </mat-form-field>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;        <mat-form-field class="middle" appearance="outline">&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-label>Cost</mat-label>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <input matInput placeholder="Cost of lot..." formControlName="cost">&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!formGroup.get('cost')?.value" (click)="formGroup.get('cost')?.setValue('')" aria-label="Clear">&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;            <mat-icon>close</mat-icon>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          </button>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-error *ngIf="fieldErrors['cost']">{{ fieldErrors['cost'] }}</mat-error>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;        </mat-form-field>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;        <mat-form-field class="example-full-width">&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-label>Date</mat-label>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <input matInput [matDatepicker]="picker" [min]="minDate" [max]="maxDate" placeholder="Select Date..." formControlName="aquisition_date">&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-hint>MM/DD/YYYY</mat-hint>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;          <mat-datepicker #picker></mat-datepicker>&ndash;&gt;&ndash;&gt;-->
-<!--    &lt;!&ndash;&lt;!&ndash;        </mat-form-field>&ndash;&gt;&ndash;&gt;-->
-<!--          </div>-->
-<!--          <div class="flex-container">-->
-<!--    &lt;!&ndash;        @if (entered_barcode) {&ndash;&gt;-->
-<!--    &lt;!&ndash;          <button mat-stroked-button (click)="clearPage()">Clear</button>&ndash;&gt;-->
-<!--    &lt;!&ndash;          <button [disabled]="!validate()" mat-flat-button color="primary" (click)="saveCurrent()">Save</button>&ndash;&gt;-->
-<!--    &lt;!&ndash;          <button [disabled]="!validate()" mat-flat-button color="primary" (click)="saveAndNew()">Save and Add New</button>&ndash;&gt;-->
-<!--    &lt;!&ndash;        } @else {&ndash;&gt;-->
-<!--            <button mat-stroked-button (click)="dialogService.openDialog()">Cancel</button>-->
-<!--            <button mat-flat-button color="primary" (click)="findBarcode()">Next</button>-->
-<!--    &lt;!&ndash;        }&ndash;&gt;-->
-<!--          </div>-->
-<!--        </mat-card-content>-->
-<!--      </div>-->
-<!--    </mat-card>-->
-<!--  </div>-->
-<!--  <ion-grid>-->
-<!--    <ion-row>-->
-<!--      <ion-col>-->
-<!--        <h1 class="ion-margin">Add New Physical Media</h1>-->
-<!--      </ion-col>-->
-<!--    </ion-row>-->
-<!--  </ion-grid>-->
-<!--  <div class="ion-margin" [formGroup]="formGroup">-->
-<!--    <ion-grid>-->
-<!--      <ion-row>-->
-<!--        <ion-col><ion-input class="top" label="Barcode" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Barcode of media..." formControlName="barcode" (keyup)="handleKeyUp($event)"></ion-input></ion-col>-->
-<!--      </ion-row>-->
-<!--      @if (entered_barcode) {-->
-<!--        <ion-row>-->
-<!--          <ion-col>-->
-<!--            <ion-input class="bottom" #title label="Title" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Name of media..." formControlName="title"></ion-input>-->
-<!--          </ion-col>-->
-<!--          <ion-col>-->
-<!--            <ion-input class="top-right" label="Media Condition" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Condition of media..." formControlName="media_condition"></ion-input>-->
-<!--          </ion-col>-->
-<!--        </ion-row>-->
-<!--        <ion-row>-->
-<!--          <ion-col>-->
-<!--            <ion-select class="bottom" label="Parent" label-placement="floating" interface="popover" fill="outline" placeholder="Select Parent..." formControlName="parent">-->
-<!--              <ng-container *ngFor="let p of parents">-->
-<!--                <ion-select-option value="{{p.title}}">{{p.title}}</ion-select-option>-->
-<!--              </ng-container>-->
-<!--            </ion-select>-->
-<!--            &lt;!&ndash;<app-object-select-->
-<!--              label="Select Parent"-->
-<!--              objectType="media"-->
-<!--              displayField="name"-->
-<!--              [(value)]="media.parent">-->
-<!--            </app-object-select>&ndash;&gt;-->
-<!--          </ion-col>-->
-<!--          <ion-col>-->
-<!--            <ion-input class="bottom-right" label="Ordinal" type="number" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Series Number Of Media..." formControlName="ordinal"></ion-input>-->
-<!--          </ion-col>-->
-<!--        </ion-row>-->
-<!--        <ion-row>-->
-<!--          <ion-col>-->
-<!--            <ion-select class="bottom" label="Lot" label-placement="floating" interface="popover" fill="outline" placeholder="Select Lot..." formControlName="lot">-->
-<!--              <ng-container *ngFor="let l of lots">-->
-<!--                <ion-select-option value="{{l.title}}">{{l.title}}</ion-select-option>-->
-<!--              </ng-container>-->
-<!--            </ion-select>-->
-<!--          </ion-col>-->
-<!--          <ion-col>-->
-<!--            <ion-input class="bottom-right" label="Quantity" type="number" value="1" label-placement="floating" [clearInput]="true" fill="outline" placeholder="Number of discs..." formControlName="quantity"></ion-input>-->
-<!--          </ion-col>-->
-<!--        </ion-row>-->
-<!--        <ion-row>-->
-<!--          <ion-col>-->
-<!--            <ion-select class="bottom" label="Type" label-placement="floating" interface="popover" fill="outline" placeholder="Select Type..." formControlName="media_type">-->
-<!--              <ion-select-option value="UHD">UHD</ion-select-option>-->
-<!--              <ion-select-option value="BD">BD</ion-select-option>-->
-<!--              <ion-select-option value="DVD">DVD</ion-select-option>-->
-<!--              <ion-select-option value="Collection">Collection</ion-select-option>-->
-<!--              <ion-select-option value="Case">Case</ion-select-option>-->
-<!--            </ion-select>-->
-<!--          </ion-col>-->
-<!--          <ion-col>-->
-<!--            <div class="checkbox-right">-->
-<!--              <ion-label>Working:</ion-label>-->
-<!--              <ion-radio-group [allowEmptySelection]="true" formControlName="is_working">-->
-<!--                <ion-radio value="true">True</ion-radio>-->
-<!--                <ion-radio value="false">False</ion-radio>-->
-<!--              </ion-radio-group>-->
-<!--            </div>-->
-<!--          </ion-col>-->
-<!--        </ion-row>-->
-<!--      }-->
-<!--    </ion-grid>-->
-<!--    <ion-toolbar>-->
-<!--      @if (!entered_barcode) {-->
-<!--        <ion-buttons slot="start">-->
-<!--          <ion-button fill="solid" (click)="back()">Back</ion-button>-->
-<!--        </ion-buttons>-->
-<!--      }-->
-<!--      @else {-->
-<!--        <ion-buttons slot="start">-->
-<!--          <ion-button fill="solid" (click)="backToBarcode()">Back</ion-button>-->
-<!--        </ion-buttons>-->
-<!--      }-->
-<!--      <ion-buttons slot="end">-->
-<!--        @if (entered_barcode) {-->
-<!--          <ion-button class="far" fill="solid" (click)="clearPage()">Clear</ion-button>-->
-<!--          <ion-button class="adjacent" fill="solid" (click)="saveCurrent()" [disabled]="!validate()">Save</ion-button>-->
-<!--          <ion-button fill="solid" (click)="saveAndNew()" [disabled]="!validate()">Save and Add New</ion-button>-->
-<!--        }-->
-<!--        @else {-->
-<!--          <ion-button fill="solid" (click)="findBarcode()">Next</ion-button>-->
-<!--        }-->
-<!--      </ion-buttons>-->
-<!--    </ion-toolbar>-->
-<!--  </div>-->

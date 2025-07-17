@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {IonApp, IonHeader, IonRouterOutlet} from '@ionic/angular/standalone';
+import {IonApp, IonContent, IonHeader, IonRouterOutlet} from '@ionic/angular/standalone';
 
 import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -9,7 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import {NavbarComponent} from './widgets/navbar/navbar.component';
+import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {Router} from '@angular/router';
 
 @Component({
@@ -28,6 +28,7 @@ import {Router} from '@angular/router';
     ReactiveFormsModule,
     NavbarComponent,
     IonHeader,
+    IonContent
   ],
 })
 export class AppComponent {

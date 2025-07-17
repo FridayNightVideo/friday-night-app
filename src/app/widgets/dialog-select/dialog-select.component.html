@@ -1,8 +1,9 @@
 <h2 mat-dialog-title>{{data.title}}</h2>
 <mat-dialog-content>
-  <app-object-select label="Select Media" objectType="media" displayField="title" [object]="data.content" (objectChange)="setInput($event)"></app-object-select>
+    <app-object-select label="Select Media" objectType="media" displayField="title"
+                       [object]="data.content" (objectChange)="setInput($event)"></app-object-select>
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button mat-button mat-dialog-close [disabled]="!validate()" (click)="confirm()">{{data.positive_action}}</button>
-  <button mat-button mat-dialog-close (click)="cancel()">{{data.negative_action}}</button>
+    <button mat-button mat-dialog-close [disabled]="!validate()" (click)="confirm()">{{data.positive_action}}</button>
+    <button mat-button mat-dialog-close (click)="cancel()">{{data.negative_action}}</button>
 </mat-dialog-actions>

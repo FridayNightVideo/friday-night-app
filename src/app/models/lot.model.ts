@@ -1,46 +1,44 @@
-
-
 export class Lot {
-  constructor(public id: number = 0,
-              public title: string = '',
-              public lot_description: string = '',
-              public aquisition_date: any = null,
-              public cost: string = ''
-  ) {
-  }
-  public static convertToDate(date: any): string {
-    if (date) {
-      let dateObj = new Date(date);
-      return dateObj.toLocaleDateString('en-GB');
+    constructor(public id: number = 0,
+                public title: string = '',
+                public lot_description: string = '',
+                public acquisition_date: any = null,
+                public cost: string = ''
+    ) {
     }
-    else {
-      return '';
+    public static formatAcquisitionDate(date: string): string {
+        if (date) {
+            let dateObj = new Date(date);
+            return dateObj.toLocaleDateString('en-GB');
+        }
+        else {
+            return '';
+        }
     }
-  }
-  public static displayCost(cost: string): string {
-    if (cost) {
-      return '(' + cost + ')';
+    public static displayCost(cost: string): string {
+        if (cost) {
+            return '(' + cost + ')';
+        }
+        else {
+            return '';
+        }
     }
-    else {
-      return '';
-    }
-  }
 
-  public static assign(l: Lot | any) {
-    if (l.aquisition_date) {
-      l.aquisition_date.setHours(11);
-    }
-    if (!l.cost) {
-      l.cost = null;
-    }
-    if (l.lot_description) {
-      l.lot_description = l.lot_description.trim();
-      if (!l.lot_description) {
-        l.lot_description = null;
-      }
-    }
-    const newObj = Object.assign(new Lot(), l);
+    public static assign(l: Lot | any) {
+        if (l.acquisition_date) {
+            l.acquisition_date.setHours(11);
+        }
+        if (!l.cost) {
+            l.cost = null;
+        }
+        if (l.lot_description) {
+            l.lot_description = l.lot_description.trim();
+            if (!l.lot_description) {
+                l.lot_description = null;
+            }
+        }
+        const newObj = Object.assign(new Lot(), l);
 
-    return newObj;
-  }
+        return newObj;
+    }
 }

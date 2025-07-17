@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
 import { ERROR_ROUTES, LoginComponent, requiresLogin} from '@devfu/common';
-import {MediaDataComponent} from './pages/media/media-data/media-data.component';
-import {LotDataComponent} from './pages/lot/lot-data/lot-data.component';
-import {MediaViewComponent} from './pages/media/media-view/media-view.component';
-import {LotViewComponent} from './pages/lot/lot-view/lot-view.component';
-import {MediaEditComponent} from './pages/media/media-edit/media-edit.component';
-import {LotEditComponent} from './pages/lot/lot-edit/lot-edit.component';
+import {MediaDataComponent} from '@app/pages/media/media-data/media-data.component';
+import {LotDataComponent} from '@app/pages/lot/lot-data/lot-data.component';
+import {MediaViewComponent} from '@app/pages/media/media-view/media-view.component';
+import {LotViewComponent} from '@app/pages/lot/lot-view/lot-view.component';
+import {MediaEditComponent} from '@app/pages/media/media-edit/media-edit.component';
+import {LotEditComponent} from '@app/pages/lot/lot-edit/lot-edit.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/media', pathMatch: 'full'},

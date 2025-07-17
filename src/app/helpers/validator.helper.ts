@@ -1,0 +1,48 @@
+import {AbstractControl, ValidationErrors, ValidatorFn} from '@angular/forms';
+
+export function validObject() : ValidatorFn {
+    return (control:AbstractControl) : ValidationErrors | null => {
+        let object:number = control.value;
+        if (object == -1) {
+            return ({invalidObject: true});
+        }
+        else {
+            return null;
+        }
+    }
+}
+export function validCost() : ValidatorFn {
+    return (control:AbstractControl) : ValidationErrors | null => {
+        let cost:string = control.value;
+        if (cost === '' || !cost) {
+            return null;
+        }
+        cost = cost.trim().split(' ').join('');
+        if (/^\d$/.test(cost.charAt(0))) {
+            for (let costCounter = 1; costCounter < cost.length; costCounter++) {
+                if (!(/^\d$/.test(cost.charAt(costCounter)))) {
+                    if (/[0-9]+/.test(cost.substring(costCounter, cost.length))) {
+                        return ({invalidCost: true});
+                    }
+                    else {
+                        return null;
+                    }
+                }
+            }
+            return null;
+        }
+        else {
+            for (let costCounter = 1; costCounter < cost.length; costCounter++) {
+                if (/^\d$/.test(cost.charAt(costCounter))) {
+                    if (!(/^\d+$/.test(cost.substring(costCounter, cost.length)))) {
+                        return ({invalidCost: true});
+                    }
+                    else {
+                        return null;
+                    }
+                }
+            }
+            return ({invalidCost: true});
+        }
+    }
+}

@@ -1,111 +1,18 @@
-//mat-card {
-//  display: flex;
-//  padding: 20px;
-//  width: 30.5%;
-//  min-width: 25em;
-//}
-//ion-toolbar {
-//  margin-bottom: 1em;
-//  padding-right: 2em;
-//  padding-left: 2em;
-//}
-//div {
-//  display: flex;
-//  flex-direction: column;
-//  align-items: flex-start;
-//}
-////div {
-////  border: 1px solid black;
-////  margin-right: 5em;
-////}
-//mat-form-field, app-object-select {
-//  min-width: 20em;
-//}
-//.checkbox-right {
-//  border: 0;
-//  margin-right: 0;
-//  margin-bottom: 6em;
-//  margin-left: 10em;
-//}
-//ion-input, ion-textarea, ion-select {
-//  width: 30em;
-//  margin-left: 1.05em;
-//}
-//ion-label {
-//  width: 30em;
-//  margin-left: 0.25em;
-//  font-size: 1.2em;
-//}
-//ion-radio {
-//  padding-left: 5.5em;
-//  padding-right: 1.6em;
-//}
-//h1 {
-//  padding-top: 0.3%;
-//  font-size: 2em;
-//}
-//.top {
-//  margin-top: 1em;
-//}
-//.bottom {
-//  margin-bottom: 6em;
-//}
-//.bottom-right {
-//  margin-bottom: 6em;
-//  margin-left: 10em;
-//}
-//.top-right {
-//  margin-top: 1.05em;
-//  margin-bottom: 6em;
-//  margin-left: 10em;
-//}
-//.adjacent {
-//  padding-right: 1em;
-//}
-//.far {
-//  padding-right: 2em;
-//}
-//.back {
-//  height: 2em;
-//  width: 7em;
-//}
-//.toolbar {
-//  display: flex;
-//  align-items: center;
-//  flex-direction: row;
-//}
-//h2 {
-//  padding-right: 1em;
-//}
-//.flex-container {
-//  display: flex;
-//  align-items: center;
-//  justify-content: space-between;
-//  margin-left: 9px;
-//  flex-direction: row;
-//  padding-top: 2em;
-//}
-//mat-card {
-//  width: 90vw;
-//}
-.initial {
-  padding: 1.5em;
-  //padding: 1.5em 1.5em 1em;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow-x: auto;
-  align-items: center;
+.initial-view-screen {
+    padding: 1.5em;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-x: auto;
+    align-items: center;
 }
-.first {
-  flex-direction: column;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding: 1.5em;
-  overflow-x: auto;
+mat-card {
+  margin-left: auto;
+  margin-right: auto;
+  width: 25%;
+  min-width: 30em;
 }
-.top {
+.barcode-entry-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -113,315 +20,303 @@
 h2 {
   padding-bottom: 0.5em;
 }
-.entry {
+.barcode-entry {
   display: flex;
   flex-direction: column;
-  //align-items: center;
 }
-mat-card {
-  margin-left: auto;
-  margin-right: auto;
-  //display: flex;
-  //padding-left: 20px;
-  //padding-right: 20px;
-  width: 25%;
-  min-width: 30em;
-  //justify-content: center;
-  //align-items: center;
-  //overflow: auto;
-}
-.full {
-  width: 48%;
-  min-width: 66em;
+.barcode-field {
+  width: 20vw;
+  min-width: 26.5em;
 }
 mat-form-field {
   min-width: 30em;
   width: 20vw;
 }
-app-object-select {
-  min-width: 30em;
-  width: 20vw;
-}
-.horizontal_l {
-  margin-right: 1em;
-}
-.horizontal_r {
-  margin-left: 1em;
-}
-//.next {
-//  width: 6.4em;
-//}
-.start {
-  width: 20vw;
-  min-width: 26.5em;
-}
-.flex-container {
-  display: flex;
-  //align-items: center;
-  justify-content: space-evenly;
-  flex-direction: row;
-  padding-top: 1em;
-  padding-bottom: 1em;
-  //width: 100%;
-}
-.start-flex-container {
+.initial-screen-buttons {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+}
+.data-entry-screen {
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.5em;
+    overflow-x: auto;
+}
+.data-entry-card {
+    width: 48%;
+    min-width: 66em;
+}
+app-object-select {
+    min-width: 30em;
+    width: 20vw;
+}
+.left-input-field {
+    margin-right: 1em;
+}
+.right-input-field {
+    margin-left: 1em;
+}
+.form-buttons {
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: row;
+    padding-top: 1em;
+    padding-bottom: 1em;
 }
 .row {
-  display: flex;
-  flex-direction: row;
-  //align-items: center;
-  //justify-content: space-evenly;
+    display: flex;
+    flex-direction: row;
 }
-.working {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding-bottom: 1.3em;
+.working-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 1.3em;
 }
-.working_label {
-  margin-left: 1em;
-  padding-right: 0.5em;
+.working-label {
+    margin-left: 1em;
+    padding-right: 0.5em;
 }
-.left {
-  display: flex;
-  justify-content: space-between;
-  width: 60%;
+.left-button {
+    display: flex;
+    justify-content: space-between;
+    width: 60%;
 }
-.right {
-  display: flex;
-  justify-content: space-between;
-  width: 30%;
+.right-button {
+    display: flex;
+    justify-content: space-between;
+    width: 30%;
 }
-.begin {
-  margin-right: 1.2em;
+.true-button {
+    margin-right: 1.2em;
 }
 @media (max-width: 1111px) {
-  .full {
-    min-width: 55em;
-  }
-  mat-form-field {
-    min-width: 24.5em;
-  }
-  app-object-select {
-    min-width: 24.5em;
-  }
-  .left {
-    width: 54%;
-  }
-  .right {
-    width: 36%;
-  }
+    .data-entry-card {
+        min-width: 55em;
+    }
+    mat-form-field {
+        min-width: 24.5em;
+    }
+    app-object-select {
+        min-width: 24.5em;
+    }
+    .left-button {
+        width: 54%;
+    }
+    .right-button {
+        width: 36%;
+    }
 }
 @media (max-width: 935px) {
-  .full {
-    min-width: 45em;
-  }
-  mat-form-field {
-    min-width: 19.5em;
-  }
-  app-object-select {
-    min-width: 19.5em;
-  }
-  .left {
-    width: 47%;
-  }
-  .right {
-    width: 43%;
-  }
+    .data-entry-card {
+        min-width: 45em;
+    }
+    mat-form-field {
+        min-width: 19.5em;
+    }
+    app-object-select {
+        min-width: 19.5em;
+    }
+    .left-button {
+        width: 47%;
+    }
+    .right-button {
+        width: 43%;
+    }
 }
 @media (max-width: 775px) {
-  .full {
-    min-width: 40em;
-  }
-  mat-form-field {
-    min-width: 17em;
-  }
-  app-object-select {
-    min-width: 17em;
-  }
-  .left {
-    width: 42%;
-  }
-  .right {
-    width: 48%;
-  }
+    .data-entry-card {
+        min-width: 40em;
+    }
+    mat-form-field {
+        min-width: 17em;
+    }
+    app-object-select {
+        min-width: 17em;
+    }
+    .left-button {
+        width: 42%;
+    }
+    .right-button {
+        width: 48%;
+    }
 }
 @media (min-width: 695px) and (max-height: 628px) {
-  .flex-container {
-    padding-top: 0;
-    padding-bottom: 0;
-  }
+    .form-buttons {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
 }
 @media (max-width: 695px) {
-  .row {
-    flex-direction: column;
-  }
-  .full {
-    min-width: 30em;
-    height: 47em;
-  }
-  .horizontal_l {
-    margin-right: 0;
-  }
-  .horizontal_r {
-    margin-left: 0;
-  }
-  .working_label {
-    margin-left: 0;
-  }
-  .working {
-    padding-bottom: 0.5em;
-    height: 1em;
-  }
-  mat-form-field {
-    min-width: 25em;
-  }
-  app-object-select {
-    min-width: 25em;
-  }
-  .left {
-    width: 33.3%;
-  }
-  .right {
-    width: 66.7%;
-  }
+    .row {
+        flex-direction: column;
+    }
+    .data-entry-card {
+        min-width: 30em;
+        height: 47em;
+    }
+    .left-input-field {
+        margin-right: 0;
+    }
+    .right-input-field {
+        margin-left: 0;
+    }
+    .working-label {
+        margin-left: 0;
+    }
+    .working-field {
+        padding-bottom: 0.5em;
+        height: 1em;
+    }
+    mat-form-field {
+        min-width: 25em;
+    }
+    app-object-select {
+        min-width: 25em;
+    }
+    .left-button {
+        width: 33.3%;
+    }
+    .right-button {
+        width: 66.7%;
+    }
 }
 @media (min-width: 344px) and (max-width: 695px) and (max-height: 855px) and (min-height: 828px) {
-  .flex-container {
-    padding-top: 0.5em;
-  }
-  .working {
-    padding-bottom: 0.7em;
-    height: 0.1em;
-  }
-  .full {
-    height: 46.5em;
-  }
-  .first {
-    padding-top: 1em;
-    padding-bottom: 0.1em;
-  }
+    .form-buttons {
+        padding-top: 0.5em;
+    }
+    .working-field {
+        padding-bottom: 0.7em;
+        height: 0.1em;
+    }
+    .data-entry-card {
+        height: 46.5em;
+    }
+    .data-entry-screen {
+        padding-top: 1em;
+        padding-bottom: 0.1em;
+    }
 }
 @media (max-width: 535px) {
-  .full {
-    min-width: 26em;
-  }
-  mat-form-field {
-    min-width: 21em;
-  }
-  app-object-select {
-    min-width: 21em;
-  }
-  .left {
-    width: 31.5%;
-  }
-  .right {
-    width: 68.5%;
-  }
-  mat-card {
-    min-width: 25em;
-  }
-  .start {
-    min-width: 21.5em;
-  }
+    .data-entry-card {
+        min-width: 26em;
+    }
+    mat-form-field {
+        min-width: 21em;
+    }
+    app-object-select {
+        min-width: 21em;
+    }
+    .left-button {
+        width: 31.5%;
+    }
+    .right-button {
+        width: 68.5%;
+    }
+    mat-card {
+        min-width: 25em;
+    }
+    .barcode-field {
+        min-width: 21.5em;
+    }
 }
 @media (max-width: 471px) {
-  .full {
-    min-width: 19em;
-  }
-  mat-form-field {
-    min-width: 17em;
-  }
-  app-object-select {
-    min-width: 17em;
-  }
-  .bottom {
-    width: 5em;
-  }
-  .big {
-    width: 7.38em;
-  }
-  .left {
-    width: 31.1%;
-  }
-  .right {
-    width: 68.9%;
-  }
+    .data-entry-card {
+        min-width: 19em;
+    }
+    mat-form-field {
+        min-width: 17em;
+    }
+    app-object-select {
+        min-width: 17em;
+    }
+    .normal-size {
+        width: 5em;
+    }
+    .big-button {
+        width: 7.38em;
+    }
+    .left-button {
+        width: 31.1%;
+    }
+    .right-button {
+        width: 68.9%;
+    }
 }
 @media (max-width: 455px) {
-  mat-card {
-    min-width: 20em;
-  }
-  .start {
-    min-width: 16.5em;
-  }
+    mat-card {
+        min-width: 20em;
+    }
+    .barcode-field {
+        min-width: 16.5em;
+    }
 }
 @media (max-width: 375px) {
-  mat-card {
-    min-width: 18.5em;
-  }
-  .start {
-    min-width: 16em;
-  }
-  .initial {
-    padding-left: 0.5em;
-    padding-right: 0.5em;
-  }
+    mat-card {
+        min-width: 18.5em;
+    }
+    .barcode-field {
+        min-width: 16em;
+    }
+    .initial-view-screen {
+        padding-left: 0.5em;
+        padding-right: 0.5em;
+    }
 }
 @media (max-width: 359px) {
-  .full {
-    min-width: 18.5em;
-  }
-  mat-form-field {
-    min-width: 16em;
-  }
-  app-object-select {
-    min-width: 16em;
-  }
-  .bottom {
-    width: 5em;
-  }
-  .big {
-    width: 7.38em;
-  }
-  .left {
-    width: 30%;
-  }
-  .right {
-    width: 70%;
-  }
+    .data-entry-card {
+        min-width: 18.5em;
+    }
+    mat-form-field {
+        min-width: 16em;
+    }
+    app-object-select {
+        min-width: 16em;
+    }
+    .normal-size {
+        width: 5em;
+    }
+    .big-button {
+        width: 7.38em;
+    }
+    .left-button {
+        width: 30%;
+    }
+    .right-button {
+        width: 70%;
+    }
 }
 @media (max-width: 343px) or ((max-width: 351px) and (max-height: 827px)) {
-  .full {
-    min-width: 16.5em;
-    height: 48em;
-  }
-  mat-form-field {
-    min-width: 15.2em;
-  }
-  .flex-container {
-    padding-top: 0.5em;
-  }
-  app-object-select {
-    min-width: 15.2em;
-  }
-  .bottom {
-    width: 4em;
-  }
-  .big {
-    width: 7.38em;
-  }
-  .left {
-    width: 28.6%;
-  }
-  .right {
-    width: 71.4%;
-  }
-  .first {
-    padding-top: 1em;
-    padding-bottom: 0.1em;
-  }
+    .data-entry-card {
+        min-width: 16.5em;
+        height: 48em;
+    }
+    mat-form-field {
+        min-width: 15.2em;
+    }
+    .form-buttons {
+        padding-top: 0.5em;
+    }
+    app-object-select {
+        min-width: 15.2em;
+    }
+    .normal-size {
+        width: 4em;
+    }
+    .big-button {
+        width: 7.38em;
+    }
+    .left-button {
+        width: 28.6%;
+    }
+    .right-button {
+        width: 71.4%;
+    }
+    .data-entry-screen {
+        padding-top: 1em;
+        padding-bottom: 0.1em;
+    }
 }

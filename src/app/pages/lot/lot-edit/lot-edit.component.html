@@ -1,59 +1,66 @@
 <ion-header [translucent]="true">
-  <app-navbar></app-navbar>
+    <app-navbar></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-  <div class="first">
-    <mat-card>
-      <div class="top">
-        <mat-card-header>
-          <h2>{{lot.title}}</h2>
-        </mat-card-header>
-        <mat-card-content>
-          <div class="entry" [formGroup]="formGroup">
-            <mat-form-field appearance="outline">
-              <mat-label>Title</mat-label>
-              <input #input matInput placeholder="Name of content..." formControlName="title" (keyup)="handleKeyUp($event)">
-              <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value || !editing" (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
-                <mat-icon>close</mat-icon>
-              </button>
-              <mat-error *ngIf="fieldErrors['title']">{{ fieldErrors['title'] }}</mat-error>
-            </mat-form-field>
-            <mat-form-field class="descriptor" appearance="outline">
-              <mat-label>Description</mat-label>
-              <textarea matInput class="descript" maxlength="1000" placeholder="Description of lot..." formControlName="lot_description" (keyup)="handleKeyUp($event)"></textarea>
-              <mat-hint *ngIf="editing" align="end">{{customCounterFormatter(formGroup.get('lot_description')?.value, 1000)}}</mat-hint>
-              <mat-error *ngIf="fieldErrors['lot_description']">{{ fieldErrors['lot_description'] }}</mat-error>
-            </mat-form-field>
-            <mat-form-field class="middle" appearance="outline">
-              <mat-label>Cost</mat-label>
-              <input matInput placeholder="Cost of lot..." formControlName="cost" (keyup)="handleKeyUp($event)">
-              <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('cost')?.value || !editing" (click)="formGroup.get('cost')?.setValue('')" aria-label="Clear">
-                <mat-icon>close</mat-icon>
-              </button>
-              <mat-error *ngIf="fieldErrors['cost']">{{ fieldErrors['cost'] }}</mat-error>
-            </mat-form-field>
-            <p-floatlabel variant="on">
-              <p-datePicker [inputStyle]="{'min-width': '25em', 'width': '20vw', 'height': '3.5em', 'font-size': '1em', 'padding-left': '0.95em', 'color': 'rgb(175, 175, 175)', 'background-color': 'rgba(255, 255, 255, 0)', 'border-color': 'rgb(215, 215, 215)'}" size="large" dateFormat="dd/mm/yy" iconDisplay="input" [showIcon]="true" [showButtonBar]="true" [minDate]="minDate" [maxDate]="maxDate" placeholder="" formControlName="aquisition_date" (onFocus)="addPlaceholder()" (onBlur)="removePlaceholder()" appendTo="body" (keyup)="handleKeyUp($event)"></p-datePicker>
-              <label>Date</label>
-            </p-floatlabel>
-            <!--            <mat-form-field>-->
-            <!--              <mat-label>Date</mat-label>-->
-            <!--              <input matInput [matDatepicker]="picker" [min]="minDate" [max]="maxDate" placeholder="Select Date..." formControlName="aquisition_date">-->
-            <!--              <mat-hint>MM/DD/YYYY</mat-hint>-->
-            <!--              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>-->
-            <!--              <mat-datepicker #picker></mat-datepicker>-->
-            <!--            </mat-form-field>-->
-          </div>
-        </mat-card-content>
-      </div>
-      <div class="flex-container">
-        <div class="left">
-          <button #back class="bottom" mat-stroked-button (click)="cancel()">{{left_button}}</button>
-        </div>
-        <div class="right">
-          <button class="bottom" [disabled]="!validate()" mat-flat-button color="primary" (click)="edit()">{{right_button}}</button>
-        </div>
-      </div>
-    </mat-card>
-  </div>
+    <div class="view-screen">
+        <mat-card>
+            <div class="card-without-buttons">
+                <mat-card-header>
+                    <h2>{{lot.title}}</h2>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="form" [formGroup]="formGroup">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Title</mat-label>
+                            <input #title matInput placeholder="Name of content..." formControlName="title" (keyup)="handleKeyUp($event)">
+                            <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value || !editing"
+                                    (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                            @if (fieldErrors['title']) {
+                                <mat-error>{{fieldErrors['title']}}</mat-error>
+                            }
+                        </mat-form-field>
+                        <mat-form-field class="description-wrapper" appearance="outline">
+                            <mat-label>Description</mat-label>
+                            <textarea matInput class="description-input-field" maxlength="1000" placeholder="Description of lot..."
+                                      formControlName="lot_description" (keyup)="handleKeyUp($event)"></textarea>
+                            @if (editing) {
+                                <mat-hint align="end">
+                                    {{customCounterFormatter(formGroup.get('lot_description')?.value, 1000)}}
+                                </mat-hint>
+                            }
+                            @if (fieldErrors['lot_description']) {
+                                <mat-error>{{fieldErrors['lot_description']}}</mat-error>
+                            }
+                        </mat-form-field>
+                        <mat-form-field class="cost" appearance="outline">
+                            <mat-label>Cost</mat-label>
+                            <input matInput placeholder="Cost of lot..." formControlName="cost" (keyup)="handleKeyUp($event)">
+                            <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('cost')?.value || !editing"
+                                    (click)="formGroup.get('cost')?.setValue('')" aria-label="Clear">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                            @if (fieldErrors['cost']) {
+                                <mat-error>{{fieldErrors['cost']}}</mat-error>
+                            }
+                        </mat-form-field>
+                        <p-floatlabel variant="on">
+                            <p-datePicker [inputStyle]="{'min-width': '25em', 'width': '20vw', 'height': '3.5em', 'font-size': '1em',
+                                                         'padding-left': '0.95em', 'color': 'rgb(175, 175, 175)', 'background-color': 'rgba(255, 255, 255, 0)',
+                                                         'border-color': 'rgb(215, 215, 215)'}" size="large" dateFormat="dd/mm/yy" iconDisplay="input"
+                                          [showIcon]="true" [showButtonBar]="true" [minDate]="minDate" [maxDate]="maxDate" placeholder=""
+                                          formControlName="acquisition_date" (onFocus)="addDatePlaceholder()" (onBlur)="removeDatePlaceholder()"
+                                          appendTo="body" (keyup)="handleKeyUp($event)"></p-datePicker>
+                            <label>Date</label>
+                        </p-floatlabel>
+                    </div>
+                </mat-card-content>
+            </div>
+            <div class="button-container">
+                <button #back class="button" mat-stroked-button (click)="cancel()">{{leftButton}}</button>
+                <button class="button" [disabled]="!validate()" mat-flat-button color="primary" (click)="edit()">{{rightButton}}</button>
+            </div>
+        </mat-card>
+    </div>
 </ion-content>

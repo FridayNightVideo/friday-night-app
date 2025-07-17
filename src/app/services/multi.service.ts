@@ -1,8 +1,8 @@
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {Log} from '@devfu/common';
-import {MediaService} from './media.service';
-import {LotService} from './lot.service';
+import {MediaService} from '@app/services/media.service';
+import {LotService} from '@app/services/lot.service';
 
 @Injectable()
 export class MultiService {
@@ -11,20 +11,13 @@ export class MultiService {
         Log.c('MultiService Ready...');
     }
 
-    supportedTypes() {
-      return ['media', 'lot'];
-    }
-
     get(entityType: string): Observable<any[]> {
         if (entityType === 'media') {
-          return this.mediaService.getParentsWithID();
+          return this.mediaService.getAllParents();
         }
         if (entityType === 'lot') {
-          return this.lotService.getLots();
+          return this.lotService.getAllLots();
         }
-        // if (entityType === 'barcode') {
-        //   return this.mediaService.getParentsWithBarcode();
-        // }
 
         throw new Error(`Tried to use MultiService with '${entityType}' which didn't exist.`);
     }

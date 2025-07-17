@@ -1,133 +1,97 @@
+.view-screen {
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.5em;
+    overflow-x: auto;
+}
 mat-card {
-  margin-left: auto;
-  margin-right: auto;
-  display: flex;
-  padding-left: 20px;
-  padding-right: 20px;
-  width: 25%;
-  min-width: 30em;
-  //justify-content: center;
-  align-items: center;
-  overflow: auto;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 25%;
+    min-width: 30em;
+    align-items: center;
+    overflow: auto;
 }
-ion-toolbar {
-  margin-bottom: 1em;
-  padding-right: 2em;
-  padding-left: 2em;
-}
-textarea {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-mat-form-field {
-  min-width: 25em;
-  width: 20vw;
-}
-//.date {
-//  //min-width: 25em;
-//  width: 80vw;
-//}
-.descript {
-  min-height: 4.5em;
-}
-.middle {
-  padding-top: 1em;
-}
-.top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.bottom {
-  margin-bottom: 6em;
-}
-.bottom-right {
-  margin-bottom: 6em;
-  padding-left: 10em;
-}
-.top-right {
-  margin-top: 1.05em;
-  margin-bottom: 6em;
-  margin-left: 10em;
-}
-.adjacent {
-  padding-right: 1em;
-}
-.far {
-  padding-right: 2em;
-}
-.flex-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  //margin-left: 9px;
-  flex-direction: row;
-  padding-top: 1em;
-  padding-bottom: 1em;
-  width: 90%;
-}
-.back {
-  height: 2em;
-  width: 7em;
+.card-without-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 h2 {
-  padding-bottom: 0.5em;
+    padding-bottom: 0.5em;
 }
-.entry {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-.first {
-  flex-direction: column;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding: 1.5em;
-  overflow-x: auto;
+textarea {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+mat-form-field {
+    min-width: 25em;
+    width: 20vw;
+}
+.description-input-field {
+    min-height: 4.5em;
+}
+.cost {
+    padding-top: 1em;
+}
+.button-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    width: 90%;
+}
+.button {
+    margin-bottom: 6em;
 }
 @media (min-width: 1950px) {
-  .flex-container {
-    justify-content: space-around;
-  }
+    .button-container {
+        justify-content: space-around;
+    }
 }
 @media (max-width: 527px) {
-  mat-card {
-    padding-left: 10px;
-    padding-right: 10px;
-    min-width: 20em;
-  }
-  mat-form-field {
-    min-width: 15em;
-  }
-  .flex-container {
-    justify-content: space-between;
-  }
-  button {
-    width: 5em;
-  }
-  .big {
-    width: 8em;
-  }
+    mat-card {
+        padding-left: 10px;
+        padding-right: 10px;
+        min-width: 20em;
+    }
+    mat-form-field {
+        min-width: 15em;
+    }
+    .button-container {
+        justify-content: space-between;
+    }
+    button {
+        width: 5em;
+    }
 }
 @media (max-width: 367px) {
-  mat-card {
-    min-width: 17em;
-  }
-  mat-form-field {
-    min-width: 12em;
-  }
-  .flex-container {
-    justify-content: space-between;
-  }
-  button {
-    width: 3em;
-    padding: 10px;
-  }
-  .big {
-    width: 40%;
-  }
-  .descriptor {
-    width: 94%;
-  }
+    mat-card {
+        min-width: 17em;
+    }
+    mat-form-field {
+        min-width: 12em;
+    }
+    .description-wrapper {
+        width: 94%;
+    }
+    .button-container {
+        justify-content: space-between;
+    }
+    button {
+        width: 3em;
+        padding: 10px;
+    }
 }

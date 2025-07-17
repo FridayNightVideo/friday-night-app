@@ -1,64 +1,78 @@
 <ion-header [translucent]="true">
-  <app-navbar></app-navbar>
-  <div class="top">
-    <h2>Library</h2>
-    <div class="toolbar1">
-      @if (capacitorScanEnabled) {
-        <button class="scan" mat-fab extended><mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;" (click)="capacitorScan()"></mat-icon>Scan</button>
-      }
-      <mat-form-field class="bar" appearance="outline" color="accent">
-        <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
-        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value" (click)="searchControl.setValue('')" aria-label="Clear">
-          <mat-icon>close</mat-icon>
-        </button>
-        <mat-icon matSuffix *ngIf="!searchControl.value">search</mat-icon>
-      </mat-form-field>
-      <button class="addButton" mat-flat-button (click)="addMedia()"><mat-icon>add</mat-icon><span>Add</span></button>
+    <app-navbar></app-navbar>
+    <div class="search-toolbar-with-heading">
+        <h2>Library</h2>
+        <div class="search-toolbar">
+            @if (capacitorScanEnabled) {
+                <button class="scan-barcode-button" mat-fab extended>
+                    <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;" (click)="capacitorScan()"></mat-icon>
+                    Scan
+                </button>
+            }
+            <mat-form-field class="searchbar-field" appearance="outline" color="accent">
+                <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
+                <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
+                        (click)="searchControl.setValue('')" aria-label="Clear">
+                    <mat-icon>close</mat-icon>
+                </button>
+                @if (!searchControl.value) {
+                    <mat-icon matSuffix>search</mat-icon>
+                }
+            </mat-form-field>
+            <button class="add-button" mat-flat-button (click)="addMedia()">
+                <mat-icon>add</mat-icon><span>Add</span>
+            </button>
+        </div>
     </div>
-  </div>
 </ion-header>
 <ion-content [fullscreen]="true">
-  <div #viewpoint class="first" (scroll)="viewScroll($event)">
-    <!--height=132px (for virtual scrolling)-->
-    <ng-container *ngFor="let media of results">
-      <mat-card [ngClass]="getStyle()" appearance="outlined" (click)="view(media)" tabindex="0">
-        <mat-card-header>
-          @if (media.media_type === 'Collection') {
-            <div mat-card-avatar class="none"><mat-icon class="Collection">video_library</mat-icon></div>
-          } @else if (media.media_type === 'Case') {
-            <div mat-card-avatar class="type"><span class="material-symbols-outlined">books_movies_and_music</span></div>
-          } @else if (media.media_type === 'UHD') {
-            <div mat-card-avatar class="type"><mat-icon class="UHD">4k</mat-icon></div>
-          } @else {
-            <div mat-card-avatar class="{{media.media_type}}"></div>
-          }
-          <mat-card-title>{{media.title}}
-            @if (Media.displayWorking(media.is_working) === 'true') {
-              <mat-icon class="verified">verified</mat-icon>
-            } @else {
-              <mat-icon class="dangerous">dangerous</mat-icon>
-            }
-          </mat-card-title>
-          <mat-card-subtitle>{{media.parent}} {{Media.displayOrdinal(media.ordinal, media.media_type)}}</mat-card-subtitle>
-          <mat-card-subtitle>{{media.barcode}} {{Media.displayInput(media.lot)}}</mat-card-subtitle>
-          <mat-card-subtitle>{{Media.displayQuantity(media.quantity)}}</mat-card-subtitle>
-          <button mat-icon-button matSuffix color="primary" type="button" (click)="deleteMedia(media)" (mouseenter)="addStyling()" (mouseleave)="removeStyling()" aria-label="Clear">
-            <mat-icon>close</mat-icon>
-          </button>
-        </mat-card-header>
-      </mat-card>
-    </ng-container>
-    <mat-card class="error" appearance="outlined" *ngIf="results.length === 0 && searchControl.value !== ''">
-      <mat-card-header>
-        <mat-card-title>No Media Found</mat-card-title>
-        <mat-card-subtitle>Try another search or click 'add'</mat-card-subtitle>
-      </mat-card-header>
-    </mat-card>
-    <mat-card class="error" appearance="outlined" *ngIf="media.length === 0 && searchbar.value === ''">
-      <mat-card-header>
-        <mat-card-title>No Media Defined</mat-card-title>
-        <mat-card-subtitle>Click 'add' to create one</mat-card-subtitle>
-      </mat-card-header>
-    </mat-card>
-  </div>
+    <div #viewpoint class="view-screen" (scroll)="viewScroll($event)">
+        @for (mediaItem of media; track mediaItem) {
+            <mat-card [class]="getCardStyle()" appearance="outlined" (click)="viewMediaDetails(mediaItem)" tabindex="0">
+                <mat-card-header>
+                    @if (mediaItem.media_type === 'Collection') {
+                        <div mat-card-avatar class="collection-image"><mat-icon class="collection-icon">video_library</mat-icon></div>
+                    } @else if (mediaItem.media_type === 'Case') {
+                        <div mat-card-avatar class="case-and-uhd-image">
+                            <span class="material-symbols-outlined">books_movies_and_music</span>
+                        </div>
+                    } @else if (mediaItem.media_type === 'UHD') {
+                        <div mat-card-avatar class="case-and-uhd-image"><mat-icon class="uhd-icon">4k</mat-icon></div>
+                    } @else {
+                        <div mat-card-avatar class="{{mediaItem.media_type.toLowerCase()}}"></div>
+                    }
+                    <mat-card-title>{{mediaItem.title}}
+                        @if (Media.displayWorking(mediaItem.is_working) === 'true') {
+                            <mat-icon class="is-working-icon">verified</mat-icon>
+                        } @else {
+                            <mat-icon class="not-working-icon">dangerous</mat-icon>
+                        }
+                    </mat-card-title>
+                    <mat-card-subtitle>{{mediaItem.parent}} {{Media.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>
+                    <mat-card-subtitle>{{mediaItem.barcode}} {{Media.addBrackets(mediaItem.lot)}}</mat-card-subtitle>
+                    <mat-card-subtitle>{{Media.displayQuantity(mediaItem.quantity)}}</mat-card-subtitle>
+                    <button mat-icon-button matSuffix color="primary" type="button" (click)="deleteMedia(mediaItem)"
+                            (mouseenter)="clearIsHovered()" (mouseleave)="clearNowNotHovered()" aria-label="Clear">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-card-header>
+            </mat-card>
+        }
+        @if (media.length === 0 && searchControl.value !== '') {
+            <mat-card class="error-card" appearance="outlined">
+                <mat-card-header>
+                    <mat-card-title>No Media Found</mat-card-title>
+                    <mat-card-subtitle>Try another search or click 'Add'</mat-card-subtitle>
+                </mat-card-header>
+            </mat-card>
+        }
+        @if (media.length === 0 && searchControl.value === '') {
+            <mat-card class="error-card" appearance="outlined">
+                <mat-card-header>
+                    <mat-card-title>No Media Defined</mat-card-title>
+                    <mat-card-subtitle>Click 'Add' to create one</mat-card-subtitle>
+                </mat-card-header>
+            </mat-card>
+        }
+    </div>
 </ion-content>

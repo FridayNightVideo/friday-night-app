@@ -54,14 +54,6 @@ mat-card {
     background-color: rgb(245, 245, 245);
     outline: none;
 }
-.no-click-media:hover {
-    cursor: pointer;
-    background-color: rgb(250, 249, 253);
-}
-.no-click-media:focus {
-    background-color: rgb(245, 245, 245);
-    outline: none;
-}
 mat-card-header {
     align-items: center;
     justify-content: space-between;

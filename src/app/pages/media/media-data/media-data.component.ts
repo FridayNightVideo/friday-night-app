@@ -14,38 +14,37 @@ import {MatIcon} from '@angular/material/icon';
 import {MatInput, MatLabel} from '@angular/material/input';
 import {ValidationError} from '@app/models/validation-error.model';
 import {MatSelectModule} from '@angular/material/select';
-import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
 import {DialogService} from '@devfu/common';
 import {DialogComponent} from '@app/widgets/dialog/dialog.component';
 import {validObject} from '@app/helpers/validator.helper';
 import {DialogSelectComponent} from '@app/widgets/dialog-select/dialog-select.component';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {MatCheckbox} from '@angular/material/checkbox';
 
 @Component({
     selector: 'app-media-data',
     templateUrl: './media-data.component.html',
     styleUrls: ['./media-data.component.scss'],
-    imports: [
-        IonContent,
-        IonHeader,
-        NavbarComponent,
-        ReactiveFormsModule,
-        MatButton,
-        MatCard,
-        MatCardContent,
-        MatCardHeader,
-        MatError,
-        MatFormField,
-        MatIcon,
-        MatIconButton,
-        MatInput,
-        MatLabel,
-        MatSuffix,
-        MatSelectModule,
-        MatRadioGroup,
-        MatRadioButton,
-        ObjectSelectComponent,
-    ]
+  imports: [
+    IonContent,
+    IonHeader,
+    NavbarComponent,
+    ReactiveFormsModule,
+    MatButton,
+    MatCard,
+    MatCardContent,
+    MatCardHeader,
+    MatError,
+    MatFormField,
+    MatIcon,
+    MatIconButton,
+    MatInput,
+    MatLabel,
+    MatSuffix,
+    MatSelectModule,
+    ObjectSelectComponent,
+    MatCheckbox,
+  ]
 })
 export class MediaDataComponent implements OnInit {
     protected media: Media = new Media();
@@ -68,7 +67,7 @@ export class MediaDataComponent implements OnInit {
         this.initFormGroup();
         this.#currentNavigation = this.router.getCurrentNavigation();
         if (this.#currentNavigation != null) {
-            this.formGroup.get('barcode')?.reset(this.#currentNavigation.extras.state?.['barcode']);
+            this.formGroup.get('barcode')?.reset(this.#currentNavigation.extras.state?.['searchbarInput']);
         }
     }
     initFormGroup() {

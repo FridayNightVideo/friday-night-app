@@ -1,34 +1,15 @@
 <ion-header [translucent]="true">
-    <app-navbar></app-navbar>
-    <div class="search-toolbar-with-heading">
-        <h2>Library</h2>
-        <div class="search-toolbar">
-            @if (capacitorScanEnabled) {
-                <button class="scan-barcode-button" mat-fab extended>
-                    <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;" (click)="capacitorScan()"></mat-icon>
-                    Scan
-                </button>
-            }
-            <mat-form-field class="searchbar-field" appearance="outline" color="accent">
-                <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
-                <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
-                        (click)="searchControl.setValue('')" aria-label="Clear">
-                    <mat-icon>close</mat-icon>
-                </button>
-                @if (!searchControl.value) {
-                    <mat-icon matSuffix>search</mat-icon>
-                }
-            </mat-form-field>
-            <button class="add-button" mat-flat-button (click)="addMedia()">
-                <mat-icon>add</mat-icon><span>Add</span>
-            </button>
-        </div>
-    </div>
+    <app-navbar #toolbar currentPage="media" [displaySearchbar]="true" [displayBarcodeScanner]="true"
+                (searchbarValueChange)="searchbarValueChanges($event)"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-    <div #viewpoint class="view-screen" (scroll)="viewScroll($event)">
-        @for (mediaItem of media; track mediaItem) {
-            <mat-card [class]="getCardStyle()" appearance="outlined" (click)="viewMediaDetails(mediaItem)" tabindex="0">
+    @if (loading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    <div #viewpoint class="view-screen" [style.height.%]="loading ? 99 : 100" [style.padding-top.em]="loading ? 1.25 : 1.5"
+         (scroll)="viewScroll($event)">
+        @for (mediaItem of media; track mediaItem.id) {
+            <mat-card class="media" appearance="outlined" (click)="viewMediaDetails(mediaItem)" tabindex="0">
                 <mat-card-header>
                     @if (mediaItem.media_type === 'Collection') {
                         <div mat-card-avatar class="collection-image"><mat-icon class="collection-icon">video_library</mat-icon></div>
@@ -42,7 +23,7 @@
                         <div mat-card-avatar class="{{mediaItem.media_type.toLowerCase()}}"></div>
                     }
                     <mat-card-title>{{mediaItem.title}}
-                        @if (Media.displayWorking(mediaItem.is_working) === 'true') {
+                        @if (mediaItem.is_working) {
                             <mat-icon class="is-working-icon">verified</mat-icon>
                         } @else {
                             <mat-icon class="not-working-icon">dangerous</mat-icon>
@@ -51,14 +32,10 @@
                     <mat-card-subtitle>{{mediaItem.parent}} {{Media.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>
                     <mat-card-subtitle>{{mediaItem.barcode}} {{Media.addBrackets(mediaItem.lot)}}</mat-card-subtitle>
                     <mat-card-subtitle>{{Media.displayQuantity(mediaItem.quantity)}}</mat-card-subtitle>
-                    <button mat-icon-button matSuffix color="primary" type="button" (click)="deleteMedia(mediaItem)"
-                            (mouseenter)="clearIsHovered()" (mouseleave)="clearNowNotHovered()" aria-label="Clear">
-                        <mat-icon>close</mat-icon>
-                    </button>
                 </mat-card-header>
             </mat-card>
         }
-        @if (media.length === 0 && searchControl.value !== '') {
+        @if (media.length === 0 && numberOfMedia !== 0 && !loading) {
             <mat-card class="error-card" appearance="outlined">
                 <mat-card-header>
                     <mat-card-title>No Media Found</mat-card-title>
@@ -66,7 +43,7 @@
                 </mat-card-header>
             </mat-card>
         }
-        @if (media.length === 0 && searchControl.value === '') {
+        @if (numberOfMedia === 0 && !loading) {
             <mat-card class="error-card" appearance="outlined">
                 <mat-card-header>
                     <mat-card-title>No Media Defined</mat-card-title>

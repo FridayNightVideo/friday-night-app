@@ -10,7 +10,6 @@ import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
 import {MatError, MatFormField, MatSuffix} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
 import {MatInput, MatLabel} from '@angular/material/input';
-import {MatRadioButton, MatRadioGroup} from '@angular/material/radio';
 import {MatSelectModule} from '@angular/material/select';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {ObjectSelectComponent} from '@app/widgets/object-select/object-select.component';
@@ -18,32 +17,33 @@ import {HttpErrorResponse} from '@angular/common/http';
 import {ValidationError} from '@app/models/validation-error.model';
 import {DialogComponent} from '@app/widgets/dialog/dialog.component';
 import {validObject} from '@app/helpers/validator.helper';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {MatCheckbox} from '@angular/material/checkbox';
 
 @Component({
     selector: 'app-media-edit',
     templateUrl: './media-edit.component.html',
     styleUrls: ['./media-edit.component.scss'],
-    imports: [
-        IonContent,
-        IonHeader,
-        MatButton,
-        MatCard,
-        MatCardContent,
-        MatCardHeader,
-        MatError,
-        MatFormField,
-        MatIcon,
-        MatIconButton,
-        MatInput,
-        MatLabel,
-        MatRadioButton,
-        MatRadioGroup,
-        MatSelectModule,
-        MatSuffix,
-        NavbarComponent,
-        ObjectSelectComponent,
-        ReactiveFormsModule
-    ]
+  imports: [
+    IonContent,
+    IonHeader,
+    MatButton,
+    MatCard,
+    MatCardContent,
+    MatCardHeader,
+    MatError,
+    MatFormField,
+    MatIcon,
+    MatIconButton,
+    MatInput,
+    MatLabel,
+    MatSelectModule,
+    MatSuffix,
+    NavbarComponent,
+    ObjectSelectComponent,
+    ReactiveFormsModule,
+    MatCheckbox
+  ]
 })
 export class MediaEditComponent  implements OnInit {
     #mediaID = 0;
@@ -61,7 +61,7 @@ export class MediaEditComponent  implements OnInit {
     @ViewChild('lot') private lotField!: ObjectSelectComponent;
 
     constructor(private route: ActivatedRoute, private router: Router, private mediaService: MediaService,
-                private dialogService: DialogService) {}
+                private dialogService: DialogService, private snackBar:MatSnackBar) {}
 
     ngOnInit() {
         this.initFormGroup();
@@ -125,6 +125,32 @@ export class MediaEditComponent  implements OnInit {
             this.router.navigateByUrl('/media').then();
         }
     }
+    deleteMedia(current_media: Media) {
+        this.dialogService.open<DialogComponent>(DialogComponent, {
+            data: {
+                title: "Delete Media?",
+                content: "Are you sure you want to permanently delete this media?",
+                positive_action: "Confirm",
+                negative_action: "Cancel"
+            }
+        }).subscribe(dialogRef => {
+            if (dialogRef === 'confirm') {
+                this.mediaService.deleteMedia(current_media.id).subscribe({
+                    next: () => {
+                        this.snackBar.open(`Media '${current_media.title}' deleted`, 'Dismiss');
+                        this.router.navigateByUrl('/media').then();
+                    }, error: (err) => {
+                        if (err instanceof HttpErrorResponse) {
+                            this.handleError(err);
+                        }
+                        else {
+                            console.log(err);
+                        }
+                    }
+                });
+            }
+        });
+    }
     editOrSave() {
         if (this.editing) {
             if (!this.validate()) {
@@ -160,7 +186,10 @@ export class MediaEditComponent  implements OnInit {
             return;
         }
         this.#error = ve.message;
-        let keys = Object.keys(ve.validation_errors);
+        let keys = null;
+        if (ve.validation_errors) {
+            keys = Object.keys(ve.validation_errors);
+        }
         if (!keys) return;
         this.#error += '. ' + Object.keys(ve.validation_errors).map(k => `${k}: ${ve.validation_errors[k]}`).join(',');
         for (let k of keys) {

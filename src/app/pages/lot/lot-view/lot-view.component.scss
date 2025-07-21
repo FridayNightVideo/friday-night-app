@@ -1,89 +1,13 @@
-.nav-content-wrapper {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    justify-content: space-between;
-    margin-left: 0.1em;
-    height: 5.5em;
-}
-.pages-toolbar {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-left: 0.3em;
-    margin-right: 1.5em;
-}
-.logo-wrapper {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    margin-right: 0.5em;
-}
-.library-button {
-    margin-bottom: 0.1em;
-    margin-right: 1.4em;
-    background-color: white;
-    height: 3em;
-    padding-right: 0.5em;
-    width: 6.8em;
-    padding-left: 0.9em;
-}
-.lot-button {
-    height: 3em;
-    padding-right: 0.7em;
-    width: 5.8em;
-}
-.search-toolbar {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-right: 22em;
-}
-.searchbar-field {
-    padding-right: 0.65em;
-    width: 15vw;
-    max-width: 26em;
-    margin-top: 1.1em;
-}
-.add-button {
-    background-color: rgb(0, 92, 187);
-    color: white;
-    width: 2.5em;
-    height: 2.5em;
-    margin-left: 1em;
-    margin-bottom: 0.1em;
-}
-.add-button:hover {
-    background-color: rgb(29, 110, 187);
-}
-.add-button:focus {
-    background-color: rgb(29, 110, 187);
-}
-.logout-button {
-    margin-right: 0.8em;
-    margin-bottom: 0.1em;
-    background-color: white;
-    height: 3em;
-    width: 7em;
-    padding-right: 0.5em;
-}
-.toolbar-no-logout {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-}
 .view-screen {
     flex-direction: column;
-    height: 100%;
     display: flex;
     align-items: center;
-    padding: 1.5em;
     overflow-x: auto;
 }
 mat-card {
     margin-top: 0.5em;
     margin-bottom: 0.5em;
-    width: 25%;
+    width: 25vw;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -94,14 +18,6 @@ mat-card {
     background-color: rgb(245, 245, 245);
 }
 .lot:focus {
-    background-color: rgb(245, 245, 245);
-    outline: none;
-}
-.no-click-lot:hover {
-    cursor: pointer;
-    background-color: rgb(250, 249, 253);
-}
-.no-click-lot:focus {
     background-color: rgb(245, 245, 245);
     outline: none;
 }
@@ -125,103 +41,21 @@ mat-card-content {
     padding-bottom: 0.85em;
 }
 @media (max-width: 1960px) {
-    .searchbar-field {
-        width: 17.9em;
-    }
     mat-card {
         width: 29.76em;
     }
 }
-@media (max-width: 1111px) {
-    .search-toolbar {
-        margin-right: 4em;
-    }
-}
-@media (max-width: 823px) {
-    .search-toolbar {
-        margin-right: 8.9em;
-        justify-content: center;
-    }
-    .searchbar-field {
-        margin-top: 0;
-        height: 4.3em;
-    }
-    .add-button {
-        margin-bottom: 0.9em;
-    }
-}
 @media (max-width: 700px) {
-    .search-toolbar {
-        margin-right: 5.4em;
-    }
     mat-card {
         width: 26.46em;
     }
 }
 @media (max-width: 495px) {
-    .search-toolbar {
-        margin-right: 2.9em;
-    }
-    .searchbar-field {
-        width: 13.5em;
-    }
     mat-card {
         width: 19.5em;
     }
 }
-@media (max-width: 421px) {
-    .pages-toolbar {
-        margin-left: 0.1em;
-    }
-    .logo-wrapper {
-        margin-right: 0;
-    }
-    .logo {
-        width: 4.5em;
-    }
-}
-@media (max-width: 405px) {
-    .nav-content-wrapper {
-        margin-left: 0;
-    }
-    .pages-toolbar {
-        margin-right: 0.8em;
-    }
-    .library-button {
-        margin-right: 0.8em;
-    }
-    .logout-button {
-        margin-right: 0.3em;
-    }
-}
-@media (max-width: 379px) {
-    .library-button {
-        height: 3em;
-        padding-right: 0.4em;
-        width: 6em;
-        padding-left: 0.9em;
-    }
-    .lot-button {
-        padding-left: 0.7em;
-        height: 3em;
-        padding-right: 0.3em;
-        width: 4.6em;
-    }
-    .logout-button {
-        height: 3em;
-        width: 5.5em;
-        padding-right: 0.1em;
-        padding-left: 0.7em;
-    }
-}
 @media (max-width: 367px) {
-    .search-toolbar {
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .searchbar-field {
-        width: 14em;
-    }
     mat-card {
         width: 17.5em;
         margin-left: auto;
@@ -229,9 +63,6 @@ mat-card-content {
     }
 }
 @media (max-width: 335px) {
-    .searchbar-field {
-        width: 13em;
-    }
     mat-card {
         width: 16.53em;
     }
@@ -242,4 +73,3 @@ mat-card-content {
         padding-right: 0.8em;
     }
 }
-

@@ -1,113 +1,14 @@
 <ion-header [translucent]="true">
-    @if (screen.width > 1111) {
-        <div class="nav-content-wrapper">
-            <div class="pages-toolbar">
-                <div class="logo-wrapper" (click)="navigateToLibrary()">
-                    <img src="assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
-                </div>
-                <button class="library-button" mat-fab extended (click)="navigateToLibrary()">
-                    <mat-icon style="margin-right: 0.25em;">video_library</mat-icon>
-                    Library
-                </button>
-                <button class="lot-button" mat-fab extended (click)="refresh()">
-                    <mat-icon style="margin-right: 0.3em;">subscriptions</mat-icon>
-                    Lots
-                </button>
-            </div>
-            <div class="search-toolbar">
-                <mat-form-field class="searchbar-field" appearance="outline" color="accent">
-                    <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
-                    <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
-                            (click)="searchControl.setValue('')" aria-label="Clear">
-                        <mat-icon>close</mat-icon>
-                    </button>
-                    @if (!searchControl.value) {
-                        <mat-icon matSuffix>search</mat-icon>
-                    }
-                </mat-form-field>
-                <button mat-mini-fab class="add-button" (click)="addLot()"><mat-icon>add</mat-icon></button>
-            </div>
-            <button class="logout-button" mat-fab extended (click)="logout()">
-                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
-                Logout
-            </button>
-        </div>
-    } @else if (screen.width > 823) {
-        <div class="nav-content-wrapper">
-            <div class="toolbar-no-logout">
-                <div class="pages-toolbar">
-                    <div class="logo-wrapper" (click)="navigateToLibrary()">
-                        <img src="assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
-                    </div>
-                    <button class="library-button" mat-fab extended (click)="navigateToLibrary()">
-                        <mat-icon style="margin-right: 0.25em;">video_library</mat-icon>
-                        Library
-                    </button>
-                    <button class="lot-button" mat-fab extended (click)="refresh()">
-                        <mat-icon style="margin-right: 0.3em;">subscriptions</mat-icon>
-                        Lots
-                    </button>
-                </div>
-                <div class="search-toolbar">
-                    <mat-form-field class="searchbar-field" appearance="outline" color="accent">
-                        <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
-                               (keyup)="handleKeyUp($event)">
-                        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
-                                (click)="searchControl.setValue('')" aria-label="Clear">
-                            <mat-icon>close</mat-icon>
-                        </button>
-                        @if (!searchControl.value) {
-                            <mat-icon matSuffix>search</mat-icon>
-                        }
-                    </mat-form-field>
-                    <button mat-mini-fab class="add-button" (click)="addLot()"><mat-icon>add</mat-icon></button>
-                </div>
-            </div>
-            <button class="logout-button" mat-fab extended (click)="logout()">
-                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
-                Logout
-            </button>
-        </div>
-    } @else {
-        <div class="nav-content-wrapper">
-            <div class="pages-toolbar">
-                <div class="logo-wrapper" (click)="navigateToLibrary()">
-                    <img src="assets/TV.png" width="80" class="logo" style="padding-right: 0.5em; margin-bottom: 0.5em;"
-                         alt="Friday-Nights">
-                </div>
-                <button class="library-button" mat-fab extended (click)="navigateToLibrary()">
-                    <mat-icon style="margin-right: 0.25em;">video_library</mat-icon>
-                    Library
-                </button>
-                <button class="lot-button" mat-fab extended (click)="refresh()">
-                    <mat-icon style="margin-right: 0.3em;">subscriptions</mat-icon>
-                    Lots
-                </button>
-            </div>
-            <button class="logout-button" mat-fab extended (click)="logout()">
-                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
-                Logout
-            </button>
-        </div>
-        <div class="search-toolbar">
-            <mat-form-field class="searchbar-field" appearance="outline" color="accent">
-                <input #searchbar matInput placeholder="Search" [formControl]="searchControl" (keyup)="handleKeyUp($event)">
-                <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
-                        (click)="searchControl.setValue('')" aria-label="Clear">
-                    <mat-icon>close</mat-icon>
-                </button>
-                @if (!searchControl.value) {
-                    <mat-icon matSuffix>search</mat-icon>
-                }
-            </mat-form-field>
-            <button mat-mini-fab class="add-button" (click)="addLot()"><mat-icon>add</mat-icon></button>
-        </div>
-    }
+    <app-navbar #toolbar currentPage="lot" [displaySearchbar]="true" (searchbarValueChange)="searchbarValueChanges($event)"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-    <div #viewpoint class="view-screen" (scroll)="viewScroll($event)">
-        @for (lot of lots; track lot) {
-            <mat-card [class]="getCardStyle()" appearance="outlined" (click)="viewLotDetails(lot)" tabindex="0">
+    @if (loading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    <div #viewpoint class="view-screen" [style.height.%]="loading ? 99 : 100" [style.padding-top.em]="loading ? 1.25 : 1.5"
+         (scroll)="viewScroll($event)">
+        @for (lot of lots; track lot.id) {
+            <mat-card class="lot" appearance="outlined" (click)="viewLotDetails(lot)" tabindex="0">
                 <div class="card">
                     <mat-card-header>
                         <div mat-card-avatar>
@@ -122,13 +23,9 @@
                         <span>{{lot.lot_description}}</span>
                     </mat-card-content>
                 </div>
-                <button mat-icon-button matSuffix color="primary" type="button" (click)="deleteLot(lot)"
-                    (mouseenter)="clearIsHovered()" (mouseleave)="clearNowNotHovered()" aria-label="Clear">
-                    <mat-icon>close</mat-icon>
-                </button>
             </mat-card>
         }
-        @if (lots.length === 0 && searchControl.value !== '') {
+        @if (lots.length === 0 && numberOfLots !== 0 && !loading) {
             <mat-card class="error-card" appearance="outlined">
                 <mat-card-header>
                     <mat-card-title>No Lot Found</mat-card-title>
@@ -136,7 +33,7 @@
                 </mat-card-header>
             </mat-card>
         }
-        @if (lots.length === 0 && searchControl.value === '') {
+        @if (numberOfLots === 0 && !loading) {
             <mat-card class="error-card" appearance="outlined">
                 <mat-card-header>
                     <mat-card-title>No Lots Defined</mat-card-title>

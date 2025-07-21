@@ -56,7 +56,7 @@ export class LotDataComponent implements OnInit {
         this.initFormGroup();
         this.#currentNavigation = this.router.getCurrentNavigation();
         if (this.#currentNavigation != null) {
-            this.formGroup.get('title')?.reset(this.#currentNavigation.extras.state?.['title']);
+            this.formGroup.get('title')?.reset(this.#currentNavigation.extras.state?.['searchbarInput']);
         }
     }
     initFormGroup() {
@@ -150,7 +150,7 @@ export class LotDataComponent implements OnInit {
             this.titleInputField.nativeElement.focus();
         }, 50);
         if (this.#currentNavigation != null) {
-            if (this.#currentNavigation.extras.state?.['title'] == null) {
+            if (this.#currentNavigation.extras.state?.['searchbarInput'] == null) {
                 this.resetForm();
             }
         }

@@ -1,38 +1,140 @@
-import { Component } from '@angular/core';
+import {Component, ElementRef, EventEmitter, inject, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
-import {AuthenticationService, User} from '@devfu/common';
 import {MatCardModule} from '@angular/material/card';
 import {MatToolbarModule} from '@angular/material/toolbar';
-import {MatButton} from '@angular/material/button';
+import {MatFabButton, MatIconButton, MatMiniFabButton} from '@angular/material/button';
 import {IonToolbar} from '@ionic/angular/standalone';
+import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {MatFormField, MatSuffix} from '@angular/material/form-field';
+import {MatIcon, MatIconRegistry} from '@angular/material/icon';
+import {MatInput} from '@angular/material/input';
+import {AuthenticationService} from '@devfu/common';
+import {CapacitorScan, CapacitorScanEnabled} from '@app/helpers/barcode.helper';
+import {DomSanitizer} from '@angular/platform-browser';
 
 @Component({
     selector: 'app-navbar',
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.scss'],
-  imports: [MatCardModule, MatToolbarModule, MatButton, IonToolbar]
+  imports: [
+    MatCardModule,
+    MatToolbarModule,
+    IonToolbar,
+    FormsModule,
+    MatFabButton,
+    MatFormField,
+    MatIcon,
+    MatIconButton,
+    MatInput,
+    MatMiniFabButton,
+    MatSuffix,
+    ReactiveFormsModule
+  ]
 })
-export class NavbarComponent {
-
-  constructor(protected router: Router, protected  auth: AuthenticationService) { }
-  logout() {
-      this.auth.logout();
-      this.router.navigateByUrl('/login').then();
-  }
-  add_media() {
-    if (this.router.url === '/media') {
-      location.reload();
+export class NavbarComponent implements OnInit {
+    @Input() currentPage: string = '';
+    @Input() displaySearchbar: boolean = false;
+    @Input() displayBarcodeScanner: boolean = false;
+    @Output() private searchbarValueChange = new EventEmitter<string>();
+    protected readonly screen = screen;
+    protected capacitorScanEnabled: boolean = false;
+    protected searchControl: FormControl<string> = new FormControl<any>('');
+    @ViewChild('searchbar') private searchbar!: ElementRef<HTMLInputElement>;
+    constructor(protected router: Router, private auth: AuthenticationService) {
+        const iconRegistry = inject(MatIconRegistry);
+        const sanitizer = inject(DomSanitizer);
+        iconRegistry.addSvgIcon('barcode_scanner', sanitizer.bypassSecurityTrustResourceUrl('assets/barcode_scanner.svg'));
     }
-    else {
-      this.router.navigateByUrl('/media').then();
+    ngOnInit() {
+        if (this.displaySearchbar) {
+            if (this.displayBarcodeScanner) {
+                CapacitorScanEnabled().then(result => {
+                    this.capacitorScanEnabled = result;
+                });
+            }
+            this.searchControl.valueChanges.subscribe(search => {
+                this.searchbarValueChange.emit(search);
+            });
+        }
     }
-  }
-  add_lot() {
-    if (this.router.url === '/lot') {
-      location.reload();
+    navigateToLibrary() {
+        if (this.router.url === '/media') {
+            location.reload();
+        }
+        this.router.navigateByUrl('/media').then();
     }
-    else {
-      this.router.navigateByUrl('/lot').then();
+    navigateToLotsView() {
+        if (this.router.url === '/lot') {
+          location.reload();
+        }
+        this.router.navigateByUrl('/lot').then();
     }
-  }
+    addItem() {
+        if (this.displaySearchbar) {
+            this.router.navigateByUrl(`/${this.currentPage}/create`, {
+                state: {
+                    searchbarInput: this.searchbar.nativeElement.value
+                }
+            }).then();
+        }
+    }
+    getSearchToolbarStyling(): string {
+        if (this.router.url === '/media') {
+            return 'search-toolbar-media-view';
+        }
+        else {
+            return 'search-toolbar';
+        }
+    }
+    getSearchbarStyling(): string {
+        if (this.router.url === '/media') {
+            return 'searchbar-field-media-view';
+        }
+        else {
+            return 'searchbar-field';
+        }
+    }
+    logout() {
+        this.auth.logout();
+        this.router.navigateByUrl('/login').then();
+    }
+    handleKeyUp(event: KeyboardEvent) {
+        if (this.displaySearchbar) {
+            if (event.key === 'Enter' && event.ctrlKey) {
+                this.router.navigateByUrl(`/${this.currentPage}/create`, {
+                    state: {
+                        searchbarInput: this.searchbar.nativeElement.value
+                    }
+                }).then();
+            }
+        }
+    }
+    resetSearchbar() {
+        if (this.displaySearchbar) {
+            this.searchControl.reset('');
+        }
+    }
+    focusSearchbar() {
+        if (this.displaySearchbar) {
+            this.searchbar.nativeElement.focus();
+        }
+    }
+    getSearchbarValue(): string {
+        if (this.displaySearchbar) {
+          return this.searchControl.value;
+        }
+        else {
+          return '';
+        }
+    }
+    protected async capacitorScan(): Promise<void> {
+        const barcodes = await CapacitorScan();
+        if (!barcodes?.length) {
+            return;
+        }
+        for (const barcode of barcodes) {
+            const data = barcode.displayValue;
+            console.log(data);
+        }
+    }
 }

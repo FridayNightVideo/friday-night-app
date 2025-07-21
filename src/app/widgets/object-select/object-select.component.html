@@ -2,7 +2,7 @@
     <mat-label>{{label}}</mat-label>
     <input #input type="text" matInput [formControl]="formControl" [matAutocomplete]="auto" (keyup)="handleKeyUp($event)">
     <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayText.bind(this)">
-        @for (obj of shownObjects; track obj) {
+        @for (obj of shownObjects; track obj.id) {
             <mat-option [value]="obj">
                 {{ displayText(obj) }}
             </mat-option>

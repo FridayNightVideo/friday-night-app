@@ -7,7 +7,7 @@ export class Media {
                 public ordinal: string = '',
                 public quantity: number = 1,
                 public media_condition: string = 'Unknown',
-                public is_working: string = 'true',
+                public is_working: boolean = true,
                 public title: string = ''
     ) {
     }

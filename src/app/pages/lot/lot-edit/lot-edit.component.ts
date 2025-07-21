@@ -18,6 +18,7 @@ import {DialogComponent} from '@app/widgets/dialog/dialog.component';
 import {HttpErrorResponse} from '@angular/common/http';
 import {ValidationError} from '@app/models/validation-error.model';
 import moment from 'moment';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
     selector: 'app-lot-edit',
@@ -60,7 +61,8 @@ export class LotEditComponent  implements OnInit {
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
     @ViewChild('back', {read: ElementRef}) private backButton!: ElementRef<HTMLButtonElement>;
     @ViewChild(DatePicker) private datePicker!: DatePicker;
-    constructor(private route: ActivatedRoute, private router: Router, private lotService: LotService, private dialogService: DialogService) { }
+    constructor(private route: ActivatedRoute, private router: Router, private lotService: LotService,
+                private dialogService: DialogService, private snackBar: MatSnackBar) {}
 
     ngOnInit() {
         this.initFormGroup();
@@ -154,6 +156,32 @@ export class LotEditComponent  implements OnInit {
             this.router.navigateByUrl('/lot').then();
         }
     }
+    deleteLot(current_lot: Lot) {
+        this.dialogService.open<DialogComponent>(DialogComponent, {
+            data: {
+                title: "Delete Lot?",
+                content: "Are you sure you want to permanently delete this lot?",
+                positive_action: "Confirm",
+                negative_action: "Cancel"
+            }
+        }).subscribe(dialogRef => {
+            if (dialogRef === 'confirm') {
+                this.lotService.deleteLot(current_lot.id).subscribe({
+                    next: () => {
+                        this.snackBar.open(`Lot '${current_lot.title}' deleted`, 'Dismiss');
+                        this.router.navigateByUrl('/lot').then();
+                    }, error: (err) => {
+                        if (err instanceof HttpErrorResponse) {
+                            this.handleError(err);
+                        }
+                        else {
+                            console.log(err);
+                        }
+                    }
+                });
+            }
+        });
+    }
     edit() {
         if (this.editing) {
             if (!this.validate()) {
@@ -195,7 +223,10 @@ export class LotEditComponent  implements OnInit {
             return;
         }
         this.#error = ve.message;
-        let keys = Object.keys(ve.validation_errors);
+        let keys = null;
+        if (ve.validation_errors) {
+            keys = Object.keys(ve.validation_errors);
+        }
         if (!keys) return;
         this.#error += '. ' + Object.keys(ve.validation_errors).map(k => `${k}: ${ve.validation_errors[k]}`).join(',');
         for (let k of keys) {

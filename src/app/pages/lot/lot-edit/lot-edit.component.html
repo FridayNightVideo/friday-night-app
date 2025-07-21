@@ -1,5 +1,5 @@
 <ion-header [translucent]="true">
-    <app-navbar></app-navbar>
+    <app-navbar currentPage="lot"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
     <div class="view-screen">
@@ -59,6 +59,9 @@
             </div>
             <div class="button-container">
                 <button #back class="button" mat-stroked-button (click)="cancel()">{{leftButton}}</button>
+                <button class="button" mat-stroked-button (click)="deleteLot(lot)">
+                    Delete
+                </button>
                 <button class="button" [disabled]="!validate()" mat-flat-button color="primary" (click)="edit()">{{rightButton}}</button>
             </div>
         </mat-card>

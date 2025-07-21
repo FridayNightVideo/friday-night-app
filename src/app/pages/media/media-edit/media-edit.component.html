@@ -1,5 +1,5 @@
 <ion-header [translucent]="true">
-    <app-navbar></app-navbar>
+    <app-navbar currentPage="media"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
     <div class="view-screen">
@@ -95,11 +95,9 @@
                                 }
                             </mat-form-field>
                             <div class="working-field">
-                                <mat-label class="working-label-{{editing}}">Working:</mat-label>
-                                <mat-radio-group formControlName="is_working" (keyup)="handleKeyUp($event)">
-                                    <mat-radio-button class="true-button" value="true">True</mat-radio-button>
-                                    <mat-radio-button value="false">False</mat-radio-button>
-                                </mat-radio-group>
+                                <mat-checkbox [formControlName]="'is_working'" (keyup)="handleKeyUp($event)">
+                                    Is Working
+                                </mat-checkbox>
                                 @if (fieldErrors['is_working']) {
                                     <mat-error>{{ fieldErrors['is_working'] }}</mat-error>
                                 }
@@ -111,6 +109,9 @@
                             <button #back class="button" mat-stroked-button (click)="backOrCancel()">{{left_button}}</button>
                         </div>
                         <div>
+                            <button class="button" mat-stroked-button (click)="deleteMedia(media)">
+                                Delete
+                            </button>
                             <button class="button" [disabled]="!validate()" mat-flat-button color="primary"
                                     (click)="editOrSave()">
                                 {{right_button}}

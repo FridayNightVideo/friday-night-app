@@ -1,13 +1,162 @@
 <ion-toolbar>
-  <div class="nav-content-wrapper">
-    <div class="logo-wrapper" (click)="add_media()">
-      <img src="../../../assets/logo.svg" width="46" alt="Friday-Nights">
-      <span>Friday-Nights</span>
-    </div>
-    @if (!(router.url === '/login')) {
-      <button mat-stroked-button (click)="add_media()">Library</button>
-      <button mat-stroked-button (click)="add_lot()">Lots</button>
-      <button style="float:right;" mat-stroked-button (click)="logout()">Logout</button>
+    @if (router.url === '/login') {
+        <div class="nav-content-wrapper">
+            <div class="logo-wrapper">
+                <img src="/../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
+            </div>
+            <button class="logout-button" mat-fab extended>
+                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
+                Logout
+            </button>
+        </div>
+    } @else if ((screen.width > 1111 && router.url !== '/media') || (screen.width > 1289 && router.url === '/media')) {
+        <div class="nav-content-wrapper">
+            <div class="pages-toolbar">
+                <div class="logo-wrapper" (click)="navigateToLibrary()">
+                    <img src="../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
+                </div>
+                <button class="library-button"
+                        [style.background-color]="currentPage === 'media' ? 'rgb(215, 227, 255)' : 'white'"
+                        mat-fab extended (click)="navigateToLibrary()">
+                    <mat-icon style="margin-right: 0.25em;">video_library</mat-icon>
+                    Library
+                </button>
+                <button class="lot-button" [style.background-color]="currentPage === 'lot' ? 'rgb(215, 227, 255)' : 'white'"
+                        mat-fab extended (click)="navigateToLotsView()">
+                    <mat-icon style="margin-right: 0.3em;">subscriptions</mat-icon>
+                    Lots
+                </button>
+            </div>
+            @if (displaySearchbar) {
+                <div [class]="getSearchToolbarStyling()">
+                    @if (displayBarcodeScanner) {
+                        @if (capacitorScanEnabled) {
+                            <button class="scan-barcode-button" mat-fab extended>
+                                <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;"
+                                          (click)="capacitorScan()"></mat-icon>
+                                Scan
+                            </button>
+                        }
+                    }
+                    <mat-form-field [class]="getSearchbarStyling()" appearance="outline" color="accent">
+                        <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
+                               (keyup)="handleKeyUp($event)">
+                        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
+                                (click)="searchControl.setValue('')" aria-label="Clear">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        @if (!searchControl.value) {
+                            <mat-icon matSuffix>search</mat-icon>
+                        }
+                    </mat-form-field>
+                    <button mat-mini-fab class="add-button" (click)="addItem()"><mat-icon>add</mat-icon></button>
+                </div>
+            }
+            <button class="logout-button" mat-fab extended (click)="logout()">
+                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
+                Logout
+            </button>
+        </div>
+    } @else if ((screen.width > 823 && router.url !== '/media') || (screen.width > 873 && router.url === '/media')) {
+        <div class="nav-content-wrapper">
+            <div class="toolbar-no-logout">
+                <div class="pages-toolbar">
+                    <div class="logo-wrapper" (click)="navigateToLibrary()">
+                        <img src="../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;"
+                             alt="Friday-Nights">
+                    </div>
+                    <button class="library-button"
+                            [style.background-color]="currentPage === 'media' ? 'rgb(215, 227, 255)' : 'white'"
+                            mat-fab extended (click)="navigateToLibrary()">
+                        <mat-icon style="margin-right: 0.25em;">video_library</mat-icon>
+                        Library
+                    </button>
+                    <button class="lot-button"
+                            [style.background-color]="currentPage === 'lot' ? 'rgb(215, 227, 255)' : 'white'"
+                            mat-fab extended (click)="navigateToLotsView()">
+                        <mat-icon style="margin-right: 0.3em;">subscriptions</mat-icon>
+                        Lots
+                    </button>
+                </div>
+                @if (displaySearchbar) {
+                    <div [class]="getSearchToolbarStyling()">
+                        @if (displayBarcodeScanner) {
+                            @if (capacitorScanEnabled) {
+                                <button class="scan-barcode-button" mat-fab extended>
+                                    <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;"
+                                      (click)="capacitorScan()"></mat-icon>
+                                    Scan
+                                </button>
+                            }
+                        }
+                        <mat-form-field [class]="getSearchbarStyling()" appearance="outline" color="accent">
+                            <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
+                                   (keyup)="handleKeyUp($event)">
+                            <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
+                                    (click)="searchControl.setValue('')" aria-label="Clear">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                            @if (!searchControl.value) {
+                                <mat-icon matSuffix>search</mat-icon>
+                            }
+                        </mat-form-field>
+                        <button mat-mini-fab class="add-button" (click)="addItem()"><mat-icon>add</mat-icon></button>
+                    </div>
+                }
+            </div>
+            <button class="logout-button" mat-fab extended (click)="logout()">
+                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
+                Logout
+            </button>
+        </div>
+    } @else {
+        <div class="nav-content-wrapper">
+            <div class="pages-toolbar">
+                <div class="logo-wrapper" (click)="navigateToLibrary()">
+                    <img src="../../../assets/TV.png" width="80" class="logo" style="padding-right: 0.5em; margin-bottom: 0.5em;"
+                         alt="Friday-Nights">
+                </div>
+                <button class="library-button"
+                        [style.background-color]="currentPage === 'media' ? 'rgb(215, 227, 255)' : 'white'"
+                        mat-fab extended (click)="navigateToLibrary()">
+                    <mat-icon style="margin-right: 0.25em;">video_library</mat-icon>
+                    Library
+                </button>
+                <button class="lot-button" [style.background-color]="currentPage === 'lot' ? 'rgb(215, 227, 255)' : 'white'"
+                        mat-fab extended (click)="navigateToLotsView()">
+                    <mat-icon style="margin-right: 0.3em;">subscriptions</mat-icon>
+                    Lots
+                </button>
+            </div>
+            <button class="logout-button" mat-fab extended (click)="logout()">
+                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
+                Logout
+            </button>
+        </div>
+        @if (displaySearchbar) {
+            <div [class]="getSearchToolbarStyling()">
+                @if (displayBarcodeScanner) {
+                    @if (capacitorScanEnabled) {
+                        <button class="scan-barcode-button" mat-fab extended>
+                            <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;"
+                              (click)="capacitorScan()"></mat-icon>
+                            Scan
+                        </button>
+                    }
+                }
+                <mat-form-field [class]="getSearchbarStyling()" appearance="outline" color="accent">
+                    <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
+                           (keyup)="handleKeyUp($event)">
+                    <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
+                            (click)="searchControl.setValue('')" aria-label="Clear">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                    @if (!searchControl.value) {
+                        <mat-icon matSuffix>search</mat-icon>
+                    }
+                </mat-form-field>
+                <button mat-mini-fab class="add-button" (click)="addItem()"><mat-icon>add</mat-icon></button>
+            </div>
+        }
     }
-  </div>
 </ion-toolbar>

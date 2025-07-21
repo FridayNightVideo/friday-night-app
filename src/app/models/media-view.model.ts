@@ -7,7 +7,7 @@ export class MediaView {
                 public ordinal: string = '',
                 public quantity: number = 1,
                 public media_condition: string = 'Unknown',
-                public is_working: string = 'true',
+                public is_working: boolean = true,
                 public title: string = ''
     ) {
     }
@@ -25,14 +25,6 @@ export class MediaView {
         }
         else {
             return '(' + numberOfDiscs.toString() + ' discs)';
-        }
-    }
-    public static displayWorking(working: string): string {
-        if (Number(working) == 0) {
-            return 'false';
-        }
-        else {
-            return 'true';
         }
     }
 }

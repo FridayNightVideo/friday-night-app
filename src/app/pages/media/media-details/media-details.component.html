@@ -1,0 +1,61 @@
+<ion-header [translucent]="true">
+    <app-navbar currentPage="media"></app-navbar>
+</ion-header>
+<ion-content>
+    <div class="view-screen">
+        <mat-card class="view-card">
+            <div class="view-card-content">
+                <mat-card-header>
+                    <h2>{{media.title}}</h2>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="media-details">
+                        <div class="left-details">
+                            <div class="left-labels">
+                                <span class="label">Barcode:</span>
+                                <span class="label">Title:</span>
+                                <span class="label">Lot:</span>
+                                <span class="label">Ordinal:</span>
+                                <span class="label">Media Condition:</span>
+                            </div>
+                            <div class="left-values">
+                                <span class="value">{{media.barcode || emptyValue}}</span>
+                                <span class="value">{{media.title}}</span>
+                                <span class="value">{{media.lot || emptyValue}}</span>
+                                <span class="value">{{media.ordinal || emptyValue}}</span>
+                                <span class="value">{{media.media_condition}}</span>
+                            </div>
+                        </div>
+                        <div class="right-details">
+                            <div class="right-labels">
+                                <span class="label">Parent:</span>
+                                <span class="label">Media Type:</span>
+                                <span class="label">Quantity:</span>
+                                <span class="label">Is Working:</span>
+                            </div>
+                            <div class="right-values">
+                                <span class="value">{{media.parent || emptyValue}}</span>
+                                <span class="value">{{media.media_type}}</span>
+                                <span class="value">{{MediaView.displayQuantity(media.quantity)}}</span>
+                                <span class="value">{{MediaView.displayWorking(media.is_working)}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-buttons">
+                        <div>
+                            <button #back class="button" mat-stroked-button (click)="goBackToView()">Back</button>
+                        </div>
+                        <div>
+                            <button class="delete-button" mat-stroked-button (click)="deleteMedia()">
+                                Delete
+                            </button>
+                            <button class="button" mat-flat-button color="primary" (click)="editMedia()">
+                                Edit
+                            </button>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </div>
+        </mat-card>
+    </div>
+</ion-content>

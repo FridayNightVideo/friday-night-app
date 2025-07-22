@@ -21,7 +21,7 @@
     @if (error) {
         <mat-error>{{error}}</mat-error>
     }
-    <button matSuffix mat-icon-button (click)="formControl.reset(null)" [disabled]="!formControl.value || disabled">
+    <button matSuffix mat-icon-button (click)="formControl.reset(null)" [disabled]="!formControl.value">
         <mat-icon class="clear-field" matSuffix>close</mat-icon>
     </button>
     @if (enableNew) {

@@ -52,9 +52,6 @@ export class MediaEditComponent  implements OnInit {
     protected media_types: string[] = ['UHD', 'BD', 'DVD', 'Collection', 'Case'];
     #error: any;
     protected fieldErrors: { [field: string]: string } = {};
-    protected editing: boolean = false;
-    protected left_button: string = 'Back';
-    protected right_button: string = 'Edit';
     @ViewChild('barcode') private barcodeInputField!: ElementRef<HTMLInputElement>;
     @ViewChild('back', {read: ElementRef}) private backButton!: ElementRef<HTMLButtonElement>;
     @ViewChild('parent') private parentField!: ObjectSelectComponent;
@@ -91,41 +88,27 @@ export class MediaEditComponent  implements OnInit {
             quantity: new FormControl(defaultMedia.quantity, [Validators.required]),
             is_working: new FormControl(defaultMedia.is_working, [Validators.required])
         });
-        this.formGroup.disable();
         setTimeout(() => {
-            this.backButton.nativeElement.focus();
+            this.barcodeInputField.nativeElement.focus();
+            this.barcodeInputField.nativeElement.setSelectionRange(this.barcodeInputField.nativeElement.value.length,
+                                                                   this.barcodeInputField.nativeElement.value.length);
         }, 10);
     }
-    goBackToView() {
-        this.editing = false;
-        this.left_button = 'Back';
-        this.right_button = 'Edit';
-        this.setFormGroup(this.media);
-        this.formGroup.disable();
-        this.parentField.disable();
-        this.lotField.disable();
-        this.backButton.nativeElement.focus();
-    }
-    backOrCancel() {
-        if (this.editing) {
-            this.dialogService.open<DialogComponent>(DialogComponent, {
-                data: {
-                    title: "Cancel Media Edit",
-                    content: "Are you sure you would like to stop editing this media entry?",
-                    positive_action: "Yes",
-                    negative_action: "No"
+    cancel() {
+        this.dialogService.open<DialogComponent>(DialogComponent, {
+            data: {
+                title: "Cancel Media Edit",
+                content: "Are you sure you would like to stop editing this media entry?",
+                positive_action: "Yes",
+                negative_action: "No"
                 }
-            }).subscribe(dialog => {
-                if (dialog === 'confirm') {
-                    this.goBackToView();
-                }
-            });
-        }
-        else {
-            this.router.navigateByUrl('/media').then();
-        }
+        }).subscribe(dialog => {
+            if (dialog === 'confirm') {
+                this.router.navigateByUrl(`/media/${this.#mediaID}`).then();
+            }
+        });
     }
-    deleteMedia(current_media: Media) {
+    deleteMedia() {
         this.dialogService.open<DialogComponent>(DialogComponent, {
             data: {
                 title: "Delete Media?",
@@ -135,9 +118,9 @@ export class MediaEditComponent  implements OnInit {
             }
         }).subscribe(dialogRef => {
             if (dialogRef === 'confirm') {
-                this.mediaService.deleteMedia(current_media.id).subscribe({
+                this.mediaService.deleteMedia(this.#mediaID).subscribe({
                     next: () => {
-                        this.snackBar.open(`Media '${current_media.title}' deleted`, 'Dismiss');
+                        this.snackBar.open(`Media '${this.media.title}' deleted`, 'Dismiss');
                         this.router.navigateByUrl('/media').then();
                     }, error: (err) => {
                         if (err instanceof HttpErrorResponse) {
@@ -151,33 +134,19 @@ export class MediaEditComponent  implements OnInit {
             }
         });
     }
-    editOrSave() {
-        if (this.editing) {
-            if (!this.validate()) {
-                return;
-            }
-            this.media = Media.assign(this.formGroup.value);
-            let handleResult = {
-                next: () => {
-                    this.goBackToView();
-                    this.parentField.refresh();
-                },
-                error: (e: HttpErrorResponse) => this.handleError(e)
-            };
-            this.media.id = this.#mediaID;
-            this.mediaService.updateMedia(this.media).subscribe(handleResult);
+    saveUpdatedMedia() {
+        if (!this.validate()) {
+            return;
         }
-        else {
-            this.editing = true;
-            this.formGroup.enable();
-            this.parentField.enable();
-            this.lotField.enable();
-            this.left_button = 'Cancel';
-            this.right_button = 'Save';
-            this.barcodeInputField.nativeElement.focus();
-            this.barcodeInputField.nativeElement.setSelectionRange(this.barcodeInputField.nativeElement.value.length,
-                                                                   this.barcodeInputField.nativeElement.value.length);
-        }
+        this.media = Media.assign(this.formGroup.value);
+        let handleResult = {
+            next: () => {
+                this.router.navigateByUrl(`/media/${this.#mediaID}`).then();
+            },
+            error: (e: HttpErrorResponse) => this.handleError(e)
+        };
+        this.media.id = this.#mediaID;
+        this.mediaService.updateMedia(this.media).subscribe(handleResult);
     }
     handleError(error: HttpErrorResponse): void {
         let ve: ValidationError = error.error;
@@ -256,42 +225,29 @@ export class MediaEditComponent  implements OnInit {
         }
     }
     validate(): boolean {
-        if (this.editing) {
-            return this.formGroup.valid;
-        }
-        else {
-            return true;
-        }
-    }
-    ionViewWillLeave() {
-        this.editing = false;
-        this.left_button = 'Back';
-        this.right_button = 'Edit';
-        this.formGroup.disable();
-        this.parentField.disable();
-        this.lotField.disable();
-        this.backButton.nativeElement.focus();
-    }
-    ionViewWillEnter() {
-        this.backButton.nativeElement.focus();
+        return this.formGroup.valid;
     }
     handleKeyUp(event: KeyboardEvent) {
         if (event.key === "Enter") {
             if (event.altKey && event.ctrlKey) {
-                this.backOrCancel();
+                this.deleteMedia();
             } else if (event.ctrlKey) {
                 if (this.validate()) {
-                    this.editOrSave();
+                    this.saveUpdatedMedia();
                 }
+            } else if (event.altKey) {
+                this.cancel();
             }
         }
     }
     handleKeyEntry(key: string) {
-        if (key === 'cancel') {
-            this.backOrCancel();
+        if (key === 'delete') {
+            this.deleteMedia();
+        } else if (key === 'cancel') {
+            this.cancel();
         } else if (this.validate()) {
             if (key === 'save') {
-                this.editOrSave();
+                this.saveUpdatedMedia();
             }
         }
     }

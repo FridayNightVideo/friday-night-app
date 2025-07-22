@@ -15,7 +15,7 @@
                             <input #barcode matInput placeholder="Barcode of media..." formControlName="barcode"
                                    (keyup)="handleKeyUp($event)">
                             <button mat-icon-button matSuffix color="primary" type="button"
-                                    [disabled]="!formGroup.get('barcode')?.value || !editing"
+                                    [disabled]="!formGroup.get('barcode')?.value"
                                     (click)="formGroup.get('barcode')?.setValue('')" aria-label="Clear">
                                 <mat-icon>close</mat-icon>
                             </button>
@@ -29,7 +29,7 @@
                                 <input matInput placeholder="Name of media..." formControlName="title"
                                        (keyup)="handleKeyUp($event)">
                                 <button mat-icon-button matSuffix color="primary" type="button"
-                                        [disabled]="!formGroup.get('title')?.value || !editing"
+                                        [disabled]="!formGroup.get('title')?.value"
                                         (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
                                     <mat-icon>close</mat-icon>
                                 </button>
@@ -37,14 +37,14 @@
                                     <mat-error>{{ fieldErrors['title'] }}</mat-error>
                                 }
                             </mat-form-field>
-                            <app-object-select class="right-input-field" #parent [disabled]="true" label="Select Parent"
-                                               objectType="media" displayField="title" [(value)]="media.parent"
+                            <app-object-select class="right-input-field" #parent label="Select Parent"
+                                               objectType="media" displayField="title" usage="update" [(value)]="media.parent"
                                                (objectChange)="setObjectSelectFormControlValue($event, 'media')"
                                                (keyEntry)="handleKeyEntry($event)"></app-object-select>
                         </div>
                         <div class="row">
-                            <app-object-select class="left-input-field" #lot [disabled]="true" label="Select Lot"
-                                               objectType="lot" displayField="title" [(value)]="media.lot"
+                            <app-object-select class="left-input-field" #lot label="Select Lot"
+                                               objectType="lot" displayField="title" usage="update" [(value)]="media.lot"
                                                (objectChange)="setObjectSelectFormControlValue($event, 'lot')"
                                                (keyEntry)="handleKeyEntry($event)"></app-object-select>
                             <mat-form-field class="right-input-field" appearance="outline">
@@ -85,7 +85,7 @@
                                 <input matInput placeholder="Condition of media..." formControlName="media_condition"
                                        (keyup)="handleKeyUp($event)">
                                 <button mat-icon-button matSuffix color="primary" type="button"
-                                        [disabled]="!formGroup.get('media_condition')?.value || !editing"
+                                        [disabled]="!formGroup.get('media_condition')?.value"
                                         (click)="formGroup.get('media_condition')?.setValue('')"
                                         aria-label="Clear">
                                     <mat-icon>close</mat-icon>
@@ -106,15 +106,15 @@
                     </div>
                     <div class="form-buttons">
                         <div>
-                            <button #back class="button" mat-stroked-button (click)="backOrCancel()">{{left_button}}</button>
+                            <button #back class="button" mat-stroked-button (click)="cancel()">Cancel</button>
                         </div>
                         <div>
-                            <button class="button" mat-stroked-button (click)="deleteMedia(media)">
+                            <button class="button" mat-stroked-button (click)="deleteMedia()">
                                 Delete
                             </button>
                             <button class="button" [disabled]="!validate()" mat-flat-button color="primary"
-                                    (click)="editOrSave()">
-                                {{right_button}}
+                                    (click)="saveUpdatedMedia()">
+                                Save
                             </button>
                         </div>
                     </div>

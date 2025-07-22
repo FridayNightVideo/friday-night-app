@@ -21,10 +21,18 @@ export class MediaView {
     }
     public static displayQuantity(numberOfDiscs: number): string {
         if (numberOfDiscs == 1) {
-            return '(' + numberOfDiscs.toString() + ' disc)';
+            return numberOfDiscs.toString() + ' disc';
         }
         else {
-            return '(' + numberOfDiscs.toString() + ' discs)';
+            return numberOfDiscs.toString() + ' discs';
+        }
+    }
+    public static displayWorking(isWorking: boolean): string {
+        if (isWorking) {
+            return 'True';
+        }
+        else {
+            return 'False';
         }
     }
 }

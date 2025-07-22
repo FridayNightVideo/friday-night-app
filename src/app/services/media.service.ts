@@ -31,6 +31,10 @@ export class MediaService extends CoreService {
     getMedia(mediaID: number): Observable<Media> {
         return this.cache.return(mediaID, this.http.get<Media>(this.endpoint(mediaID), this.options));
     }
+    getMediaDetails(mediaID: number): Observable<MediaView> {
+        this.cacheView.invalidate(mediaID);
+        return this.cacheView.return(mediaID, this.http.get<MediaView>(this.buildEndpoint('media', 'details', mediaID), this.options));
+    }
     updateMedia(media: Media): Observable<Media> {
         this.cache.invalidate(media.id);
         return this.http.put<Media>(this.endpoint(media.id), JSON.stringify(media), this.options);

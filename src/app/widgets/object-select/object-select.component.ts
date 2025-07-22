@@ -50,12 +50,12 @@ export class ObjectSelectComponent implements OnInit {
     @Input() object: any;
     @Output() objectChange = new EventEmitter<any>();
     @Output() keyEntry = new EventEmitter<string>();
-    @Input() disabled:boolean = false;
     @Input() label: string = 'Select';
     @Input() objectType: string = '';
     @Input() displayFn!: Function;
     @Input() displayField!: string;
     @Input() error!: string;
+    @Input() usage: string = '';
 
     @Input() enableNew: boolean = false;
 
@@ -71,9 +71,6 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     ngOnInit() {
-        if (this.disabled) {
-            this.formControl.disable();
-        }
         if (this.object) {
             this.selectObjects = this.object;
             this.shownObjects = this.selectObjects;
@@ -119,17 +116,6 @@ export class ObjectSelectComponent implements OnInit {
             }
         }
         return Object.values(obj).toString();
-    }
-
-    enable() {
-        this.disabled = false;
-        this.formControl.enable();
-    }
-
-    disable() {
-        this.disabled = true;
-        this.input.nativeElement.blur();
-        this.formControl.disable();
     }
 
     validate(): boolean {
@@ -244,13 +230,26 @@ export class ObjectSelectComponent implements OnInit {
 
     handleKeyUp(event: KeyboardEvent) {
         if (event.key === 'Enter') {
-            if (event.altKey && event.ctrlKey) {
-                this.keyEntry.emit('cancel');
-            } else if (this.validate()) {
-                if (event.ctrlKey) {
-                    this.keyEntry.emit('save');
+            if (this.usage === 'create') {
+                if (event.altKey && event.ctrlKey) {
+                    this.keyEntry.emit('cancel');
+                } else if (this.validate()) {
+                    if (event.ctrlKey) {
+                        this.keyEntry.emit('save');
+                    } else if (event.altKey) {
+                        this.keyEntry.emit('save and new');
+                    }
+                }
+            }
+            else if (this.usage === 'update') {
+                if (event.altKey && event.ctrlKey) {
+                    this.keyEntry.emit('delete');
                 } else if (event.altKey) {
-                    this.keyEntry.emit('save and new');
+                    this.keyEntry.emit('cancel');
+                } else if (this.validate()) {
+                    if (event.ctrlKey) {
+                        this.keyEntry.emit('save');
+                    }
                 }
             }
         }

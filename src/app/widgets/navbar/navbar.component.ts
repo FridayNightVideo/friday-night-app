@@ -36,7 +36,7 @@ export class NavbarComponent implements OnInit {
     @Input() displaySearchbar: boolean = false;
     @Input() displayBarcodeScanner: boolean = false;
     @Output() private searchbarValueChange = new EventEmitter<string>();
-    protected readonly screen = screen;
+    protected readonly window = window;
     protected capacitorScanEnabled: boolean = false;
     protected searchControl: FormControl<string> = new FormControl<any>('');
     @ViewChild('searchbar') private searchbar!: ElementRef<HTMLInputElement>;
@@ -80,7 +80,12 @@ export class NavbarComponent implements OnInit {
     }
     getSearchToolbarStyling(): string {
         if (this.router.url === '/media') {
-            return 'search-toolbar-media-view';
+            if (this.capacitorScanEnabled) {
+                return 'search-toolbar-media-view-with-barcode-scanner'
+            }
+            else {
+                return 'search-toolbar-media-view';
+            }
         }
         else {
             return 'search-toolbar';
@@ -88,10 +93,23 @@ export class NavbarComponent implements OnInit {
     }
     getSearchbarStyling(): string {
         if (this.router.url === '/media') {
-            return 'searchbar-field-media-view';
+            if (this.capacitorScanEnabled) {
+                return 'searchbar-field-media-view-with-barcode-scanner';
+            }
+            else {
+                return 'searchbar-field-media-view';
+            }
         }
         else {
             return 'searchbar-field';
+        }
+    }
+    getAddButtonStyling(): string {
+        if (this.router.url === '/media' && this.capacitorScanEnabled) {
+            return 'add-button-with-barcode-scanner';
+        }
+        else {
+            return 'add-button';
         }
     }
     logout() {

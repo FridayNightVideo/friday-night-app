@@ -9,7 +9,7 @@
                 Logout
             </button>
         </div>
-    } @else if ((screen.width > 1111 && router.url !== '/media') || (screen.width > 1289 && router.url === '/media')) {
+    } @else if ((window.innerWidth > 1111 && router.url !== '/media') || (window.innerWidth > 1289 && router.url === '/media' &&  !capacitorScanEnabled) || (window.innerWidth > 1490 && displayBarcodeScanner && capacitorScanEnabled)) {
         <div class="nav-content-wrapper">
             <div class="pages-toolbar">
                 <div class="logo-wrapper" (click)="navigateToLibrary()">
@@ -57,7 +57,7 @@
                 Logout
             </button>
         </div>
-    } @else if ((screen.width > 823 && router.url !== '/media') || (screen.width > 873 && router.url === '/media')) {
+    } @else if ((window.innerWidth > 823 && router.url !== '/media') || (window.innerWidth > 873 && router.url === '/media' && !capacitorScanEnabled) || ((window.innerWidth > 970 && displayBarcodeScanner && capacitorScanEnabled))) {
         <div class="nav-content-wrapper">
             <div class="toolbar-no-logout">
                 <div class="pages-toolbar">
@@ -155,7 +155,7 @@
                         <mat-icon matSuffix>search</mat-icon>
                     }
                 </mat-form-field>
-                <button mat-mini-fab class="add-button" (click)="addItem()"><mat-icon>add</mat-icon></button>
+                <button mat-mini-fab [class]="getAddButtonStyling()" (click)="addItem()"><mat-icon>add</mat-icon></button>
             </div>
         }
     }

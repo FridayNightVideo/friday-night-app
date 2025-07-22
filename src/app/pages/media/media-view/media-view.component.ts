@@ -29,9 +29,8 @@ import {MatProgressBar} from '@angular/material/progress-bar';
     ]
 })
 export class MediaViewComponent  implements OnInit {
-    protected readonly Media = MediaView;
+    protected readonly MediaView = MediaView;
     protected media: MediaView[] = [];
-    #clickedClear: boolean = false;
     #page: number = 1;
     #newPage: boolean = false;
     #pageHeights: number[] = [];
@@ -68,10 +67,7 @@ export class MediaViewComponent  implements OnInit {
         });
     }
     viewMediaDetails(current_media: MediaView) {
-        if (!this.#clickedClear) {
-            this.router.navigateByUrl(`/media/${current_media.id}`).then();
-        }
-        this.#clickedClear = false;
+        this.router.navigateByUrl(`/media/${current_media.id}`).then();
     }
     viewScroll(event: any) {
         if (this.#page > 1 && event.target.scrollTop < 1 && !this.#newPage) {

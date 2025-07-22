@@ -1,0 +1,140 @@
+.view-screen {
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.5em;
+    overflow-x: auto;
+}
+.view-card {
+    width: 48%;
+    min-width: 66em;
+}
+mat-card {
+    margin-left: auto;
+    margin-right: auto;
+    width: 25%;
+    min-width: 30em;
+}
+.view-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+mat-card-content {
+    width: 100%;
+}
+.media-details {
+    display: flex;
+    flex-direction: row;
+    padding-left: 1.2em;
+    padding-right: 1.2em;
+}
+.left-details {
+    display: flex;
+    flex-direction: row;
+    width: 55%;
+}
+.left-labels {
+    display: flex;
+    flex-direction: column;
+    padding-right: 1em;
+}
+.left-values {
+    display: flex;
+    flex-direction: column;
+    padding-right: 3em;
+}
+.right-details {
+    display: flex;
+    flex-direction: row;
+    padding-top: 3.5em;
+}
+.right-labels {
+    display: flex;
+    flex-direction: column;
+    padding-right: 1em;
+}
+.right-values {
+    display: flex;
+    flex-direction: column;
+}
+span {
+    font-size: 1.1em;
+    padding-top: 2em;
+}
+.label {
+    padding-right: 1em;
+    text-decoration: underline;
+}
+.card-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 3em;
+    padding-left: 1em;
+    padding-right: 1em;
+}
+.delete-button {
+    margin-right: 3.5em;
+}
+@media (max-width: 1111px) {
+    .view-card {
+        min-width: 55em;
+    }
+}
+@media (max-width: 935px) {
+    .view-card {
+        min-width: 45em;
+    }
+}
+@media (max-width: 775px) {
+    .view-card {
+        min-width: 40em;
+    }
+}
+@media (max-width: 535px) {
+    .view-card {
+        min-width: 26em;
+    }
+    mat-card {
+        min-width: 25em;
+    }
+}
+@media (max-width: 471px) {
+    .view-card {
+        min-width: 19em;
+    }
+    .delete-button {
+        width: 5em;
+    }
+    .button {
+        width: 5em;
+    }
+}
+@media (max-width: 455px) {
+    mat-card {
+        min-width: 20em;
+    }
+}
+@media (max-width: 375px) {
+    mat-card {
+        min-width: 18.5em;
+    }
+}
+@media (max-width: 359px) {
+    .view-card {
+        min-width: 18.5em;
+    }
+}
+@media (max-width: 375px) {
+    .view-and-edit-card {
+        min-width: 16.5em;
+    }
+    .delete-button {
+        width: 4em;
+    }
+    .button {
+        width: 4em;
+    }
+}

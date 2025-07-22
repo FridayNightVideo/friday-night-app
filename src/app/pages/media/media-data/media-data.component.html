@@ -72,13 +72,13 @@
                                     }
                                 </mat-form-field>
                                 <app-object-select class="right-input-field" #parent label="Select Parent"
-                                                   objectType="media" displayField="title" [(value)]="media.parent"
+                                                   objectType="media" displayField="title" usage="create" [(value)]="media.parent"
                                                    (objectChange)="setObjectSelectFormControlValue($event, 'media')"
                                                    (keyEntry)="handleKeyEntry($event)"></app-object-select>
                             </div>
                             <div class="row">
                                 <app-object-select class="left-input-field" #lot label="Select Lot" objectType="lot"
-                                                   displayField="title" [(value)]="media.lot"
+                                                   displayField="title" usage="create" [(value)]="media.lot"
                                                    (objectChange)="setObjectSelectFormControlValue($event, 'lot')"
                                                    (keyEntry)="handleKeyEntry($event)"></app-object-select>
                                 <mat-form-field class="right-input-field" appearance="outline">

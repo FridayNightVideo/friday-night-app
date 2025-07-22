@@ -29,9 +29,9 @@
                             <mat-icon class="not-working-icon">dangerous</mat-icon>
                         }
                     </mat-card-title>
-                    <mat-card-subtitle>{{mediaItem.parent}} {{Media.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>
-                    <mat-card-subtitle>{{mediaItem.barcode}} {{Media.addBrackets(mediaItem.lot)}}</mat-card-subtitle>
-                    <mat-card-subtitle>{{Media.displayQuantity(mediaItem.quantity)}}</mat-card-subtitle>
+                    <mat-card-subtitle>{{mediaItem.parent}} {{MediaView.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>
+                    <mat-card-subtitle>{{mediaItem.barcode}} {{MediaView.addBrackets(mediaItem.lot)}}</mat-card-subtitle>
+                    <mat-card-subtitle>{{MediaView.addBrackets(MediaView.displayQuantity(mediaItem.quantity))}}</mat-card-subtitle>
                 </mat-card-header>
             </mat-card>
         }

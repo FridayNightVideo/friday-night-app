@@ -13,7 +13,7 @@
                         <mat-form-field appearance="outline">
                             <mat-label>Title</mat-label>
                             <input #title matInput placeholder="Name of content..." formControlName="title" (keyup)="handleKeyUp($event)">
-                            <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value || !editing"
+                            <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value"
                                     (click)="formGroup.get('title')?.setValue('')" aria-label="Clear">
                                 <mat-icon>close</mat-icon>
                             </button>
@@ -25,11 +25,9 @@
                             <mat-label>Description</mat-label>
                             <textarea matInput class="description-input-field" maxlength="1000" placeholder="Description of lot..."
                                       formControlName="lot_description" (keyup)="handleKeyUp($event)"></textarea>
-                            @if (editing) {
-                                <mat-hint align="end">
-                                    {{customCounterFormatter(formGroup.get('lot_description')?.value, 1000)}}
-                                </mat-hint>
-                            }
+                            <mat-hint align="end">
+                                {{customCounterFormatter(formGroup.get('lot_description')?.value, 1000)}}
+                            </mat-hint>
                             @if (fieldErrors['lot_description']) {
                                 <mat-error>{{fieldErrors['lot_description']}}</mat-error>
                             }
@@ -37,7 +35,7 @@
                         <mat-form-field class="cost" appearance="outline">
                             <mat-label>Cost</mat-label>
                             <input matInput placeholder="Cost of lot..." formControlName="cost" (keyup)="handleKeyUp($event)">
-                            <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('cost')?.value || !editing"
+                            <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('cost')?.value"
                                     (click)="formGroup.get('cost')?.setValue('')" aria-label="Clear">
                                 <mat-icon>close</mat-icon>
                             </button>
@@ -46,9 +44,7 @@
                             }
                         </mat-form-field>
                         <p-floatlabel variant="on">
-                            <p-datePicker [inputStyle]="{'min-width': '25em', 'width': '20vw', 'height': '3.5em', 'font-size': '1em',
-                                                         'padding-left': '0.95em', 'color': 'rgb(175, 175, 175)', 'background-color': 'rgba(255, 255, 255, 0)',
-                                                         'border-color': 'rgb(215, 215, 215)'}" size="large" dateFormat="dd/mm/yy" iconDisplay="input"
+                            <p-datePicker [inputStyle]="datepickerStyle" size="large" dateFormat="dd/mm/yy" iconDisplay="input"
                                           [showIcon]="true" [showButtonBar]="true" [minDate]="minDate" [maxDate]="maxDate" placeholder=""
                                           formControlName="acquisition_date" (onFocus)="addDatePlaceholder()" (onBlur)="removeDatePlaceholder()"
                                           appendTo="body" (keyup)="handleKeyUp($event)"></p-datePicker>
@@ -58,11 +54,11 @@
                 </mat-card-content>
             </div>
             <div class="button-container">
-                <button #back class="button" mat-stroked-button (click)="cancel()">{{leftButton}}</button>
-                <button class="button" mat-stroked-button (click)="deleteLot(lot)">
+                <button class="button" mat-stroked-button (click)="cancel()">Cancel</button>
+                <button class="button" mat-stroked-button (click)="deleteLot()">
                     Delete
                 </button>
-                <button class="button" [disabled]="!validate()" mat-flat-button color="primary" (click)="edit()">{{rightButton}}</button>
+                <button class="button" [disabled]="!validate()" mat-flat-button color="primary" (click)="saveUpdatedLot()">Save</button>
             </div>
         </mat-card>
     </div>

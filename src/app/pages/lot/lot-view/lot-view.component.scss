@@ -42,17 +42,14 @@ mat-card-header {
 mat-card-content {
     display: flex;
     flex-direction: column;
-    padding-left: 1.4em;
+    padding-left: 1.2em;
     width: 100%;
 }
-//mat-card-title {
-//    width: 31%;
-//}
-//mat-card-subtitle {
-//    width: 32%;
-//}
 .error-card {
     padding-bottom: 0.85em;
+}
+.lot-avatar {
+    min-height: 3em;
 }
 @media (max-width: 1960px) {
     mat-card {

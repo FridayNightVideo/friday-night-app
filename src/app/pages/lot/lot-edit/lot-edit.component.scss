@@ -62,7 +62,7 @@ mat-form-field {
     width: 90%;
 }
 .button {
-    margin-bottom: 6em;
+    margin-bottom: 0.5em;
 }
 @media (min-width: 1950px) {
     .button-container {
@@ -81,7 +81,7 @@ mat-form-field {
     .button-container {
         justify-content: space-between;
     }
-    button {
+    .button {
         width: 5em;
     }
 }
@@ -90,7 +90,7 @@ mat-form-field {
         min-width: 17em;
     }
     mat-form-field {
-        min-width: 12em;
+        min-width: 13.7em;
     }
     .description-wrapper {
         width: 94%;
@@ -98,7 +98,7 @@ mat-form-field {
     .button-container {
         justify-content: space-between;
     }
-    button {
+    .button {
         width: 3em;
         padding: 10px;
     }

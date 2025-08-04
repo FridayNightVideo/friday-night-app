@@ -85,8 +85,114 @@ span {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    padding-top: 3em;
+    padding-top: 2em;
 }
 .delete-button {
     margin-right: 3.5em;
+}
+@media (max-width: 527px) {
+    mat-card {
+        min-width: 25em;
+    }
+    .title-label {
+        width: 15%;
+    }
+    .title-value {
+        width: 85%;
+    }
+    .description-label {
+        width: 31.5%;
+    }
+    .description-value {
+        width: 68.5%;
+    }
+    .cost-label {
+        width: 16%;
+    }
+    .cost-value {
+        width: 84%;
+    }
+    .acquisition-date-label {
+        width: 43%;
+    }
+    .acquisition-date-value {
+        width: 57%;
+    }
+}
+@media (max-width: 447px) {
+    mat-card {
+        min-width: 20em;
+    }
+    .title-label {
+        width: 19%;
+    }
+    .title-value {
+        width: 81%;
+    }
+    .description-label {
+        width: 40%;
+    }
+    .description-value {
+        width: 60%;
+    }
+    .cost-label {
+        width: 20%;
+    }
+    .cost-value {
+        width: 80%;
+    }
+    .acquisition-date-label {
+        width: 55%;
+    }
+    .acquisition-date-value {
+        width: 45%;
+    }
+    .delete-button {
+        margin-right: 1.4em;
+        width: 5.4em;
+    }
+    .button {
+        width: 5em;
+    }
+}
+@media (max-width: 367px) {
+    mat-card {
+        min-width: 17em;
+    }
+    mat-card-content {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .title-label {
+        width: 24%;
+    }
+    .title-value {
+        width: 76%;
+    }
+    .description-label {
+        width: 49%;
+    }
+    .description-value {
+        width: 51%;
+    }
+    .cost-label {
+        width: 24%;
+    }
+    .cost-value {
+        width: 76%;
+    }
+    .acquisition-date-label {
+        width: 48%;
+    }
+    .acquisition-date-value {
+        padding-top: 1.2em;
+        width: 52%;
+    }
+    .delete-button {
+        margin-right: 1em;
+        width: 4.8em;
+    }
+    .button {
+        width: 4.5em;
+    }
 }

@@ -1,4 +1,4 @@
-import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, HostListener, inject, OnInit, ViewChild} from '@angular/core';
 import {IonContent, IonHeader} from '@ionic/angular/standalone';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
@@ -47,6 +47,7 @@ export class LotDataComponent implements OnInit {
     #currentNavigation: Navigation | null = null;
     protected readonly minDate: Date = new Date(1500, 0, 1);
     protected readonly maxDate: Date = new Date(this.#currentDate.getFullYear()+1, this.#currentDate.getMonth(), this.#currentDate.getDate());
+    protected datepickerStyle = {};
     #error: any;
     protected fieldErrors: { [field: string]: string } = {};
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
@@ -59,6 +60,41 @@ export class LotDataComponent implements OnInit {
         this.#currentNavigation = this.router.getCurrentNavigation();
         if (this.#currentNavigation != null) {
             this.formGroup.get('title')?.reset(this.#currentNavigation.extras.state?.['searchbarInput']);
+        }
+    }
+    @HostListener('window:resize', ['$event'])
+    onWindowResize() {
+      this.setDatepickerStyle();
+    }
+    setDatepickerStyle() {
+        if (window.innerWidth > 527) {
+            this.datepickerStyle = {
+                'min-width': '25em',
+                'width': '20vw',
+                'height': '3.5em',
+                'font-size': '1em',
+                'padding-left': '0.95em',
+                'background-color': 'rgba(255, 255, 255, 0)',
+                'border-color': 'rgb(120, 120, 120)'
+            }
+        } else if (window.innerWidth > 367) {
+            this.datepickerStyle = {
+                'min-width': '15em',
+                'height': '3.5em',
+                'font-size': '1em',
+                'padding-left': '0.95em',
+                'background-color': 'rgba(255, 255, 255, 0)',
+                'border-color': 'rgb(120, 120, 120)'
+            }
+        } else {
+            this.datepickerStyle = {
+                'min-width': '13em',
+                'height': '3.5em',
+                'font-size': '1em',
+                'padding-left': '0.95em',
+                'background-color': 'rgba(255, 255, 255, 0)',
+                'border-color': 'rgb(120, 120, 120)'
+            }
         }
     }
     initFormGroup() {
@@ -151,6 +187,7 @@ export class LotDataComponent implements OnInit {
         this.date_picker.placeholder = '';
     }
     ionViewWillEnter() {
+        this.setDatepickerStyle();
         setTimeout(() => {
             this.titleInputField.nativeElement.focus();
         }, 50);

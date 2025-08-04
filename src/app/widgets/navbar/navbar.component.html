@@ -1,13 +1,9 @@
 <ion-toolbar>
     @if (router.url === '/login') {
         <div class="nav-content-wrapper">
-            <div class="logo-wrapper">
+            <div class="logout-page-logo-wrapper">
                 <img src="/../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
             </div>
-            <button class="logout-button" mat-fab extended>
-                <mat-icon style="margin-right: 0.3em;">logout</mat-icon>
-                Logout
-            </button>
         </div>
     } @else if ((window.innerWidth > 1111 && router.url !== '/media') || (window.innerWidth > 1289 && router.url === '/media' &&  !capacitorScanEnabled) || (window.innerWidth > 1490 && displayBarcodeScanner && capacitorScanEnabled)) {
         <div class="nav-content-wrapper">

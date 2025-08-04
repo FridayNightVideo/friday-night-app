@@ -2,10 +2,10 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
 
-import { routes } from './app/app.routes';
-import { AppComponent } from './app/app.component';
+import { routes } from '@app/app.routes';
+import { AppComponent } from '@app/app.component';
 
-import { MultiService } from './app/services/multi.service';
+import { MultiService } from '@app/services/multi.service';
 import { TokenInterceptor } from '@devfu/common';
 import { JWTInterceptor } from '@devfu/common';
 import { PaginatorIntl } from '@devfu/common';
@@ -22,7 +22,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import {provideAnimations} from '@angular/platform-browser/animations';
 import {provideAnimationsAsync} from '@angular/platform-browser/animations/async';
 import {providePrimeNG} from 'primeng/config';
-import Material from '@primeng/themes/material';
+import customPreset from '@app/helpers/primeng-preset.helper';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -46,7 +46,7 @@ bootstrapApplication(AppComponent, {
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {
-        preset: Material
+        preset: customPreset
       }
     })
   ],

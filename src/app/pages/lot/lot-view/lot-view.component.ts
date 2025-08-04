@@ -31,109 +31,103 @@ export class LotViewComponent  implements OnInit {
     protected readonly Lot = Lot;
     protected readonly screen = screen;
     protected lots: Lot[] = [];
-    #clickedClear: boolean = false;
     #page: number = 1;
     #newPage: boolean = false;
-    #pageHeights: number[] = [];
     protected loading: boolean = true;
     #numberOfLotsWithFilter: number = 0;
     protected numberOfLots: number = 0;
+    #viewCreated: boolean = true;
+    #initialSearchbarEntry: boolean = true;
     @ViewChild('toolbar') private toolbar!: NavbarComponent;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private lotService: LotService, protected router: Router) {}
     ngOnInit() {
+        this.#viewCreated = false;
         this.lotService.getLotCount('').subscribe(count => {
             this.#numberOfLotsWithFilter = count;
             this.numberOfLots = this.#numberOfLotsWithFilter;
         });
         this.lotService.getLotsForView(this.#page, '').subscribe(lotEntries => {
-            this.loading = false;
             this.lots = lotEntries;
+            this.loading = false;
         });
     }
     ionViewWillEnter() {
+        this.#initialSearchbarEntry = true;
+        this.loading = true;
         this.#page = 1;
         this.#newPage = false;
-        this.#pageHeights = [];
         this.viewpoint.nativeElement.scrollTop = 0;
         this.#numberOfLotsWithFilter = 0;
         this.numberOfLots = 0;
-        this.loading = true;
+        this.lots = [];
         this.toolbar.resetSearchbar();
         this.toolbar.focusSearchbar();
-        this.lotService.getLotCount('').subscribe(count => {
-            this.#numberOfLotsWithFilter = count;
-            this.numberOfLots = this.#numberOfLotsWithFilter;
-        });
-        this.lotService.getLotsForView(this.#page, '').subscribe(lotEntries => {
-            this.lots = lotEntries;
-            this.loading = false;
-        });
-    }
-    searchbarValueChanges(search: string) {
-        this.loading = true;
-        this.#page = 1;
-        this.#newPage = false;
-        this.#pageHeights = [];
-        this.viewpoint.nativeElement.scrollTop = 0;
-        const query = search.toLowerCase().trim() || '';
-        this.lotService.getLotCount(query).subscribe(count => {
-            this.#numberOfLotsWithFilter = count;
-        });
-        this.lotService.getLotsForView(this.#page, query).subscribe(lotEntries => {
-            this.lots = lotEntries;
-            this.loading = false;
-        });
-    }
-    viewLotDetails(currentLot: Lot) {
-        if (!this.#clickedClear) {
-            this.router.navigateByUrl(`/lot/${currentLot.id}`).then();
-        }
-        this.#clickedClear = false;
-    }
-    viewScroll(event: any) {
-        if (this.#page > 1 && event.target.scrollTop < 1 && !this.#newPage) {
-            this.#newPage = true;
-            this.#page--;
-            this.#pageHeights.pop();
-            this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                if (this.#page % 2 == 0) {
-                    this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-1];
-                }
-                else {
-                    this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-1]-50;
-                }
-                this.lots = entries;
-                this.#newPage = false;
+        if (this.#viewCreated) {
+            this.lotService.getLotCount('').subscribe(count => {
+                this.#numberOfLotsWithFilter = count;
+                this.numberOfLots = this.#numberOfLotsWithFilter;
+            });
+            this.lotService.getLotsForView(this.#page, '').subscribe(lotEntries => {
+                this.lots = lotEntries;
+                this.loading = false;
             });
         }
-        const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
-        if (limit < 1 && !this.#newPage) {
+        else {
+            this.#viewCreated = true;
+        }
+    }
+    searchbarValueChanges(search: string) {
+        if (this.numberOfLots != 0) {
+            this.loading = true;
+            this.#page = 1;
+            this.#newPage = false;
+            const query = search.toLowerCase().trim() || '';
+            if (!this.#initialSearchbarEntry || search !== '') {
+                this.lotService.getLotCount(query).subscribe(count => {
+                    this.#numberOfLotsWithFilter = count;
+                });
+                this.lotService.getLotsForView(this.#page, query).subscribe(lotEntries => {
+                    this.lots = lotEntries;
+                    setTimeout(() => {
+                        this.viewpoint.nativeElement.scrollTop = 0;
+                        this.loading = false;
+                    }, 50);
+                });
+            }
+            else {
+                this.#initialSearchbarEntry = false;
+            }
+        }
+        else {
+            this.#initialSearchbarEntry = false;
+        }
+    }
+    viewLotDetails(currentLot: Lot) {
+        this.router.navigateByUrl(`/lot/${currentLot.id}`).then();
+    }
+    viewScroll(event: any) {
+        if (this.#page > 2 && event.target.scrollTop < 1 && !this.#newPage && !this.loading) {
             this.#newPage = true;
-            if (this.#page*15 < this.#numberOfLotsWithFilter) {
-                if (this.#pageHeights.length == 0) {
-                    this.#pageHeights.push(event.target.scrollHeight);
-                }
-                else {
-                    this.#pageHeights.push(event.target.scrollHeight-this.#pageHeights[this.#page-2]);
-                }
+            this.#page--;
+            setTimeout(() => {
                 this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                    if (this.#page > 1) {
-                        if (this.#page % 2 == 0) {
-                            this.viewpoint.nativeElement.scrollTop = event.target.scrollTop-this.#pageHeights[this.#page-2]+50;
-                        }
-                        else {
-                            this.viewpoint.nativeElement.scrollTop = event.target.scrollTop-this.#pageHeights[this.#page-2];
-                        }
-                    }
+                    this.viewpoint.nativeElement.scrollTop = 1;
                     this.lots = entries;
                     this.#newPage = false;
                 });
-                this.#page++;
-            }
-            else {
-                this.#newPage = false;
-            }
+            }, 100);
+        }
+        const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
+        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfLotsWithFilter) {
+            this.#newPage = true;
+            this.#page++;
+            setTimeout(() => {
+                this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                    this.lots = entries;
+                    this.#newPage = false;
+                });
+            }, 100);
         }
     }
 }

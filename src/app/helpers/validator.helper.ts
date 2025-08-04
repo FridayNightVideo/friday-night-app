@@ -1,5 +1,22 @@
 import {AbstractControl, ValidationErrors, ValidatorFn} from '@angular/forms';
 
+export function validOrdinal(parentID: number) : ValidatorFn {
+  return (control:AbstractControl) : ValidationErrors | null => {
+      let ordinal:string = control.value;
+      if (ordinal === '' || ordinal === null) {
+          return null;
+      }
+      else if (!ordinal) {
+          return ({invalidOrdinal: true});
+      }
+      else if (parentID > 0) {
+          return null;
+      }
+      else {
+          return ({invalidOrdinal: true});
+      }
+  }
+}
 export function validObject() : ValidatorFn {
     return (control:AbstractControl) : ValidationErrors | null => {
         let object:number = control.value;

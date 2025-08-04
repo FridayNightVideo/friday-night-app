@@ -16,7 +16,7 @@ import {ObjectSelectComponent} from '@app/widgets/object-select/object-select.co
 import {HttpErrorResponse} from '@angular/common/http';
 import {ValidationError} from '@app/models/validation-error.model';
 import {DialogComponent} from '@app/widgets/dialog/dialog.component';
-import {validObject} from '@app/helpers/validator.helper';
+import {validObject, validOrdinal} from '@app/helpers/validator.helper';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCheckbox} from '@angular/material/checkbox';
 
@@ -84,7 +84,7 @@ export class MediaEditComponent  implements OnInit {
             lot: new FormControl(defaultMedia.lot, [validObject()]),
             media_type: new FormControl(defaultMedia.media_type, [Validators.required]),
             media_condition: new FormControl(defaultMedia.media_condition, [Validators.required]),
-            ordinal: new FormControl(defaultMedia.ordinal),
+            ordinal: new FormControl(defaultMedia.ordinal, [validOrdinal(defaultMedia.parent)]),
             quantity: new FormControl(defaultMedia.quantity, [Validators.required]),
             is_working: new FormControl(defaultMedia.is_working, [Validators.required])
         });
@@ -180,6 +180,8 @@ export class MediaEditComponent  implements OnInit {
             quantity: m.quantity,
             is_working: m.is_working
         });
+        this.formGroup.controls['ordinal'].setValidators(validOrdinal(m.parent));
+        this.formGroup.controls['ordinal'].updateValueAndValidity();
         setTimeout(() => {
             this.parentField.setInputs(m.parent);
             this.lotField.setInputs(m.lot);
@@ -214,6 +216,8 @@ export class MediaEditComponent  implements OnInit {
         } else if (input && type === "lot") {
             this.formGroup.controls['lot'].setValue(input.id);
         }
+        this.formGroup.controls['ordinal'].setValidators(validOrdinal(this.formGroup.controls['parent'].value));
+        this.formGroup.controls['ordinal'].updateValueAndValidity();
     }
     handleKeyDown(event: KeyboardEvent) {
         let allowed_press = ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight"];

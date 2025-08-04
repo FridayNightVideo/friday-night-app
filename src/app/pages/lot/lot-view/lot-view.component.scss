@@ -26,17 +26,31 @@ mat-card {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
+    width: 100%;
 }
 .lot-icon {
     font-size: 2.3em;
     width: 1.9em;
     height: 0.9em;
 }
+mat-card-header {
+    width: 100%;
+}
+.header-text {
+    width: 85%;
+}
 mat-card-content {
     display: flex;
     flex-direction: column;
     padding-left: 1.4em;
+    width: 100%;
 }
+//mat-card-title {
+//    width: 31%;
+//}
+//mat-card-subtitle {
+//    width: 32%;
+//}
 .error-card {
     padding-bottom: 0.85em;
 }
@@ -54,12 +68,18 @@ mat-card-content {
     mat-card {
         width: 19.5em;
     }
+    .header-text {
+        width: 78%;
+    }
 }
 @media (max-width: 367px) {
     mat-card {
         width: 17.5em;
         margin-left: auto;
         margin-right: auto;
+    }
+    .header-text {
+        width: 73%;
     }
 }
 @media (max-width: 335px) {
@@ -71,5 +91,8 @@ mat-card-content {
     }
     mat-card-content {
         padding-right: 0.8em;
+    }
+    .header-text {
+        width: 70%;
     }
 }

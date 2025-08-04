@@ -11,6 +11,7 @@ import {MatInput} from '@angular/material/input';
 import {AuthenticationService} from '@devfu/common';
 import {CapacitorScan, CapacitorScanEnabled} from '@app/helpers/barcode.helper';
 import {DomSanitizer} from '@angular/platform-browser';
+import {debounceTime} from 'rxjs';
 
 @Component({
     selector: 'app-navbar',
@@ -52,7 +53,7 @@ export class NavbarComponent implements OnInit {
                     this.capacitorScanEnabled = result;
                 });
             }
-            this.searchControl.valueChanges.subscribe(search => {
+            this.searchControl.valueChanges.pipe(debounceTime(300)).subscribe(search => {
                 this.searchbarValueChange.emit(search);
             });
         }

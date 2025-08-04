@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+    <app-navbar currentPage="lot"></app-navbar>
+</ion-header>
+<ion-content>
+    <div class="view-screen">
+        <mat-card class="view-card">
+            <div class="view-card-content">
+                <mat-card-header>
+                    <h2>{{lot.title}}</h2>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="lot-details">
+                        <div class="lot-detail" style="padding-top: 1.5em;">
+                            <span class="label title-label">Title:</span>
+                            <span class="title-value">{{lot.title}}</span>
+                        </div>
+                        <div class="lot-detail">
+                            <span class="label description-label">Description:</span>
+                            <span class="description-value">{{lot.lot_description || emptyValue}}</span>
+                        </div>
+                        <div class="lot-detail">
+                            <span class="label cost-label">Cost:</span>
+                            <span class="cost-value">{{lot.cost || emptyValue}}</span>
+                        </div>
+                        <div class="lot-detail">
+                            <span class="label acquisition-date-label">Acquisition Date:</span>
+                            <span class="acquisition-date-value">{{Lot.formatAcquisitionDate(lot.acquisition_date) || emptyValue}}</span>
+                        </div>
+                    </div>
+                    <div class="card-buttons">
+                        <div>
+                            <button #back class="button" mat-stroked-button (click)="goBackToView()">Back</button>
+                        </div>
+                        <div class="button-row">
+                            <button class="delete-button" mat-stroked-button (click)="deleteLot()">
+                                Delete
+                            </button>
+                            <button class="button" mat-flat-button color="primary" (click)="editLot()">
+                                Edit
+                            </button>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </div>
+        </mat-card>
+    </div>
+</ion-content>

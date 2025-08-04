@@ -10,34 +10,48 @@
                 </mat-card-header>
                 <mat-card-content>
                     <div class="media-details">
-                        <div class="left-details">
-                            <div class="left-labels">
-                                <span class="label">Barcode:</span>
-                                <span class="label">Title:</span>
-                                <span class="label">Lot:</span>
-                                <span class="label">Ordinal:</span>
-                                <span class="label">Media Condition:</span>
+                        <div class="media-detail-left" style="width: 100%; margin-right: 0;">
+                            <span class="barcode-label">Barcode:</span>
+                            <span class="barcode-value">{{media.barcode || emptyValue}}</span>
+                        </div>
+                        <div class="row">
+                            <div class="media-detail-left">
+                                <span class="label title-label">Title:</span>
+                                <span class="title-value">{{media.title}}</span>
                             </div>
-                            <div class="left-values">
-                                <span class="value">{{media.barcode || emptyValue}}</span>
-                                <span class="value">{{media.title}}</span>
-                                <span class="value">{{media.lot || emptyValue}}</span>
-                                <span class="value">{{media.ordinal || emptyValue}}</span>
-                                <span class="value">{{media.media_condition}}</span>
+                            <div class="media-detail-right">
+                                <span class="label parent-label">Parent:</span>
+                                <span class="parent-value">{{media.parent || emptyValue}}</span>
                             </div>
                         </div>
-                        <div class="right-details">
-                            <div class="right-labels">
-                                <span class="label">Parent:</span>
-                                <span class="label">Media Type:</span>
-                                <span class="label">Quantity:</span>
-                                <span class="label">Is Working:</span>
+                        <div class="row">
+                            <div class="media-detail-left">
+                                <span class="label lot-label">Lot:</span>
+                                <span class="lot-value">{{media.lot || emptyValue}}</span>
                             </div>
-                            <div class="right-values">
-                                <span class="value">{{media.parent || emptyValue}}</span>
-                                <span class="value">{{media.media_type}}</span>
-                                <span class="value">{{MediaView.displayQuantity(media.quantity)}}</span>
-                                <span class="value">{{MediaView.displayWorking(media.is_working)}}</span>
+                            <div class="media-detail-right">
+                                <span class="label">Media Type:</span>
+                                <span>{{media.media_type}}</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="media-detail-left">
+                                <span class="label">Ordinal:</span>
+                                <span>{{media.ordinal || emptyValue}}</span>
+                            </div>
+                            <div class="media-detail-right">
+                                <span class="label">Quantity:</span>
+                                <span>{{MediaView.displayQuantity(media.quantity)}}</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="media-detail-left">
+                                <span class="label media-condition-label">Media Condition:</span>
+                                <span class="media-condition-value">{{media.media_condition}}</span>
+                            </div>
+                            <div class="media-detail-right-is-working">
+                                <span class="label">Is Working:</span>
+                                <span>{{MediaView.displayWorking(media.is_working)}}</span>
                             </div>
                         </div>
                     </div>
@@ -45,7 +59,7 @@
                         <div>
                             <button #back class="button" mat-stroked-button (click)="goBackToView()">Back</button>
                         </div>
-                        <div>
+                        <div class="button-row">
                             <button class="delete-button" mat-stroked-button (click)="deleteMedia()">
                                 Delete
                             </button>

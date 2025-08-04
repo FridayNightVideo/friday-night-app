@@ -33,105 +33,102 @@ export class MediaViewComponent  implements OnInit {
     protected media: MediaView[] = [];
     #page: number = 1;
     #newPage: boolean = false;
-    #pageHeights: number[] = [];
     protected loading: boolean = true;
     #numberOfMediaWithFilter: number = 0;
     protected numberOfMedia: number = 0;
+    #viewCreated: boolean = true;
+    #initialSearchbarEntry: boolean = true;
     @ViewChild('toolbar') private toolbar!: NavbarComponent;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
 
     constructor(private mediaService: MediaService, protected router: Router) {}
 
     ngOnInit() {
+        this.#viewCreated = false;
         this.mediaService.getMediaCount('').subscribe(count => {
             this.#numberOfMediaWithFilter = count;
             this.numberOfMedia = this.#numberOfMediaWithFilter;
         });
         this.mediaService.getMediaForView(this.#page, '').subscribe(mediaEntries => {
             this.media = mediaEntries;
+            this.loading = false;
         });
     }
     searchbarValueChanges(search: string) {
-        this.loading = true;
-        this.#page = 1;
-        this.#newPage = false;
-        this.#pageHeights = [];
-        this.viewpoint.nativeElement.scrollTop = 0;
-        const query = search.toLowerCase().trim() || '';
-        this.mediaService.getMediaCount(query).subscribe(count => {
-            this.#numberOfMediaWithFilter = count;
-        });
-        this.mediaService.getMediaForView(this.#page, query).subscribe(mediaEntries => {
-            this.media = mediaEntries;
-            this.loading = false;
-        });
+        if (this.numberOfMedia != 0) {
+            this.loading = true;
+            this.#page = 1;
+            this.#newPage = false;
+            const query = search.toLowerCase().trim() || '';
+            if (!this.#initialSearchbarEntry || search !== '') {
+                this.mediaService.getMediaCount(query).subscribe(count => {
+                    this.#numberOfMediaWithFilter = count;
+                });
+                this.mediaService.getMediaForView(this.#page, query).subscribe(mediaEntries => {
+                    this.media = mediaEntries;
+                    setTimeout(() => {
+                        this.viewpoint.nativeElement.scrollTop = 0;
+                        this.loading = false;
+                    }, 50);
+                });
+            } else {
+                this.#initialSearchbarEntry = false;
+            }
+        }
+        else {
+            this.#initialSearchbarEntry = false;
+        }
     }
     viewMediaDetails(current_media: MediaView) {
         this.router.navigateByUrl(`/media/${current_media.id}`).then();
     }
     viewScroll(event: any) {
-        if (this.#page > 1 && event.target.scrollTop < 1 && !this.#newPage) {
+        if (this.#page > 2 && event.target.scrollTop < 1 && !this.#newPage && !this.loading) {
             this.#newPage = true;
             this.#page--;
-            this.#pageHeights.pop();
-            this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                if (this.#page % 2 == 0) {
-                    this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-1];
-                }
-                else {
-                    this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-1]-50;
-                }
-                this.media = entries;
-                this.#newPage = false;
-            });
+            setTimeout(() => {
+                this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                    this.viewpoint.nativeElement.scrollTop = 1;
+                    this.media = entries;
+                    this.#newPage = false;
+              });
+            }, 100);
         }
         const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
-        if (limit < 1 && !this.#newPage) {
+        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfMediaWithFilter) {
             this.#newPage = true;
-            if (this.#page*15 < this.#numberOfMediaWithFilter) {
-                if (this.#pageHeights.length == 0) {
-                    this.#pageHeights.push(event.target.scrollHeight);
-                }
-                else {
-                    this.#pageHeights.push(event.target.scrollHeight-this.#pageHeights[this.#page-2]);
-                }
+            this.#page++;
+            setTimeout(() => {
                 this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                    if (this.#page > 1) {
-                        if (this.#page % 2 == 0) {
-                            this.viewpoint.nativeElement.scrollTop = event.target.scrollTop-this.#pageHeights[this.#page-2]+50;
-                        }
-                        else {
-                            this.viewpoint.nativeElement.scrollTop = event.target.scrollTop-this.#pageHeights[this.#page-2];
-                        }
-                    }
                     this.media = entries;
                     this.#newPage = false;
                 });
-                this.#page++;
-            }
-            else {
-                this.#newPage = false;
-            }
+            }, 100);
         }
     }
     ionViewWillEnter() {
-        if (this.router.url === '/dashboard') {
-            this.router.navigateByUrl('/media').then();
-        }
+        this.#initialSearchbarEntry = true;
+        this.loading = true;
         this.#page = 1;
         this.#newPage = false;
-        this.#pageHeights = [];
         this.viewpoint.nativeElement.scrollTop = 0;
         this.#numberOfMediaWithFilter = 0;
         this.numberOfMedia = 0;
+        this.media = [];
         this.toolbar.resetSearchbar();
         this.toolbar.focusSearchbar();
-        this.mediaService.getMediaCount('').subscribe(count => {
-            this.#numberOfMediaWithFilter = count;
-            this.numberOfMedia = this.#numberOfMediaWithFilter;
-        });
-        this.mediaService.getMediaForView(this.#page, '').subscribe(mediaEntries => {
-            this.media = mediaEntries;
-        });
+        if (this.#viewCreated) {
+            this.mediaService.getMediaCount('').subscribe(count => {
+                this.#numberOfMediaWithFilter = count;
+                this.numberOfMedia = this.#numberOfMediaWithFilter;
+            });
+            this.mediaService.getMediaForView(this.#page, '').subscribe(mediaEntries => {
+                this.media = mediaEntries;
+                this.loading = false;
+            });
+        }
+        else {
+            this.#viewCreated = true;
+        }
     }
 }

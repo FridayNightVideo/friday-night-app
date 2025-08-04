@@ -7,7 +7,7 @@
                 {{ displayText(obj) }}
             </mat-option>
         }
-        @if (formControl.value && shownObjects.length === 0) {
+        @if (formControl.value && shownObjects.length === 0 && selectObjects.length !== 0) {
             <mat-option [disabled]="true">
                 No results for '{{ displayText(formControl.value) }}'
             </mat-option>

@@ -56,7 +56,7 @@ mat-card {
 }
 mat-card-header {
     align-items: center;
-    justify-content: space-between;
+    //justify-content: space-between;
     padding-top: 0.5em;
     padding-right: 0.3em ;
 }
@@ -64,6 +64,7 @@ mat-card-header {
     margin-bottom: 0.1em;
     margin-left: 0.5em;
     width: 4em;
+    margin-right: 0.4em;
 }
 .collection-icon {
     font-size: 2.9em;
@@ -95,6 +96,7 @@ mat-card-header {
     width: 4.5em;
     height: 3.5em;
     margin-bottom: 0;
+    margin-right: 0.5em;
 }
 .dvd {
     background-image: url("../../../../assets/DVD.png");
@@ -103,6 +105,7 @@ mat-card-header {
     height: 2.35em;
     margin-bottom: 0;
     margin-left: 0.5em;
+    margin-right: 0.75em;
 }
 mat-card-title, mat-card-subtitle {
     min-width: 21em;
@@ -126,7 +129,7 @@ mat-card-title, mat-card-subtitle {
         min-width: 35em;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 18em;
+        min-width: 21em;
     }
 }
 @media (max-width: 615px) {
@@ -140,7 +143,7 @@ mat-card-title, mat-card-subtitle {
         padding-left: 0;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 15.3em;
+        min-width: 18em;
     }
 }
 @media (max-width: 535px) {
@@ -151,7 +154,7 @@ mat-card-title, mat-card-subtitle {
         min-width: 25em;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 11.6em;
+        min-width: 15em;
     }
 }
 @media (max-width: 455px) {
@@ -185,7 +188,7 @@ mat-card-title, mat-card-subtitle {
         height: 1.5em;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 9.9em;
+        min-width: 13em;
     }
 }
 @media (max-width: 375px) {
@@ -223,7 +226,7 @@ mat-card-title, mat-card-subtitle {
         height: 1.2em;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 9.7em;
+        min-width: 13em;
     }
     mat-card-title {
         font-size: 1.1em;

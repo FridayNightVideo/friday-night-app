@@ -16,7 +16,7 @@ import {ValidationError} from '@app/models/validation-error.model';
 import {MatSelectModule} from '@angular/material/select';
 import {DialogService} from '@devfu/common';
 import {DialogComponent} from '@app/widgets/dialog/dialog.component';
-import {validObject} from '@app/helpers/validator.helper';
+import {validObject, validOrdinal} from '@app/helpers/validator.helper';
 import {DialogSelectComponent} from '@app/widgets/dialog-select/dialog-select.component';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCheckbox} from '@angular/material/checkbox';
@@ -79,7 +79,7 @@ export class MediaDataComponent implements OnInit {
             lot: new FormControl(defaultMedia.lot, [validObject()]),
             media_type: new FormControl(defaultMedia.media_type, [Validators.required]),
             media_condition: new FormControl(defaultMedia.media_condition, [Validators.required]),
-            ordinal: new FormControl(defaultMedia.ordinal),
+            ordinal: new FormControl(defaultMedia.ordinal, [validOrdinal(defaultMedia.parent)]),
             quantity: new FormControl(defaultMedia.quantity, [Validators.required]),
             is_working: new FormControl(defaultMedia.is_working, [Validators.required])
         });
@@ -96,6 +96,8 @@ export class MediaDataComponent implements OnInit {
             quantity: m.quantity,
             is_working: m.is_working
         });
+        this.formGroup.controls['ordinal'].setValidators(validOrdinal(m.parent));
+        this.formGroup.controls['ordinal'].updateValueAndValidity();
         setTimeout(() => {
             this.parentField.setInputs(m.parent);
             this.lotField.setInputs(m.lot);
@@ -118,6 +120,8 @@ export class MediaDataComponent implements OnInit {
             }
             if (this.#currentParent != -1) {
                 this.formGroup.controls['parent'].setValue(this.#currentParent);
+                this.formGroup.controls['ordinal'].setValidators(validOrdinal(this.formGroup.controls['parent'].value));
+                this.formGroup.controls['ordinal'].updateValueAndValidity();
                 setTimeout(() => {
                     this.parentField.setInputs(this.#currentParent);
                 }, 200);
@@ -286,6 +290,8 @@ export class MediaDataComponent implements OnInit {
             quantity: defaultMedia.quantity,
             is_working: defaultMedia.is_working
         });
+        this.formGroup.controls['ordinal'].setValidators(validOrdinal(defaultMedia.parent));
+        this.formGroup.controls['ordinal'].updateValueAndValidity();
         if (this.enteredBarcode) {
             this.parentField.setInputs(defaultMedia.parent);
             this.lotField.setInputs(defaultMedia.lot);
@@ -365,6 +371,8 @@ export class MediaDataComponent implements OnInit {
         } else if (input && type === "lot") {
             this.formGroup.controls['lot'].setValue(input.id);
         }
+        this.formGroup.controls['ordinal'].setValidators(validOrdinal(this.formGroup.controls['parent'].value));
+        this.formGroup.controls['ordinal'].updateValueAndValidity();
     }
     handleKeyEntry(key: string) {
         if (key === 'cancel') {

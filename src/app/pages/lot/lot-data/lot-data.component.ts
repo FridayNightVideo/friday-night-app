@@ -18,6 +18,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {DialogComponent} from '@app/widgets/dialog/dialog.component';
 import {DialogService} from '@devfu/common';
 import {FloatLabel} from 'primeng/floatlabel';
+import {MatSnackBar} from '@angular/material/snack-bar';
 @Component({
     selector: 'app-lot-data',
     templateUrl: './lot-data.component.html',
@@ -51,7 +52,8 @@ export class LotDataComponent implements OnInit {
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
     @ViewChild(DatePicker) private date_picker!: DatePicker;
     readonly dialog: MatDialog = inject(MatDialog);
-    constructor(private lotService: LotService, protected router: Router, private dialogService: DialogService) {}
+    constructor(private lotService: LotService, protected router: Router, private dialogService: DialogService,
+                private snackBar:MatSnackBar) {}
     ngOnInit() {
         this.initFormGroup();
         this.#currentNavigation = this.router.getCurrentNavigation();
@@ -99,6 +101,9 @@ export class LotDataComponent implements OnInit {
             error: (e: HttpErrorResponse) => this.handleError(e)
         };
         this.lotService.createLot(this.#lot).subscribe(handleResult);
+        setTimeout(() => {
+            this.snackBar.open(`Lot '${this.#lot.title}' saved`, 'Dismiss');
+        }, 200);
     }
     saveAndLeave() {
         this.save();

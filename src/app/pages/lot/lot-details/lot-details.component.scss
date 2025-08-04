@@ -1,0 +1,92 @@
+.view-screen {
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.5em;
+    overflow-x: auto;
+}
+mat-card {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 25%;
+    min-width: 30em;
+    align-items: center;
+    overflow: auto;
+}
+.view-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+mat-card-header {
+    width: 100%;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+}
+h2 {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    width: 100%;
+    text-align: center;
+}
+mat-card-content {
+    width: 100%;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+}
+.lot-details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.lot-detail {
+    display: flex;
+    flex-direction: row;
+    padding-top: 2.5em;
+    width: 100%;
+}
+span {
+    font-size: 1.1em;
+}
+.label {
+    padding-right: 2%;
+    text-decoration: underline;
+}
+.title-label {
+    width: 12%;
+}
+.title-value {
+    width: 88%;
+}
+.description-label {
+    width: 25%;
+}
+.description-value {
+    width: 75%;
+}
+.cost-label {
+    width: 12%;
+}
+.cost-value {
+    width: 88%;
+}
+.acquisition-date-label {
+    width: 34%;
+}
+.acquisition-date-value {
+    width: 66%;
+}
+.card-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 3em;
+}
+.delete-button {
+    margin-right: 3.5em;
+}

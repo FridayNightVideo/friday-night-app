@@ -14,10 +14,12 @@
                         <div mat-card-avatar>
                             <mat-icon class="lot-icon">subscriptions</mat-icon>
                         </div>
-                        <mat-card-title>{{lot.title}}</mat-card-title>
-                        <mat-card-subtitle>
-                            {{Lot.formatAcquisitionDate(lot.acquisition_date)}} {{Lot.displayCost(lot.cost)}}
-                        </mat-card-subtitle>
+                        <div class="header-text">
+                            <mat-card-title>{{lot.title}}</mat-card-title>
+                            <mat-card-subtitle>
+                                {{Lot.formatAcquisitionDate(lot.acquisition_date)}} {{Lot.displayCost(lot.cost)}}
+                            </mat-card-subtitle>
+                        </div>
                     </mat-card-header>
                     <mat-card-content>
                         <span>{{lot.lot_description}}</span>

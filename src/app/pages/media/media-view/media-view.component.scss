@@ -48,10 +48,10 @@ mat-card {
 }
 .media:hover {
     cursor: pointer;
-    background-color: rgb(245, 245, 245);
+    background-color: rgb(240, 240, 240);
 }
 .media:focus {
-    background-color: rgb(245, 245, 245);
+    background-color: rgb(240, 240, 240);
     outline: none;
 }
 mat-card-header {
@@ -157,7 +157,7 @@ mat-card-title, mat-card-subtitle {
         min-width: 15em;
     }
 }
-@media (max-width: 455px) {
+@media (max-width: 456px) {
     .searchbar-field {
         min-width: 13.5em;
     }
@@ -188,7 +188,7 @@ mat-card-title, mat-card-subtitle {
         height: 1.5em;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 13em;
+        min-width: 12.5em;
     }
 }
 @media (max-width: 375px) {
@@ -200,7 +200,7 @@ mat-card-title, mat-card-subtitle {
         padding: 0 0 0 0.3em;
     }
     mat-card {
-        min-width: 16.55em;
+        min-width: 16.5em;
     }
     .collection-image {
         width: 1.9em;

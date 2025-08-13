@@ -106,8 +106,13 @@ export class NavbarComponent implements OnInit {
         }
     }
     getAddButtonStyling(): string {
-        if (this.router.url === '/media' && this.capacitorScanEnabled) {
-            return 'add-button-with-barcode-scanner';
+        if (this.router.url === '/media') {
+            if (this.capacitorScanEnabled) {
+                return 'add-button-with-barcode-scanner';
+            }
+            else {
+                return 'add-button-media-view';
+            }
         }
         else {
             return 'add-button';

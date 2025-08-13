@@ -15,7 +15,6 @@ mat-card {
     width: 25%;
     min-width: 30em;
     align-items: center;
-    overflow: auto;
 }
 .view-card-content {
     display: flex;
@@ -90,7 +89,7 @@ span {
 .delete-button {
     margin-right: 3.5em;
 }
-@media (max-width: 527px) {
+@media (max-width: 536px) {
     mat-card {
         min-width: 25em;
     }
@@ -119,7 +118,7 @@ span {
         width: 57%;
     }
 }
-@media (max-width: 447px) {
+@media (max-width: 456px) {
     mat-card {
         min-width: 20em;
     }
@@ -155,9 +154,9 @@ span {
         width: 5em;
     }
 }
-@media (max-width: 367px) {
+@media (max-width: 376px) {
     mat-card {
-        min-width: 17em;
+        min-width: 16.5em;
     }
     mat-card-content {
         padding-left: 0;

@@ -53,9 +53,9 @@ export class MediaEditComponent  implements OnInit {
     #error: any;
     protected fieldErrors: { [field: string]: string } = {};
     @ViewChild('barcode') private barcodeInputField!: ElementRef<HTMLInputElement>;
-    @ViewChild('back', {read: ElementRef}) private backButton!: ElementRef<HTMLButtonElement>;
     @ViewChild('parent') private parentField!: ObjectSelectComponent;
     @ViewChild('lot') private lotField!: ObjectSelectComponent;
+    @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
 
     constructor(private route: ActivatedRoute, private router: Router, private mediaService: MediaService,
                 private dialogService: DialogService, private snackBar:MatSnackBar) {}
@@ -254,5 +254,8 @@ export class MediaEditComponent  implements OnInit {
                 this.saveUpdatedMedia();
             }
         }
+    }
+    ionViewWillEnter() {
+        this.viewpoint.nativeElement.scrollTop = 0;
     }
 }

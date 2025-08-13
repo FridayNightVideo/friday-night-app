@@ -33,6 +33,7 @@ export class MediaDetailsComponent  implements OnInit {
     protected emptyValue: string = 'N/A';
     #error: any;
     @ViewChild('back', {read: ElementRef}) private backButton!: ElementRef<HTMLButtonElement>;
+    @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private route: ActivatedRoute, private router: Router, private mediaService: MediaService,
                 private dialogService: DialogService, private snackBar:MatSnackBar) {}
 
@@ -97,6 +98,7 @@ export class MediaDetailsComponent  implements OnInit {
     }
     ionViewWillEnter() {
         this.backButton.nativeElement.focus();
+        this.viewpoint.nativeElement.scrollTop = 0;
         if (this.#mediaID) {
             this.mediaService.getMediaDetails(this.#mediaID).subscribe(m => {
                 this.media = m;

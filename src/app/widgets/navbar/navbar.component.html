@@ -2,14 +2,16 @@
     @if (router.url === '/login') {
         <div class="nav-content-wrapper">
             <div class="logout-page-logo-wrapper">
-                <img src="/../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
+                <img src="/../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;"
+                     alt="Friday-Nights">
             </div>
         </div>
     } @else if ((window.innerWidth > 1111 && router.url !== '/media') || (window.innerWidth > 1289 && router.url === '/media' &&  !capacitorScanEnabled) || (window.innerWidth > 1490 && displayBarcodeScanner && capacitorScanEnabled)) {
         <div class="nav-content-wrapper">
             <div class="pages-toolbar">
                 <div class="logo-wrapper" (click)="navigateToLibrary()">
-                    <img src="../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;" alt="Friday-Nights">
+                    <img src="../../../assets/TV.png" width="83" style="padding-right: 0.5em; min-width: 5.3em;"
+                         alt="Friday-Nights">
                 </div>
                 <button class="library-button"
                         [style.background-color]="currentPage === 'media' ? 'rgb(215, 227, 255)' : 'white'"
@@ -34,7 +36,7 @@
                             </button>
                         }
                     }
-                    <mat-form-field [class]="getSearchbarStyling()" appearance="outline" color="accent">
+                    <mat-form-field [class]="getSearchbarStyling()" appearance="fill" color="accent">
                         <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
                                (keyup)="handleKeyUp($event)">
                         <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
@@ -53,7 +55,7 @@
                 Logout
             </button>
         </div>
-    } @else if ((window.innerWidth > 823 && router.url !== '/media') || (window.innerWidth > 873 && router.url === '/media' && !capacitorScanEnabled) || ((window.innerWidth > 970 && displayBarcodeScanner && capacitorScanEnabled))) {
+    } @else if ((window.innerWidth > 824 && router.url !== '/media') || (window.innerWidth > 873 && router.url === '/media' && !capacitorScanEnabled) || ((window.innerWidth > 970 && displayBarcodeScanner && capacitorScanEnabled))) {
         <div class="nav-content-wrapper">
             <div class="toolbar-no-logout">
                 <div class="pages-toolbar">
@@ -80,12 +82,12 @@
                             @if (capacitorScanEnabled) {
                                 <button class="scan-barcode-button" mat-fab extended>
                                     <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;"
-                                      (click)="capacitorScan()"></mat-icon>
+                                              (click)="capacitorScan()"></mat-icon>
                                     Scan
                                 </button>
                             }
                         }
-                        <mat-form-field [class]="getSearchbarStyling()" appearance="outline" color="accent">
+                        <mat-form-field [class]="getSearchbarStyling()" appearance="fill" color="accent">
                             <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
                                    (keyup)="handleKeyUp($event)">
                             <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
@@ -130,28 +132,30 @@
             </button>
         </div>
         @if (displaySearchbar) {
-            <div [class]="getSearchToolbarStyling()">
-                @if (displayBarcodeScanner) {
-                    @if (capacitorScanEnabled) {
-                        <button class="scan-barcode-button" mat-fab extended>
-                            <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;"
+            <div class="search-toolbar-wrapper">
+                <div [class]="getSearchToolbarStyling()">
+                    @if (displayBarcodeScanner) {
+                        @if (capacitorScanEnabled) {
+                            <button class="scan-barcode-button" mat-fab extended>
+                                <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;"
                               (click)="capacitorScan()"></mat-icon>
-                            Scan
-                        </button>
+                                Scan
+                            </button>
+                        }
                     }
-                }
-                <mat-form-field [class]="getSearchbarStyling()" appearance="outline" color="accent">
-                    <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
+                    <mat-form-field [class]="getSearchbarStyling()" appearance="fill" color="accent">
+                        <input #searchbar matInput placeholder="Search" [formControl]="searchControl"
                            (keyup)="handleKeyUp($event)">
-                    <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
+                        <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
                             (click)="searchControl.setValue('')" aria-label="Clear">
-                        <mat-icon>close</mat-icon>
-                    </button>
-                    @if (!searchControl.value) {
-                        <mat-icon matSuffix>search</mat-icon>
-                    }
-                </mat-form-field>
-                <button mat-mini-fab [class]="getAddButtonStyling()" (click)="addItem()"><mat-icon>add</mat-icon></button>
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        @if (!searchControl.value) {
+                            <mat-icon matSuffix>search</mat-icon>
+                        }
+                    </mat-form-field>
+                    <button mat-mini-fab [class]="getAddButtonStyling()" (click)="addItem()"><mat-icon>add</mat-icon></button>
+                </div>
             </div>
         }
     }

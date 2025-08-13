@@ -15,7 +15,6 @@ mat-card {
     width: 25%;
     min-width: 30em;
     align-items: center;
-    overflow: auto;
 }
 .card-without-buttons {
     display: flex;
@@ -69,7 +68,7 @@ textarea {
         min-height: 3em;
     }
 }
-@media (max-width: 527px) {
+@media (max-width: 536px) {
     mat-card {
         padding-left: 10px;
         padding-right: 10px;
@@ -88,9 +87,9 @@ textarea {
         width: 8em;
     }
 }
-@media (max-width: 367px) {
+@media (max-width: 376px) {
     mat-card {
-        min-width: 17em;
+        min-width: 16.5em;
     }
     mat-form-field {
         min-width: 13.7em;
@@ -109,15 +108,15 @@ textarea {
         width: 40%;
     }
 }
-@media (max-width: 367px) and (max-height: 580px) {
-    mat-card {
-        padding-left: 5px;
-        padding-right: 5px;
-    }
-    .button-container {
-        width: 95%;
-    }
-    .save-and-new {
-        width: 35%;
-    }
-}
+//@media (max-width: 367px) and (max-height: 580px) {
+//    mat-card {
+//        padding-left: 5px;
+//        padding-right: 5px;
+//    }
+//    .button-container {
+//        width: 95%;
+//    }
+//    .save-and-new {
+//        width: 35%;
+//    }
+//}

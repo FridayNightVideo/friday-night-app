@@ -32,6 +32,7 @@ export class LotDetailsComponent  implements OnInit {
     protected emptyValue: string = 'N/A';
     #error: any;
     @ViewChild('back', {read: ElementRef}) private backButton!: ElementRef<HTMLButtonElement>;
+    @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private route: ActivatedRoute, private router: Router, private lotService: LotService,
                 private dialogService: DialogService, private snackBar:MatSnackBar) {}
 
@@ -96,6 +97,7 @@ export class LotDetailsComponent  implements OnInit {
     }
     ionViewWillEnter() {
         this.backButton.nativeElement.focus();
+        this.viewpoint.nativeElement.scrollTop = 0;
         if (this.#lotID) {
             this.lotService.getLot(this.#lotID).subscribe(l => {
                 this.lot = l;

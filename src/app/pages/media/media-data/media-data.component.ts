@@ -61,6 +61,7 @@ export class MediaDataComponent implements OnInit {
     @ViewChild('parent') private parentField!: ObjectSelectComponent;
     @ViewChild('lot') private lotField!: ObjectSelectComponent;
     @ViewChild('title') titleInputField!: ElementRef<HTMLInputElement>;
+    @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private snackBar:MatSnackBar, private mediaService: MediaService, private router: Router,
                 private dialogService: DialogService) {}
     ngOnInit() {
@@ -162,6 +163,7 @@ export class MediaDataComponent implements OnInit {
                     this.enteredBarcode = true;
                     setTimeout(() => {
                         this.titleInputField.nativeElement.focus();
+                        this.viewpoint.nativeElement.scrollTop = 0;
                     }, 50)
                 }
                 else {
@@ -189,6 +191,7 @@ export class MediaDataComponent implements OnInit {
                             this.enteredBarcode = true;
                             setTimeout(() => {
                                 this.titleInputField.nativeElement.focus();
+                                this.viewpoint.nativeElement.scrollTop = 0;
                             }, 50)
                         }
                     });

@@ -48,10 +48,12 @@ export class LotDataComponent implements OnInit {
     protected readonly minDate: Date = new Date(1500, 0, 1);
     protected readonly maxDate: Date = new Date(this.#currentDate.getFullYear()+1, this.#currentDate.getMonth(), this.#currentDate.getDate());
     protected datepickerStyle = {};
+    protected datepickerPanelStyle = {};
     #error: any;
     protected fieldErrors: { [field: string]: string } = {};
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
     @ViewChild(DatePicker) private date_picker!: DatePicker;
+    @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     readonly dialog: MatDialog = inject(MatDialog);
     constructor(private lotService: LotService, protected router: Router, private dialogService: DialogService,
                 private snackBar:MatSnackBar) {}
@@ -67,7 +69,7 @@ export class LotDataComponent implements OnInit {
       this.setDatepickerStyle();
     }
     setDatepickerStyle() {
-        if (window.innerWidth > 527) {
+        if (window.innerWidth > 536) {
             this.datepickerStyle = {
                 'min-width': '25em',
                 'width': '20vw',
@@ -76,8 +78,12 @@ export class LotDataComponent implements OnInit {
                 'padding-left': '0.95em',
                 'background-color': 'rgba(255, 255, 255, 0)',
                 'border-color': 'rgb(120, 120, 120)'
-            }
-        } else if (window.innerWidth > 367) {
+            };
+            this.datepickerPanelStyle = {
+                'min-width': '25em',
+                'scale': '0.8',
+            };
+        } else if (window.innerWidth > 376) {
             this.datepickerStyle = {
                 'min-width': '15em',
                 'height': '3.5em',
@@ -85,6 +91,10 @@ export class LotDataComponent implements OnInit {
                 'padding-left': '0.95em',
                 'background-color': 'rgba(255, 255, 255, 0)',
                 'border-color': 'rgb(120, 120, 120)'
+            };
+            this.datepickerPanelStyle = {
+                'min-width': '10em',
+                'scale': '0.6'
             }
         } else {
             this.datepickerStyle = {
@@ -95,7 +105,12 @@ export class LotDataComponent implements OnInit {
                 'background-color': 'rgba(255, 255, 255, 0)',
                 'border-color': 'rgb(120, 120, 120)'
             }
+            this.datepickerPanelStyle = {
+                'min-width': '10em',
+                'scale': '0.6'
+            }
         }
+        this.date_picker.hideOverlay();
     }
     initFormGroup() {
         let defaultLot = new Lot();
@@ -190,6 +205,7 @@ export class LotDataComponent implements OnInit {
         this.setDatepickerStyle();
         setTimeout(() => {
             this.titleInputField.nativeElement.focus();
+            this.viewpoint.nativeElement.scrollTop = 0;
         }, 50);
         if (this.#currentNavigation != null) {
             if (this.#currentNavigation.extras.state?.['searchbarInput'] == null) {

@@ -30,6 +30,15 @@ export class LotService extends CoreService {
             }
         }));
     }
+    getLastLotViewPage(page: number, filter: string): Observable<Lot[]> {
+        this.cache.invalidateCollection();
+        return this.cache.returnAll(this.http.get<Lot[]>(this.buildEndpoint('lot', 'view', 'last'), {
+            params: {
+                page: page,
+                q: filter
+            }
+        }));
+    }
     getLotCount(filter: string): Observable<number> {
         return this.http.get<number>(this.buildEndpoint('lot', 'count'), {
             params: {

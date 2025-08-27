@@ -8,6 +8,7 @@ import {MatIcon} from '@angular/material/icon';
 import {MatCard, MatCardAvatar, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 import {MediaView} from '@app/models/media-view.model';
 import {MatProgressBar} from '@angular/material/progress-bar';
+import {Platform} from '@angular/cdk/platform';
 
 @Component({
     selector: 'app-media-view',
@@ -33,17 +34,21 @@ export class MediaViewComponent  implements OnInit {
     protected media: MediaView[] = [];
     #page: number = 1;
     #newPage: boolean = false;
+    #pageHeights: number[] = [];
+    #lastPage: boolean = false;
     protected loading: boolean = true;
     #numberOfMediaWithFilter: number = 0;
     protected numberOfMedia: number = 0;
     #viewCreated: boolean = true;
     #initialSearchbarEntry: boolean = true;
+    #safariBrowser: boolean = false;
     @ViewChild('toolbar') private toolbar!: NavbarComponent;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
 
-    constructor(private mediaService: MediaService, protected router: Router) {}
+    constructor(private mediaService: MediaService, protected router: Router, private platform: Platform) {}
 
     ngOnInit() {
+        this.#safariBrowser = this.platform.SAFARI;
         this.#viewCreated = false;
         this.mediaService.getMediaCount('').subscribe(count => {
             this.#numberOfMediaWithFilter = count;
@@ -55,10 +60,11 @@ export class MediaViewComponent  implements OnInit {
         });
     }
     searchbarValueChanges(search: string) {
-        if (this.numberOfMedia != 0) {
+        if (this.numberOfMedia != 0 && !this.#initialSearchbarEntry) {
             this.loading = true;
             this.#page = 1;
             this.#newPage = false;
+            this.#lastPage = false;
             const query = search.toLowerCase().trim() || '';
             if (!this.#initialSearchbarEntry || search !== '') {
                 this.mediaService.getMediaCount(query).subscribe(count => {
@@ -68,6 +74,9 @@ export class MediaViewComponent  implements OnInit {
                     this.media = mediaEntries;
                     setTimeout(() => {
                         this.viewpoint.nativeElement.scrollTop = 0;
+                        if (this.#safariBrowser) {
+                            this.#pageHeights = [];
+                        }
                         this.loading = false;
                     }, 50);
                 });
@@ -86,35 +95,82 @@ export class MediaViewComponent  implements OnInit {
         if (this.#page > 2 && event.target.scrollTop < 1 && !this.#newPage && !this.loading) {
             this.#newPage = true;
             this.#page--;
+            if (this.#safariBrowser) {
+                this.#pageHeights.pop();
+            }
             setTimeout(() => {
                 this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                    this.viewpoint.nativeElement.scrollTop = 1;
+                    if (this.#safariBrowser) {
+                        if (this.#page % 2 === 0) {
+                            this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-2]-50;
+                        }
+                        else {
+                            this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-2];
+                        }
+                    }
+                    else {
+                        this.viewpoint.nativeElement.scrollTop = 1;
+                    }
                     this.media = entries;
+                    this.#lastPage = false;
                     this.#newPage = false;
               });
             }, 100);
         }
         const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
-        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfMediaWithFilter) {
+        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfMediaWithFilter && !this.#lastPage) {
             this.#newPage = true;
-            this.#page++;
-            setTimeout(() => {
-                this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                    this.media = entries;
-                    this.#newPage = false;
-                });
-            }, 100);
+            if (((this.#page+1)*15 <= this.#numberOfMediaWithFilter) || (this.#page === 1)) {
+                this.#page++;
+                if (this.#safariBrowser) {
+                    if (this.#pageHeights.length === 0) {
+                        this.#pageHeights.push(event.target.scrollHeight);
+                    }
+                    else {
+                        this.#pageHeights.push(event.target.scrollHeight - this.#pageHeights[this.#page-3]);
+                    }
+                }
+                setTimeout(() => {
+                    this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                        if (this.#page > 2 && this.#safariBrowser) {
+                            if (this.#page % 2 === 0) {
+                                this.viewpoint.nativeElement.scrollTop = event.target.scrollTop - this.#pageHeights[this.#page-3];
+                            }
+                            else {
+                                this.viewpoint.nativeElement.scrollTop = event.target.scrollTop - this.#pageHeights[this.#page-3]+50;
+                            }
+                        }
+                        this.media = entries;
+                        this.#newPage = false;
+                    });
+                }, 100);
+            }
+            else {
+                setTimeout(() => {
+                    this.mediaService.getLastMediaViewPage(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                        this.media = entries;
+                        this.#lastPage = true;
+                        this.#newPage = false;
+                    })
+                }, 100);
+            }
         }
     }
     ionViewWillEnter() {
         this.#initialSearchbarEntry = true;
-        this.loading = true;
+        if (this.#viewCreated) {
+            this.loading = true;
+            this.media = [];
+            this.#numberOfMediaWithFilter = 0;
+            this.numberOfMedia = 0;
+        }
         this.#page = 1;
         this.#newPage = false;
+        this.#lastPage = false;
         this.viewpoint.nativeElement.scrollTop = 0;
-        this.#numberOfMediaWithFilter = 0;
-        this.numberOfMedia = 0;
-        this.media = [];
+        if (this.#safariBrowser) {
+            this.#pageHeights = [];
+        }
         this.toolbar.resetSearchbar();
         this.toolbar.focusSearchbar();
         if (this.#viewCreated) {

@@ -38,12 +38,12 @@
     } @else {
         <div #viewpoint class="data-entry-screen">
             <mat-card class="data-entry-card">
-                <div>
+                <div class="data-entry">
                     <mat-card-header>
                         <h2>Add New Physical Media</h2>
                     </mat-card-header>
                     <mat-card-content>
-                        <div [formGroup]="formGroup">
+                        <div class="form" [formGroup]="formGroup">
                             <mat-form-field class="barcode-data-entry-field" appearance="outline">
                                 <mat-label>Barcode</mat-label>
                                 <input matInput placeholder="Barcode of media..." formControlName="barcode"
@@ -113,8 +113,8 @@
                                     }
                                 </mat-form-field>
                             </div>
-                            <div class="row">
-                                <mat-form-field class="left-input-field" appearance="outline">
+                            <div class="row-with-working">
+                                <mat-form-field class="left-input-field-with-working" appearance="outline">
                                     <mat-label>Media Condition</mat-label>
                                     <input matInput placeholder="Condition of media..." formControlName="media_condition"
                                            (keyup)="handleKeyUp($event)">

@@ -25,11 +25,15 @@ export class Lot {
     }
 
     public static assign(l: Lot | any) {
+        l.title = l.title.trim();
         if (l.acquisition_date) {
             l.acquisition_date.setHours(11);
         }
         if (!l.cost) {
             l.cost = null;
+        }
+        if (l.cost) {
+            l.cost = l.cost.trim();
         }
         if (l.lot_description) {
             l.lot_description = l.lot_description.trim();

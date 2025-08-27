@@ -89,6 +89,20 @@ span {
 .delete-button {
     margin-right: 3.5em;
 }
+@media (min-width: 2100px) {
+    .description-label {
+        width: 23%;
+    }
+    .description-value {
+        width: 77%;
+    }
+    .acquisition-date-label {
+        width: 32%;
+    }
+    .acquisition-date-value {
+        width: 68%;
+    }
+}
 @media (max-width: 536px) {
     mat-card {
         min-width: 25em;

@@ -10,7 +10,7 @@ import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {Lot} from '@app/models/lot.model';
 import {DatePicker} from 'primeng/datepicker';
 import {FloatLabel} from 'primeng/floatlabel';
-import {validCost} from '@app/helpers/validator.helper';
+import {requiredField, validCost} from '@app/helpers/validator.helper';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DialogService} from '@devfu/common';
 import {LotService} from '@app/services/lot.service';
@@ -132,7 +132,7 @@ export class LotEditComponent  implements OnInit {
     initFormGroup() {
         let defaultLot = new Lot();
         this.formGroup = new FormGroup<any>({
-            title: new FormControl(defaultLot.title, [Validators.required]),
+            title: new FormControl(defaultLot.title, [Validators.required, requiredField()]),
             lot_description: new FormControl(defaultLot.lot_description),
             acquisition_date: new FormControl(defaultLot.acquisition_date),
             cost: new FormControl(defaultLot.cost, [validCost()])
@@ -257,7 +257,9 @@ export class LotEditComponent  implements OnInit {
         this.datePicker.placeholder = '';
     }
     ionViewWillEnter() {
-        this.viewpoint.nativeElement.scrollTop = 0;
         this.setDatepickerStyle();
+        this.titleInputField.nativeElement.focus();
+        this.titleInputField.nativeElement.setSelectionRange(this.titleInputField.nativeElement.value.length, this.titleInputField.nativeElement.value.length);
+        this.viewpoint.nativeElement.scrollTop = 0;
     }
 }

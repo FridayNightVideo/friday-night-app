@@ -97,7 +97,9 @@ export class LotDetailsComponent  implements OnInit {
     }
     ionViewWillEnter() {
         this.backButton.nativeElement.focus();
-        this.viewpoint.nativeElement.scrollTop = 0;
+        setTimeout(() => {
+          this.viewpoint.nativeElement.scrollTop = 0;
+        }, 0);
         if (this.#lotID) {
             this.lotService.getLot(this.#lotID).subscribe(l => {
                 this.lot = l;

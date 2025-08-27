@@ -2,7 +2,7 @@ import {Component, ElementRef, HostListener, inject, OnInit, ViewChild} from '@a
 import {IonContent, IonHeader} from '@ionic/angular/standalone';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {validCost} from '@app/helpers/validator.helper';
+import {requiredField, validCost} from '@app/helpers/validator.helper';
 import {Navigation, Router} from '@angular/router';
 import {Lot} from '@app/models/lot.model';
 import {HttpErrorResponse} from '@angular/common/http';
@@ -115,7 +115,7 @@ export class LotDataComponent implements OnInit {
     initFormGroup() {
         let defaultLot = new Lot();
         this.formGroup = new FormGroup<any>({
-            title: new FormControl(defaultLot.title, [Validators.required]),
+            title: new FormControl(defaultLot.title, [Validators.required, requiredField()]),
             lot_description: new FormControl(defaultLot.lot_description),
             acquisition_date: new FormControl(defaultLot.acquisition_date),
             cost: new FormControl(defaultLot.cost, [validCost()])

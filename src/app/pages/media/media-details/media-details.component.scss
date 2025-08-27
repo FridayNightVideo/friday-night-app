@@ -98,10 +98,10 @@ span {
     text-decoration: underline;
 }
 .title-label {
-    width: 11%;
+    width: 13%;
 }
 .title-value {
-    width: 89%;
+    width: 87%;
 }
 .parent-label {
     width: 15%;
@@ -115,12 +115,24 @@ span {
 .lot-value {
     width: 90%;
 }
+.media-type-label {
+    width: 24%;
+}
+.media-type-value {
+    width: 76%;
+}
 .media-condition-label {
     width: 20%;
 }
 .media-condition-value {
     width: 80%;
     padding-top: 1.3em;
+}
+.is-working-label {
+    width: 22%;
+}
+.is-working-value {
+    width: 78%;
 }
 .card-buttons {
     display: flex;
@@ -133,7 +145,7 @@ span {
 .delete-button {
     margin-right: 3.5em;
 }
-@media (max-width: 1111px) {
+@media (max-width: 1126px) {
     .view-card {
         min-width: 55em;
     }
@@ -165,11 +177,23 @@ span {
     .lot-value {
         width: 88%;
     }
+    .media-type-label {
+        width: 29%;
+    }
+    .media-type-value {
+        width: 71%;
+    }
     .media-condition-label {
         width: 25%;
     }
     .media-condition-value {
         width: 75%;
+    }
+    .is-working-label {
+        width: 27%;
+    }
+    .is-working-value {
+        width: 73%;
     }
 }
 @media (max-width: 935px) {
@@ -204,11 +228,23 @@ span {
     .lot-value {
         width: 84%;
     }
+    .media-type-label {
+        width: 37%;
+    }
+    .media-type-value {
+        width: 63%;
+    }
     .media-condition-label {
         width: 32%;
     }
     .media-condition-value {
         width: 68%;
+    }
+    .is-working-label {
+        width: 34%;
+    }
+    .is-working-value {
+        width: 66%;
     }
 }
 @media (max-width: 775px) {
@@ -243,11 +279,23 @@ span {
     .lot-value {
         width: 82%;
     }
+    .media-type-label {
+        width: 42%;
+    }
+    .media-type-value {
+        width: 58%;
+    }
     .media-condition-label {
         width: 36%;
     }
     .media-condition-value {
         width: 64%;
+    }
+    .is-working-label {
+        width: 39%;
+    }
+    .is-working-value {
+        width: 61%;
     }
 }
 @media (max-width: 695px) {
@@ -270,10 +318,10 @@ span {
         width: 77%;
     }
     .parent-label {
-        width: 29%;
+        width: 30%;
     }
     .parent-value {
-        width: 71%;
+        width: 70%;
     }
     .lot-label {
         width: 19%;
@@ -281,11 +329,23 @@ span {
     .lot-value {
         width: 81%;
     }
+    .media-type-label {
+        width: 46%;
+    }
+    .media-type-value {
+        width: 54%;
+    }
     .media-condition-label {
         width: 39%;
     }
     .media-condition-value {
         width: 61%;
+    }
+    .is-working-label {
+        width: 42%;
+    }
+    .is-working-value {
+        width: 58%;
     }
 }
 @media (max-width: 647px) {
@@ -295,36 +355,62 @@ span {
     mat-card {
         min-width: 25em;
     }
+    .media-details {
+        padding-right: 0.5em;
+        padding-left: 0.5em;
+    }
     .barcode-label {
-        width: 24%;
+        width: 25%;
         padding-right: 3.5%;
     }
     .barcode-value {
-        width: 76%;
-    }
-    .title-label {
-        width: 30%;
-    }
-    .title-value {
-        width: 70%;
-    }
-    .parent-label {
-        width: 41%;
-    }
-    .parent-value {
-        width: 59%;
-    }
-    .lot-label {
-        width: 25%;
-    }
-    .lot-value {
         width: 75%;
     }
+    .media-detail-left {
+        margin-right: 4%;
+    }
+    .media-condition-wrapper {
+        width: 48%;
+    }
+    .title-label {
+        width: 31.5%;
+    }
+    .title-value {
+        width: 68.5%;
+    }
+    .parent-label {
+        width: 42%;
+    }
+    .parent-value {
+        width: 58%;
+    }
+    .lot-label {
+        width: 26%;
+    }
+    .lot-value {
+        width: 74%;
+    }
+    .media-type-label {
+        width: 40%;
+    }
+    .media-type-value {
+        width: 60%;
+        padding-top: 1.25em;
+    }
     .media-condition-label {
-        width: 55%;
+        width: 57%;
     }
     .media-condition-value {
+        width: 43%;
+    }
+    .media-detail-right-is-working {
         width: 45%;
+    }
+    .is-working-label {
+        width: 65%;
+    }
+    .is-working-value {
+        width: 35%;
     }
 }
 @media (max-width: 471px) {
@@ -333,7 +419,7 @@ span {
     }
     .delete-button {
         width: 5em;
-        margin-right: 1em;
+        margin-right: 2em;
     }
     .button {
         width: 5em;
@@ -344,6 +430,9 @@ span {
     .media-detail-left {
         width: 100%;
         margin-right: 0;
+    }
+    .media-condition-wrapper {
+        width: 100%;
     }
     .media-detail-right {
         width: 100%;
@@ -379,11 +468,28 @@ span {
     .lot-value {
         width: 82%;
     }
+    .media-type-label {
+        width: 43%;
+    }
+    .media-type-value {
+        width: 57%;
+        padding-top: 0;
+    }
     .media-condition-label {
         width: 40%;
     }
     .media-condition-value {
         width: 60%;
+    }
+    .is-working-label {
+        width: 40%;
+    }
+    .is-working-value {
+        width: 60%;
+    }
+    .card-buttons {
+        padding-left: 0;
+        padding-right: 0.3em;
     }
     .button-row {
         display: flex;
@@ -438,20 +544,32 @@ span {
     .lot-value {
         width: 81%;
     }
+    .media-type-label {
+        width: 44%;
+    }
+    .media-type-value {
+        width: 56%;
+    }
     .media-condition-label {
         width: 41%;
     }
     .media-condition-value {
         width: 59%;
     }
+    .is-working-label {
+        width: 41%;
+    }
+    .is-working-value {
+        width: 59%;
+    }
 }
-@media (max-width: 351px) {
+@media (max-width: 352px) {
     .view-card {
         min-width: 16.5em;
     }
     .media-details {
-        padding-right: 0.4em;
-        padding-left: 0.4em;
+        padding-right: 0.2em;
+        padding-left: 0.2em;
     }
     .barcode-label {
         width: 41%;
@@ -481,16 +599,29 @@ span {
     .lot-value {
         width: 78%;
     }
+    .media-type-label {
+        width: 51%;
+    }
+    .media-type-value {
+        width: 49%;
+    }
     .media-condition-label {
         width: 48%;
     }
     .media-condition-value {
         width: 52%;
     }
+    .is-working-label {
+        width: 48%;
+    }
+    .is-working-value {
+        width: 52%;
+    }
     .button-row {
         width: 8em;
+        margin-right: 0.8em;
     }
     .delete-button {
-        margin-right: 0.5em;
+        margin-right: 1.2em;
     }
 }

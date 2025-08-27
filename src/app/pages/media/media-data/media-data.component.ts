@@ -16,7 +16,7 @@ import {ValidationError} from '@app/models/validation-error.model';
 import {MatSelectModule} from '@angular/material/select';
 import {DialogService} from '@devfu/common';
 import {DialogComponent} from '@app/widgets/dialog/dialog.component';
-import {validObject, validOrdinal} from '@app/helpers/validator.helper';
+import {requiredField, validObject, validOrdinal} from '@app/helpers/validator.helper';
 import {DialogSelectComponent} from '@app/widgets/dialog-select/dialog-select.component';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCheckbox} from '@angular/material/checkbox';
@@ -75,11 +75,11 @@ export class MediaDataComponent implements OnInit {
         let defaultMedia = new Media();
         this.formGroup = new FormGroup<any>({
             barcode: new FormControl(defaultMedia.barcode),
-            title: new FormControl(defaultMedia.title, [Validators.required]),
+            title: new FormControl(defaultMedia.title, [Validators.required, requiredField()]),
             parent: new FormControl(defaultMedia.parent, [validObject()]),
             lot: new FormControl(defaultMedia.lot, [validObject()]),
             media_type: new FormControl(defaultMedia.media_type, [Validators.required]),
-            media_condition: new FormControl(defaultMedia.media_condition, [Validators.required]),
+            media_condition: new FormControl(defaultMedia.media_condition, [Validators.required, requiredField()]),
             ordinal: new FormControl(defaultMedia.ordinal, [validOrdinal(defaultMedia.parent)]),
             quantity: new FormControl(defaultMedia.quantity, [Validators.required]),
             is_working: new FormControl(defaultMedia.is_working, [Validators.required])

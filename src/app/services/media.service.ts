@@ -48,6 +48,15 @@ export class MediaService extends CoreService {
             }
         }));
     }
+    getLastMediaViewPage(page: number, filter: string): Observable<MediaView[]> {
+        this.cacheView.invalidateCollection();
+        return this.cacheView.returnAll(this.http.get<MediaView[]>(this.buildEndpoint('media', 'view', 'last'), {
+            params: {
+                page: page,
+                q: filter
+            }
+        }));
+    }
     getMediaCount(filter: string): Observable<number> {
         return this.http.get<number>(this.buildEndpoint('media', 'count'), {
             params: {

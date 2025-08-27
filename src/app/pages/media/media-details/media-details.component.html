@@ -30,8 +30,8 @@
                                 <span class="lot-value">{{media.lot || emptyValue}}</span>
                             </div>
                             <div class="media-detail-right">
-                                <span class="label">Media Type:</span>
-                                <span>{{media.media_type}}</span>
+                                <span class="label media-type-label">Media Type:</span>
+                                <span class="media-type-value">{{media.media_type}}</span>
                             </div>
                         </div>
                         <div class="row">
@@ -45,13 +45,13 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="media-detail-left">
+                            <div class="media-detail-left media-condition-wrapper">
                                 <span class="label media-condition-label">Media Condition:</span>
                                 <span class="media-condition-value">{{media.media_condition}}</span>
                             </div>
                             <div class="media-detail-right-is-working">
-                                <span class="label">Is Working:</span>
-                                <span>{{MediaView.displayWorking(media.is_working)}}</span>
+                                <span class="label is-working-label">Is Working:</span>
+                                <span class="is-working-value">{{MediaView.displayWorking(media.is_working)}}</span>
                             </div>
                         </div>
                     </div>

@@ -8,6 +8,7 @@ import {MatIcon} from '@angular/material/icon';
 import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 import {MatProgressBar} from '@angular/material/progress-bar';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
+import {Platform} from '@angular/cdk/platform';
 
 @Component({
     selector: 'app-lot-view',
@@ -33,15 +34,19 @@ export class LotViewComponent  implements OnInit {
     protected lots: Lot[] = [];
     #page: number = 1;
     #newPage: boolean = false;
+    #pageHeights: number[] = [];
+    #lastPage: boolean = false;
     protected loading: boolean = true;
     #numberOfLotsWithFilter: number = 0;
     protected numberOfLots: number = 0;
     #viewCreated: boolean = true;
     #initialSearchbarEntry: boolean = true;
+    #safariBrowser: boolean = false;
     @ViewChild('toolbar') private toolbar!: NavbarComponent;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
-    constructor(private lotService: LotService, protected router: Router) {}
+    constructor(private lotService: LotService, protected router: Router, private platform: Platform) {}
     ngOnInit() {
+        this.#safariBrowser = this.platform.SAFARI;
         this.#viewCreated = false;
         this.lotService.getLotCount('').subscribe(count => {
             this.#numberOfLotsWithFilter = count;
@@ -54,13 +59,19 @@ export class LotViewComponent  implements OnInit {
     }
     ionViewWillEnter() {
         this.#initialSearchbarEntry = true;
-        this.loading = true;
+        if (this.#viewCreated) {
+            this.loading = true;
+            this.#numberOfLotsWithFilter = 0;
+            this.numberOfLots = 0;
+            this.lots = [];
+        }
         this.#page = 1;
         this.#newPage = false;
+        this.#lastPage = false;
         this.viewpoint.nativeElement.scrollTop = 0;
-        this.#numberOfLotsWithFilter = 0;
-        this.numberOfLots = 0;
-        this.lots = [];
+        if (this.#safariBrowser) {
+            this.#pageHeights = [];
+        }
         this.toolbar.resetSearchbar();
         this.toolbar.focusSearchbar();
         if (this.#viewCreated) {
@@ -78,10 +89,11 @@ export class LotViewComponent  implements OnInit {
         }
     }
     searchbarValueChanges(search: string) {
-        if (this.numberOfLots != 0) {
+        if (this.numberOfLots != 0 && !this.#initialSearchbarEntry) {
             this.loading = true;
             this.#page = 1;
             this.#newPage = false;
+            this.#lastPage = false;
             const query = search.toLowerCase().trim() || '';
             if (!this.#initialSearchbarEntry || search !== '') {
                 this.lotService.getLotCount(query).subscribe(count => {
@@ -91,6 +103,9 @@ export class LotViewComponent  implements OnInit {
                     this.lots = lotEntries;
                     setTimeout(() => {
                         this.viewpoint.nativeElement.scrollTop = 0;
+                        if (this.#safariBrowser) {
+                            this.#pageHeights = [];
+                        }
                         this.loading = false;
                     }, 50);
                 });
@@ -110,24 +125,65 @@ export class LotViewComponent  implements OnInit {
         if (this.#page > 2 && event.target.scrollTop < 1 && !this.#newPage && !this.loading) {
             this.#newPage = true;
             this.#page--;
+            if (this.#safariBrowser) {
+                this.#pageHeights.pop();
+            }
             setTimeout(() => {
                 this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                    this.viewpoint.nativeElement.scrollTop = 1;
+                    if (this.#safariBrowser) {
+                        if (this.#page % 2 === 0) {
+                            this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-2]-50;
+                        }
+                        else {
+                            this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-2];
+                        }
+                    }
+                    else {
+                        this.viewpoint.nativeElement.scrollTop = 1;
+                    }
                     this.lots = entries;
+                    this.#lastPage = false;
                     this.#newPage = false;
                 });
             }, 100);
         }
         const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
-        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfLotsWithFilter) {
+        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfLotsWithFilter && !this.#lastPage) {
             this.#newPage = true;
-            this.#page++;
-            setTimeout(() => {
-                this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
-                    this.lots = entries;
-                    this.#newPage = false;
-                });
-            }, 100);
+            if (((this.#page+1)*15 <= this.#numberOfLotsWithFilter) || (this.#page === 1)) {
+                this.#page++;
+                if (this.#safariBrowser) {
+                    if (this.#pageHeights.length == 0) {
+                        this.#pageHeights.push(event.target.scrollHeight);
+                    }
+                    else {
+                        this.#pageHeights.push(event.target.scrollHeight - this.#pageHeights[this.#page-3]);
+                    }
+                }
+                setTimeout(() => {
+                    this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                        if (this.#page > 2 && this.#safariBrowser) {
+                            if (this.#page % 2 === 0) {
+                                this.viewpoint.nativeElement.scrollTop = event.target.scrollTop - this.#pageHeights[this.#page-3];
+                            }
+                            else {
+                                this.viewpoint.nativeElement.scrollTop = event.target.scrollTop - this.#pageHeights[this.#page-3]+50;
+                            }
+                        }
+                        this.lots = entries;
+                        this.#newPage = false;
+                    });
+                }, 100);
+            }
+            else {
+                setTimeout(() => {
+                    this.lotService.getLastLotViewPage(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                        this.lots = entries;
+                        this.#lastPage = true;
+                        this.#newPage = false;
+                    });
+                }, 100);
+            }
         }
     }
 }

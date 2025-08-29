@@ -59,36 +59,18 @@ mat-card-content {
     display: flex;
     flex-direction: row;
     width: 100%;
-    //padding-right: 1.3em;
 }
 .media-detail-right {
     display: flex;
     flex-direction: row;
     padding-top: 2.5em;
     width: 49%;
-    //margin-right: 2em;
 }
 .media-detail-right-is-working {
     display: flex;
     flex-direction: row;
     padding-top: 3.8em;
     width: 49%;
-}
-.media-details-without-barcode {
-    display: flex;
-    flex-direction: row;
-}
-.left-details {
-    display: flex;
-    flex-direction: column;
-    width: 50%;
-}
-.right-details {
-    display: flex;
-    flex-direction: column;
-    padding-left: 2em;
-    width: 50%;
-    //padding-top: 3.5em;
 }
 span {
     font-size: 1.1em;

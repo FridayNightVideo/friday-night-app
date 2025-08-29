@@ -158,7 +158,8 @@ export class NavbarComponent implements OnInit {
         }
         for (const barcode of barcodes) {
             const data = barcode.displayValue;
-            console.log(data);
+            this.searchControl.setValue(data);
         }
+        this.searchbar.nativeElement.focus();
     }
 }

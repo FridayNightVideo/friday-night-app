@@ -9,6 +9,7 @@ import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} f
 import {MatProgressBar} from '@angular/material/progress-bar';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {Platform} from '@angular/cdk/platform';
+import {Capacitor} from "@capacitor/core";
 
 @Component({
     selector: 'app-lot-view',
@@ -46,7 +47,7 @@ export class LotViewComponent  implements OnInit {
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private lotService: LotService, protected router: Router, private platform: Platform) {}
     ngOnInit() {
-        this.#safariBrowser = this.platform.SAFARI;
+        this.#safariBrowser = this.platform.SAFARI || Capacitor.isNativePlatform();
         this.#viewCreated = false;
         this.lotService.getLotCount('').subscribe(count => {
             this.#numberOfLotsWithFilter = count;

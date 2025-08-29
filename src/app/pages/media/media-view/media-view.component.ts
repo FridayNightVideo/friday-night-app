@@ -9,6 +9,7 @@ import {MatCard, MatCardAvatar, MatCardHeader, MatCardSubtitle, MatCardTitle} fr
 import {MediaView} from '@app/models/media-view.model';
 import {MatProgressBar} from '@angular/material/progress-bar';
 import {Platform} from '@angular/cdk/platform';
+import {Capacitor} from "@capacitor/core";
 
 @Component({
     selector: 'app-media-view',
@@ -48,7 +49,7 @@ export class MediaViewComponent  implements OnInit {
     constructor(private mediaService: MediaService, protected router: Router, private platform: Platform) {}
 
     ngOnInit() {
-        this.#safariBrowser = this.platform.SAFARI;
+        this.#safariBrowser = this.platform.SAFARI || Capacitor.isNativePlatform();
         this.#viewCreated = false;
         this.mediaService.getMediaCount('').subscribe(count => {
             this.#numberOfMediaWithFilter = count;

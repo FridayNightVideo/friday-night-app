@@ -71,18 +71,6 @@ app-object-select {
     padding-bottom: 1.3em;
     padding-left: 0.4em;
 }
-.working-label-true {
-    margin-left: 1em;
-    padding-right: 0.5em;
-}
-.working-label-false {
-    margin-left: 1em;
-    padding-right: 0.5em;
-    color: darkgrey;
-}
-.true-button {
-    margin-right: 1.2em;
-}
 .form-buttons {
     display: flex;
     flex-direction: row;
@@ -147,12 +135,6 @@ app-object-select {
         width: 34%;
     }
 }
-//@media (min-width: 695px) and (max-height: 628px) {
-//    .form-buttons {
-//        padding-top: 0;
-//        padding-bottom: 0;
-//    }
-//}
 @media (max-width: 695px) {
     .view-and-edit-card {
         min-width: 30em;
@@ -194,12 +176,6 @@ app-object-select {
         padding-left: 0;
         width: 100%;
         margin-left: 0.4em;
-    }
-    .working-label-true {
-        margin-left: 0;
-    }
-    .working-label-false {
-        margin-left: 0;
     }
     .form-buttons {
         margin-left: 1em;
@@ -320,7 +296,6 @@ app-object-select {
         padding-top: 1em;
         padding-left: 1em;
         padding-right: 1em;
-        //padding-bottom: 0.1em;
     }
     .view-and-edit-card {
         min-width: 16.5em;

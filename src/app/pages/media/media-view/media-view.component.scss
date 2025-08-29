@@ -23,7 +23,6 @@ mat-card {
 }
 mat-card-header {
     align-items: center;
-    //justify-content: space-between;
     padding-top: 0.5em;
     padding-right: 0.3em ;
 }
@@ -129,7 +128,7 @@ mat-card-title, mat-card-subtitle {
         min-width: 13.5em;
     }
     mat-card {
-        min-width: 20em;
+        min-width: 19.9em;
     }
     .collection-image {
         width: 2.5em;
@@ -154,11 +153,18 @@ mat-card-title, mat-card-subtitle {
         width: 2.2em;
         height: 1.5em;
     }
-    mat-card-title, mat-card-subtitle {
+    mat-card-title {
         min-width: 12.5em;
+    }
+    mat-card-subtitle {
+        min-width: 16em;
     }
 }
 @media (max-width: 375px) {
+    .view-screen {
+        padding-left: 1em;
+        padding-right: 1em;
+    }
     .searchbar-field {
         min-width: 12.5em;
     }
@@ -167,7 +173,7 @@ mat-card-title, mat-card-subtitle {
         padding: 0 0 0 0.3em;
     }
     mat-card {
-        min-width: 16.5em;
+        min-width: 17.5em;
     }
     .collection-image {
         width: 1.9em;
@@ -192,11 +198,12 @@ mat-card-title, mat-card-subtitle {
         width: 1.9em;
         height: 1.2em;
     }
-    mat-card-title, mat-card-subtitle {
-        min-width: 13em;
-    }
     mat-card-title {
+        min-width: 13em;
         font-size: 1.1em;
+    }
+    mat-card-subtitle {
+        min-width: 15.2em;
     }
     .is-working-icon {
         color: darkgreen;

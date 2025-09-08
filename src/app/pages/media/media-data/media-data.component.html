@@ -7,9 +7,16 @@
             <mat-card>
                 <div class="barcode-entry-card">
                     <mat-card-header>
-                        <h2>Add New Physical Media</h2>
+                        <h2>Add New Media</h2>
                     </mat-card-header>
                     <mat-card-content>
+                        @if (capacitorScanEnabled) {
+                            <button class="scan-barcode-button" mat-fab extended>
+                                <mat-icon svgIcon="barcode_scanner" style="margin-right: 0.4em;"
+                                          (click)="capacitorScan()"></mat-icon>
+                                Scan
+                            </button>
+                        }
                         <div class="barcode-entry" [formGroup]="formGroup">
                             <mat-form-field class="barcode-field" appearance="outline">
                                 <mat-label>Barcode</mat-label>
@@ -26,8 +33,8 @@
                             </mat-form-field>
                         </div>
                         <div class="initial-screen-buttons">
-                            <button mat-stroked-button (click)="cancel()">Cancel</button>
-                            <button mat-flat-button color="primary" (click)="autocompleteMediaEntryPageByBarcode()">
+                            <button class="outlined-button" mat-stroked-button (click)="cancel()">Cancel</button>
+                            <button class="filled-button" mat-flat-button color="primary" (click)="autocompleteMediaEntryPageByBarcode()">
                                 Next
                             </button>
                         </div>
@@ -40,7 +47,7 @@
             <mat-card class="data-entry-card">
                 <div class="data-entry">
                     <mat-card-header>
-                        <h2>Add New Physical Media</h2>
+                        <h2>Add New Media</h2>
                     </mat-card-header>
                     <mat-card-content>
                         <div class="form" [formGroup]="formGroup">
@@ -140,12 +147,12 @@
                         </div>
                         <div class="form-buttons">
                             <div class="left-button">
-                                <button class="normal-size" mat-stroked-button (click)="cancel()">Cancel</button>
+                                <button class="normal-size outlined-button" mat-stroked-button (click)="cancel()">Cancel</button>
                             </div>
                             <div class="right-button">
-                                <button class="normal-size" [disabled]="!validate()" mat-flat-button color="primary"
+                                <button class="normal-size filled-button" [disabled]="!validate() || saving" mat-flat-button color="primary"
                                         (click)="saveAndLeave()">Save</button>
-                                <button class="big-button" [disabled]="!validate()" mat-flat-button color="primary"
+                                <button class="big-button filled-button" [disabled]="!validate() || saving" mat-flat-button color="primary"
                                         (click)="saveAndNew()">Save and New</button>
                             </div>
                         </div>

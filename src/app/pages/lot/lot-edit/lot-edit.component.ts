@@ -19,6 +19,7 @@ import {HttpErrorResponse} from '@angular/common/http';
 import {ValidationError} from '@app/models/validation-error.model';
 import moment from 'moment';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {Capacitor} from "@capacitor/core";
 
 @Component({
     selector: 'app-lot-edit',
@@ -57,6 +58,7 @@ export class LotEditComponent  implements OnInit {
     protected readonly maxDate: Date = new Date(this.#currentDate.getFullYear()+1, this.#currentDate.getMonth(), this.#currentDate.getDate());
     protected datepickerStyle = {};
     protected datepickerPanelStyle = {};
+    protected iosDevice: boolean = false;
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
     @ViewChild(DatePicker) private datePicker!: DatePicker;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
@@ -64,6 +66,7 @@ export class LotEditComponent  implements OnInit {
                 private dialogService: DialogService, private snackBar: MatSnackBar) {}
 
     ngOnInit() {
+        this.iosDevice = Capacitor.isNativePlatform();
         this.initFormGroup();
         this.route.params.subscribe(x => {
             this.#lotID = +x['id'] || 0;
@@ -127,7 +130,9 @@ export class LotEditComponent  implements OnInit {
                 'scale': '0.6',
             };
         }
-        this.datePicker.hideOverlay();
+        if (!this.iosDevice) {
+            this.datePicker.hideOverlay();
+        }
     }
     initFormGroup() {
         let defaultLot = new Lot();

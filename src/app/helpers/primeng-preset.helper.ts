@@ -24,7 +24,7 @@ const customPreset = definePreset(Material, {
                 weight: 'normal'
             },
             position: {
-                x: '4%'
+                x: '1em'
             }
         }
     }

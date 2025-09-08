@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 .view-screen {
     flex-direction: column;
     height: 100%;
@@ -46,7 +48,7 @@ mat-form-field {
     width: 20vw;
 }
 .description-input-field {
-    min-height: 4.5em;
+    min-height: 3em;
 }
 .cost {
     padding-top: 1em;
@@ -62,6 +64,18 @@ mat-form-field {
 }
 .button {
     margin-bottom: 0.5em;
+}
+@media (hover: none) {
+    .delete-button:hover, .cancel-button:hover {
+        @include mat.button-overrides((
+            outlined-hover-state-layer-opacity: 0%
+        ));
+    }
+    .save-button:hover {
+        @include mat.button-overrides((
+            filled-hover-state-layer-opacity: 0%
+        ));
+    }
 }
 @media (min-width: 1950px) {
     .button-container {

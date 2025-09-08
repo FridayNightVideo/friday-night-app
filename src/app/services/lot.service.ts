@@ -40,6 +40,7 @@ export class LotService extends CoreService {
         }));
     }
     getLotCount(filter: string): Observable<number> {
+        this.cache.invalidateCollection();
         return this.http.get<number>(this.buildEndpoint('lot', 'count'), {
             params: {
                 q: filter
@@ -51,6 +52,7 @@ export class LotService extends CoreService {
         return this.http.delete<any>(this.endpoint(lotID), this.options);
     }
     getLot(lotID: number): Observable<Lot> {
+        this.cache.invalidate(lotID);
         return this.cache.return(lotID, this.http.get<Lot>(this.endpoint(lotID), this.options));
     }
     updateLot(lot: Lot): Observable<Lot> {

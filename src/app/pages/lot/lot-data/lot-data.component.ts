@@ -19,6 +19,8 @@ import {DialogComponent} from '@app/widgets/dialog/dialog.component';
 import {DialogService} from '@devfu/common';
 import {FloatLabel} from 'primeng/floatlabel';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {Keyboard} from "@capacitor/keyboard";
+import {Capacitor} from "@capacitor/core";
 @Component({
     selector: 'app-lot-data',
     templateUrl: './lot-data.component.html',
@@ -50,6 +52,8 @@ export class LotDataComponent implements OnInit {
     protected datepickerStyle = {};
     protected datepickerPanelStyle = {};
     #error: any;
+    protected iosDevice: boolean = false;
+    protected saving: boolean = false;
     protected fieldErrors: { [field: string]: string } = {};
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
     @ViewChild(DatePicker) private date_picker!: DatePicker;
@@ -58,6 +62,7 @@ export class LotDataComponent implements OnInit {
     constructor(private lotService: LotService, protected router: Router, private dialogService: DialogService,
                 private snackBar:MatSnackBar) {}
     ngOnInit() {
+        this.iosDevice = Capacitor.isNativePlatform();
         this.initFormGroup();
         this.#currentNavigation = this.router.getCurrentNavigation();
         if (this.#currentNavigation != null) {
@@ -69,6 +74,7 @@ export class LotDataComponent implements OnInit {
       this.setDatepickerStyle();
     }
     setDatepickerStyle() {
+      console.log(window.innerWidth);
         if (window.innerWidth > 536) {
             this.datepickerStyle = {
                 'min-width': '25em',
@@ -85,7 +91,7 @@ export class LotDataComponent implements OnInit {
             };
         } else if (window.innerWidth > 376) {
             this.datepickerStyle = {
-                'min-width': '15em',
+                'min-width': '17em',
                 'height': '3.5em',
                 'font-size': '1em',
                 'padding-left': '0.95em',
@@ -98,7 +104,7 @@ export class LotDataComponent implements OnInit {
             }
         } else {
             this.datepickerStyle = {
-                'min-width': '13em',
+                'min-width': '15em',
                 'height': '3.5em',
                 'font-size': '1em',
                 'padding-left': '0.95em',
@@ -110,7 +116,9 @@ export class LotDataComponent implements OnInit {
                 'scale': '0.6'
             }
         }
-        this.date_picker.hideOverlay();
+        if (!this.iosDevice) {
+            this.date_picker.hideOverlay();
+        }
     }
     initFormGroup() {
         let defaultLot = new Lot();
@@ -157,6 +165,7 @@ export class LotDataComponent implements OnInit {
         }, 200);
     }
     saveAndLeave() {
+        this.saving = true;
         this.save();
         this.router.navigateByUrl('/lot').then();
     }
@@ -178,6 +187,7 @@ export class LotDataComponent implements OnInit {
         }
     }
     saveAndNew() {
+        this.saving = true;
         this.save();
         this.clearPage();
     }
@@ -195,13 +205,15 @@ export class LotDataComponent implements OnInit {
             this.titleInputField.nativeElement.focus();
         }, 50)
     }
-    addPlaceholder() {
+    dateFocus() {
         this.date_picker.placeholder = 'Select Date...';
+
     }
-    removePlaceholder() {
+    dateBlur() {
         this.date_picker.placeholder = '';
     }
     ionViewWillEnter() {
+        this.saving = false;
         this.setDatepickerStyle();
         setTimeout(() => {
             this.titleInputField.nativeElement.focus();
@@ -221,14 +233,14 @@ export class LotDataComponent implements OnInit {
     }
     handleKeyUp(event: KeyboardEvent) {
         if (event.key === "Enter") {
-            if (event.altKey && event.ctrlKey) {
+            if (event.altKey && event.ctrlKey && !this.saving) {
                 this.cancel();
             } else if (event.ctrlKey) {
-                if (this.validate()) {
+                if (this.validate() && !this.saving) {
                     this.saveAndLeave();
                 }
             } else if (event.altKey) {
-                if (this.validate()) {
+                if (this.validate() && !this.saving) {
                     this.saveAndNew();
                 }
             }

@@ -1,0 +1,9 @@
+@use '@angular/material' as mat;
+
+@media (hover: none) {
+    button:hover {
+        @include mat.button-overrides((
+            text-hover-state-layer-opacity: 0%
+        ));
+    }
+}

@@ -39,6 +39,13 @@
     padding-right: 0.7em;
     width: 5.8em;
 }
+@media (hover: none) {
+    .library-button:hover, .lot-button:hover {
+        @include mat.fab-overrides((
+            hover-state-layer-opacity: 0%
+        ));
+    }
+}
 .search-toolbar-wrapper {
     background-color: #cfcfcf;
     width: 100%;
@@ -62,13 +69,20 @@
     margin-right: 36.3em;
 }
 .scan-barcode-button {
-  background-color: white;
-  color: black;
-  width: 5.5em;
-  height: 2.7em;
-  margin-right: 1.5em;
-  padding-right: 0.1em;
-  padding-left: 0.7em;
+    background-color: white;
+    color: black;
+    width: 5.5em;
+    height: 2.7em;
+    margin-right: 1.5em;
+    padding-right: 0.1em;
+    padding-left: 0.7em;
+}
+@media (hover: none) {
+    .scan-barcode-button:hover {
+        @include mat.fab-overrides((
+            hover-state-layer-opacity: 0%
+        ));
+    }
 }
 .searchbar-field {
     padding-right: 0.65em;
@@ -206,11 +220,11 @@
         margin-left: 1em;
         margin-bottom: 1.6em;
     }
-}
-@media (max-width: 867px) {
     .search-toolbar-media-view-with-barcode-scanner {
         margin-right: 10.6em;
     }
+}
+@media (max-width: 867px) {
 }
 @media (max-width: 824px) {
     .search-toolbar {
@@ -292,6 +306,15 @@
     .logo {
         width: 4.5em;
     }
+    .scan-barcode-button {
+        margin-right: 0.8em;
+    }
+    .searchbar-field-media-view-with-barcode-scanner {
+        min-width: 13em;
+    }
+    .add-button-with-barcode-scanner {
+        margin-left: 0.2em;
+    }
 }
 @media (max-width: 405px) {
     .nav-content-wrapper {
@@ -306,20 +329,9 @@
     .logout-button {
         margin-right: 0.3em;
     }
-    .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 14em;
-    }
 }
 @media (max-width: 387px) {
-    .scan-barcode-button {
-        margin-right: 0.8em;
-    }
-    .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 13em;
-    }
-    .add-button-with-barcode-scanner {
-        margin-left: 0.2em;
-    }
+
 }
 @media (max-width: 379px) {
     .library-button {
@@ -348,6 +360,9 @@
     .searchbar-field-media-view {
         min-width: 13em;
     }
+    .searchbar-field-media-view-with-barcode-scanner {
+        min-width: 12em;
+    }
 }
 @media (max-width: 367px) {
     .search-toolbar {
@@ -360,15 +375,12 @@
 }
 @media (max-width: 350px) {
     .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 12em;
+        min-width: 11.3em;
     }
 }
 @media (max-width: 335px) {
     .searchbar-field {
         width: 13em;
-    }
-    .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 11.3em;
     }
 }
 

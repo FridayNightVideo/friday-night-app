@@ -98,7 +98,9 @@ export class MediaDetailsComponent  implements OnInit {
     }
     ionViewWillEnter() {
         this.backButton.nativeElement.focus();
-        this.viewpoint.nativeElement.scrollTop = 0;
+        setTimeout(() => {
+            this.viewpoint.nativeElement.scrollTop = 0;
+        }, 0);
         if (this.#mediaID) {
             this.mediaService.getMediaDetails(this.#mediaID).subscribe(m => {
                 this.media = m;

@@ -44,7 +44,7 @@
                             }
                         </mat-form-field>
                         <p-floatlabel variant="on">
-                            <p-datePicker [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle" size="large" dateFormat="dd/mm/yy" iconDisplay="input"
+                            <p-datePicker [readonlyInput]="iosDevice" [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle" size="large" dateFormat="dd/mm/yy" iconDisplay="input"
                                           [showIcon]="true" [showButtonBar]="true" [minDate]="minDate" [maxDate]="maxDate" placeholder=""
                                           formControlName="acquisition_date" (onFocus)="addDatePlaceholder()" (onBlur)="removeDatePlaceholder()"
                                           appendTo="body" (keyup)="handleKeyUp($event)"></p-datePicker>
@@ -54,11 +54,11 @@
                 </mat-card-content>
             </div>
             <div class="button-container">
-                <button class="button" mat-stroked-button (click)="cancel()">Cancel</button>
-                <button class="button" mat-stroked-button (click)="deleteLot()">
+                <button class="button cancel-button" mat-stroked-button (click)="cancel()">Cancel</button>
+                <button class="button delete-button" mat-stroked-button (click)="deleteLot()">
                     Delete
                 </button>
-                <button class="button" [disabled]="!validate()" mat-flat-button color="primary" (click)="saveUpdatedLot()">Save</button>
+                <button class="button save-button" [disabled]="!validate()" mat-flat-button color="primary" (click)="saveUpdatedLot()">Save</button>
             </div>
         </mat-card>
     </div>

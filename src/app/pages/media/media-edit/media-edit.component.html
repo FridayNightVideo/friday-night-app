@@ -106,13 +106,13 @@
                     </div>
                     <div class="form-buttons">
                         <div>
-                            <button #back class="button" mat-stroked-button (click)="cancel()">Cancel</button>
+                            <button #back class="button cancel-button" mat-stroked-button (click)="cancel()">Cancel</button>
                         </div>
                         <div class="row-buttons">
-                            <button class="button" mat-stroked-button (click)="deleteMedia()">
+                            <button class="button delete-button" mat-stroked-button (click)="deleteMedia()">
                                 Delete
                             </button>
-                            <button class="button" [disabled]="!validate()" mat-flat-button color="primary"
+                            <button class="button save-button" [disabled]="!validate()" mat-flat-button color="primary"
                                     (click)="saveUpdatedMedia()">
                                 Save
                             </button>

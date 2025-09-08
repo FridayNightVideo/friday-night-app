@@ -7,7 +7,7 @@ import {HttpErrorResponse} from '@angular/common/http';
 import {Navigation, Router} from '@angular/router';
 import {MediaService} from '@app/services/media.service';
 import {ObjectSelectComponent} from '@app/widgets/object-select/object-select.component';
-import {MatButton, MatIconButton} from '@angular/material/button';
+import {MatButton, MatFabButton, MatIconButton} from '@angular/material/button';
 import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
 import {MatError, MatFormField, MatSuffix} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
@@ -20,6 +20,7 @@ import {requiredField, validObject, validOrdinal} from '@app/helpers/validator.h
 import {DialogSelectComponent} from '@app/widgets/dialog-select/dialog-select.component';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCheckbox} from '@angular/material/checkbox';
+import {CapacitorScan, CapacitorScanEnabled} from "@app/helpers/barcode.helper";
 
 @Component({
     selector: 'app-media-data',
@@ -44,6 +45,7 @@ import {MatCheckbox} from '@angular/material/checkbox';
     MatSelectModule,
     ObjectSelectComponent,
     MatCheckbox,
+    MatFabButton,
   ]
 })
 export class MediaDataComponent implements OnInit {
@@ -57,6 +59,8 @@ export class MediaDataComponent implements OnInit {
     #currentParent: number = -1;
     #currentMediaType: string = 'no type';
     #currentNavigation: Navigation | null = null;
+    protected saving: boolean = false;
+    protected capacitorScanEnabled: boolean = false;
     @ViewChild('barcode') private initialBarcodeEntry!: ElementRef<HTMLInputElement>;
     @ViewChild('parent') private parentField!: ObjectSelectComponent;
     @ViewChild('lot') private lotField!: ObjectSelectComponent;
@@ -65,6 +69,9 @@ export class MediaDataComponent implements OnInit {
     constructor(private snackBar:MatSnackBar, private mediaService: MediaService, private router: Router,
                 private dialogService: DialogService) {}
     ngOnInit() {
+        CapacitorScanEnabled().then(result => {
+            this.capacitorScanEnabled = result;
+        });
         this.initFormGroup();
         this.#currentNavigation = this.router.getCurrentNavigation();
         if (this.#currentNavigation != null) {
@@ -243,6 +250,7 @@ export class MediaDataComponent implements OnInit {
         }, 200);
     }
     saveAndLeave() {
+        this.saving = true;
         this.save();
         this.#currentLot = -1;
         this.#currentParent = -1;
@@ -250,6 +258,7 @@ export class MediaDataComponent implements OnInit {
         this.router.navigateByUrl('/media').then();
     }
     saveAndNew() {
+        this.saving = true;
         this.save();
         this.#currentLot = this.media.lot;
         this.#currentParent = this.media.parent;
@@ -258,6 +267,7 @@ export class MediaDataComponent implements OnInit {
         this.enteredBarcode = false;
         setTimeout(() => {
             this.initialBarcodeEntry.nativeElement.focus();
+            this.saving = false;
         }, 100);
     }
     handleError(error: HttpErrorResponse): void {
@@ -301,6 +311,7 @@ export class MediaDataComponent implements OnInit {
         }
     }
     ionViewWillEnter() {
+        this.saving = false;
         this.#currentLot = -1;
         this.#currentParent = -1;
         this.#currentMediaType = 'no type';
@@ -316,20 +327,20 @@ export class MediaDataComponent implements OnInit {
 
     handleKeyUp(event: KeyboardEvent) {
         if (event.key === "Enter") {
-            if (event.altKey && event.ctrlKey) {
+            if (event.altKey && event.ctrlKey && !this.saving) {
                 this.cancel();
             } else if (event.ctrlKey) {
                 if (!this.enteredBarcode) {
                     this.autocompleteMediaEntryPageByBarcode();
                 }
                 else {
-                    if (this.validate()) {
+                    if (this.validate() && !this.saving) {
                         this.saveAndLeave();
                     }
                 }
             } else if (event.altKey) {
                 if (this.enteredBarcode) {
-                    if (this.validate()) {
+                    if (this.validate() && !this.saving) {
                         this.saveAndNew();
                     }
                 }
@@ -378,14 +389,25 @@ export class MediaDataComponent implements OnInit {
         this.formGroup.controls['ordinal'].updateValueAndValidity();
     }
     handleKeyEntry(key: string) {
-        if (key === 'cancel') {
+        if (key === 'cancel' && !this.saving) {
             this.cancel();
-        } else if (this.validate()) {
+        } else if (this.validate() && !this.saving) {
             if (key === 'save') {
                 this.saveAndLeave();
             } else if (key === 'save and new') {
                 this.saveAndNew();
             }
         }
+    }
+    protected async capacitorScan(): Promise<void> {
+        const barcodes = await CapacitorScan();
+        if (!barcodes?.length) {
+            return;
+        }
+        for (const barcode of barcodes) {
+            const data = barcode.displayValue;
+            this.formGroup.get('barcode')?.setValue(data);
+        }
+        this.initialBarcodeEntry.nativeElement.focus();
     }
 }

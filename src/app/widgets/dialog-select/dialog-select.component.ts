@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, ElementRef, inject, ViewChild} from '@angular/core';
 import {MatButton} from '@angular/material/button';
 import {
     MAT_DIALOG_DATA,
@@ -29,6 +29,7 @@ export class DialogSelectComponent {
     #dialogRef = inject(MatDialogRef<DialogSelectComponent>);
     protected data = inject(MAT_DIALOG_DATA);
     formControl: FormControl = new FormControl<any>('', [Validators.required, validObject()]);
+    @ViewChild('confirm_button') private confirmButton!: MatButton;
     constructor() {}
     cancel() {
         this.#dialogRef.close('cancel');
@@ -51,6 +52,11 @@ export class DialogSelectComponent {
             }
         } else {
             this.formControl.setValue(input.id);
+            if (this.validate()) {
+                setTimeout(() => {
+                    this.confirmButton.focus();
+                }, 0);
+            }
         }
   }
 }

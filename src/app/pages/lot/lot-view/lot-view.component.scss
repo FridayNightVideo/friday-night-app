@@ -14,7 +14,13 @@ mat-card {
     align-items: center;
     justify-content: space-between;
 }
-.lot:hover {
+@media (hover: hover) {
+    .lot:hover {
+        cursor: pointer;
+        background-color: rgb(244, 244, 244);
+    }
+}
+.lot:active {
     cursor: pointer;
     background-color: rgb(244, 244, 244);
 }

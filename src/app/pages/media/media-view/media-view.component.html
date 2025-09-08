@@ -7,10 +7,10 @@
         <mat-progress-bar mode="indeterminate"></mat-progress-bar>
     }
     <div #viewpoint class="view-screen" [style.height.%]="loading ? 99 : 100" [style.padding-top.em]="loading ? 1.25 : 1.5"
-         (scroll)="viewScroll($event)">
+         [style.overflow-y]="stopScroll ? 'hidden' : 'auto'" (scroll)="viewScroll($event)">
         @for (mediaItem of media; track mediaItem.id) {
             <mat-card class="media" appearance="outlined" (click)="viewMediaDetails(mediaItem)" tabindex="0">
-                <mat-card-header>
+                <mat-card-header class="media-info">
                     @if (mediaItem.media_type === 'Collection') {
                         <div mat-card-avatar class="collection-image"><mat-icon class="collection-icon">video_library</mat-icon></div>
                     } @else if (mediaItem.media_type === 'Case') {
@@ -22,12 +22,12 @@
                     } @else {
                         <div mat-card-avatar class="{{mediaItem.media_type.toLowerCase()}}"></div>
                     }
-                    <mat-card-title>{{mediaItem.title}}
+                    <mat-card-title>
                         @if (mediaItem.is_working) {
                             <mat-icon class="is-working-icon">verified</mat-icon>
                         } @else {
                             <mat-icon class="not-working-icon">dangerous</mat-icon>
-                        }
+                        }{{mediaItem.title}}
                     </mat-card-title>
                     <mat-card-subtitle>{{mediaItem.parent}} {{MediaView.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>
                     <mat-card-subtitle>{{mediaItem.barcode}} {{MediaView.addBrackets(MediaView.displayQuantity(mediaItem.quantity))}}</mat-card-subtitle>

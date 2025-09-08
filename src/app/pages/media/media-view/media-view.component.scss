@@ -13,7 +13,13 @@ mat-card {
     min-width: 41em;
     padding-bottom: 0.5em;
 }
-.media:hover {
+@media (hover: hover) {
+    .media:hover {
+        cursor: pointer;
+        background-color: rgb(244, 244, 244);
+    }
+}
+.media:active {
     cursor: pointer;
     background-color: rgb(244, 244, 244);
 }
@@ -74,15 +80,17 @@ mat-card-header {
     margin-right: 0.75em;
 }
 mat-card-title, mat-card-subtitle {
-    min-width: 21em;
-    width: 24vw;
+    min-width: 25.3em;
+    width: 29.5vw;
 }
 .is-working-icon {
     color: darkgreen;
     padding-top: 0.1em;
+    padding-right: 1.1em;
 }
 .not-working-icon {
     color: darkred;
+    padding-right: 1.05em;
 }
 .error-card {
     padding-bottom: 0.85em;
@@ -105,7 +113,7 @@ mat-card-title, mat-card-subtitle {
     mat-card {
         min-width: 30em;
     }
-    mat-card-header {
+    .media-info {
         padding-left: 0;
     }
     mat-card-title, mat-card-subtitle {
@@ -120,7 +128,7 @@ mat-card-title, mat-card-subtitle {
         min-width: 25em;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 15em;
+        min-width: 14.5em;
     }
 }
 @media (max-width: 456px) {
@@ -154,7 +162,7 @@ mat-card-title, mat-card-subtitle {
         height: 1.5em;
     }
     mat-card-title {
-        min-width: 12.5em;
+        min-width: 11.8em;
     }
     mat-card-subtitle {
         min-width: 16em;
@@ -203,7 +211,7 @@ mat-card-title, mat-card-subtitle {
         font-size: 1.1em;
     }
     mat-card-subtitle {
-        min-width: 15.2em;
+        min-width: 14.3em;
     }
     .is-working-icon {
         color: darkgreen;

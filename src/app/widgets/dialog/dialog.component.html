@@ -3,6 +3,6 @@
     {{data.content}}
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button mat-button mat-dialog-close (click)="confirm()">{{data.positive_action}}</button>
+    <button mat-button mat-dialog-close (click)="confirm()" cdkFocusInitial>{{data.positive_action}}</button>
     <button mat-button mat-dialog-close (click)="cancel()">{{data.negative_action}}</button>
 </mat-dialog-actions>

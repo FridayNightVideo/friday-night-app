@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 .view-screen {
     flex-direction: column;
     height: 100%;
@@ -126,6 +128,18 @@ span {
 }
 .delete-button {
     margin-right: 3.5em;
+}
+@media (hover: none) {
+    .delete-button:hover, .back-button:hover {
+        @include mat.button-overrides((
+            outlined-hover-state-layer-opacity: 0%
+        ));
+    }
+    .edit-button:hover {
+        @include mat.button-overrides((
+            filled-hover-state-layer-opacity: 0%
+        ));
+    }
 }
 @media (max-width: 1126px) {
     .view-card {

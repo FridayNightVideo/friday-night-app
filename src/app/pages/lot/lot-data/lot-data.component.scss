@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 .view-screen {
     flex-direction: column;
     height: 100%;
@@ -38,7 +40,7 @@ textarea {
     overflow-x: hidden;
 }
 .description-input-field {
-    min-height: 4.5em;
+    min-height: 3em;
 }
 .cost {
     padding-top: 1em;
@@ -52,20 +54,32 @@ textarea {
     padding-bottom: 1em;
     width: 100%;
 }
+.date-field {
+    height: 3.7em;
+}
+@media (hover: none) {
+    .outlined-button:hover {
+        @include mat.button-overrides((
+            outlined-hover-state-layer-opacity: 0%
+        ));
+    }
+    .filled-button:hover {
+        @include mat.button-overrides((
+            filled-hover-state-layer-opacity: 0%
+        ));
+    }
+}
 @media (min-width: 1950px) {
     .button-container {
         justify-content: space-around;
     }
 }
-@media (max-height: 628px) {
+@media (max-height: 604px) {
     .view-screen {
         padding-bottom: 1em;
     }
     .button-container {
         padding-top: 0;
-    }
-    .description-input-field {
-        min-height: 3em;
     }
 }
 @media (max-width: 536px) {
@@ -75,13 +89,13 @@ textarea {
         min-width: 20em;
     }
     mat-form-field {
-        min-width: 15em;
+        min-width: 17em;
     }
     .button-container {
         justify-content: space-between;
     }
-    button {
-        width: 5em;
+    .form-button {
+        width: 3em;
     }
     .save-and-new {
         width: 8em;
@@ -92,7 +106,7 @@ textarea {
         min-width: 16.5em;
     }
     mat-form-field {
-        min-width: 13.7em;
+        min-width: 15em;
     }
     .description-wrapper {
         width: 94%;
@@ -100,7 +114,7 @@ textarea {
     .button-container {
         justify-content: space-between;
     }
-    button {
+    .form-button {
         width: 3em;
         padding: 10px;
     }

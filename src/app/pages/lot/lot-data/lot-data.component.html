@@ -41,21 +41,21 @@
                                 <mat-error>{{fieldErrors['cost']}}</mat-error>
                             }
                         </mat-form-field>
-                        <p-floatlabel variant="on">
-                            <p-datePicker [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle"
-                                          size="large" dateFormat="dd/mm/yy" iconDisplay="input" [showIcon]="true" [showButtonBar]="true"
-                                          [minDate]="minDate" [maxDate]="maxDate" placeholder="" formControlName="acquisition_date"
-                                          (onFocus)="addPlaceholder()" (onBlur)="removePlaceholder()" appendTo="body"
-                                          (keyup)="handleKeyUp($event)"></p-datePicker>
+                        <p-floatlabel class="date-field" variant="on">
+                            <p-datePicker [readonlyInput]="iosDevice" [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle"
+                                          size="large" dateFormat="dd/mm/yy" iconDisplay="input" [showIcon]="true"
+                                          [showButtonBar]="true" [minDate]="minDate" [maxDate]="maxDate" placeholder=""
+                                          formControlName="acquisition_date" (onFocus)="dateFocus()" (onBlur)="dateBlur()"
+                                          appendTo="body" (keyup)="handleKeyUp($event)"></p-datePicker>
                             <label>Date</label>
                         </p-floatlabel>
                     </div>
                 </mat-card-content>
             </div>
             <div class="button-container">
-                <button mat-stroked-button (click)="cancel()">Cancel</button>
-                <button [disabled]="!validate()" mat-flat-button color="primary" (click)="saveAndLeave()">Save</button>
-                <button class="save-and-new" [disabled]="!validate()" mat-flat-button color="primary" (click)="saveAndNew()">Save and New</button>
+                <button class="outlined-button form-button" mat-stroked-button (click)="cancel()">Cancel</button>
+                <button class="filled-button form-button" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndLeave()">Save</button>
+                <button class="save-and-new filled-button form-button" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndNew()">Save and New</button>
             </div>
         </mat-card>
     </div>

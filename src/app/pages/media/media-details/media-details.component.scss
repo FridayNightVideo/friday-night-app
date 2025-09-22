@@ -143,7 +143,9 @@ span {
 }
 @media (max-width: 1126px) {
     .view-card {
-        min-width: 55em;
+        //min-width: 55em;
+        min-width: 16.5em;
+        width: 98%;
     }
     .barcode-label {
         width: 11%;
@@ -193,9 +195,9 @@ span {
     }
 }
 @media (max-width: 935px) {
-    .view-card {
-        min-width: 45em;
-    }
+    //.view-card {
+    //    min-width: 45em;
+    //}
     .barcode-label {
         width: 14%;
         padding-right: 2.5%;
@@ -244,9 +246,9 @@ span {
     }
 }
 @media (max-width: 775px) {
-    .view-card {
-        min-width: 40em;
-    }
+    //.view-card {
+    //    min-width: 40em;
+    //}
     .barcode-label {
         width: 16%;
         padding-right: 3%;
@@ -295,9 +297,9 @@ span {
     }
 }
 @media (max-width: 695px) {
-    .view-card {
-        min-width: 37em;
-    }
+    //.view-card {
+    //    min-width: 37em;
+    //}
     .barcode-label {
         width: 17%;
     }
@@ -345,9 +347,9 @@ span {
     }
 }
 @media (max-width: 647px) {
-    .view-card {
-        min-width: 26em;
-    }
+    //.view-card {
+    //    min-width: 26em;
+    //}
     mat-card {
         min-width: 25em;
     }
@@ -410,9 +412,9 @@ span {
     }
 }
 @media (max-width: 471px) {
-    .view-card {
-        min-width: 19em;
-    }
+    //.view-card {
+    //    min-width: 19em;
+    //}
     .delete-button {
         width: 5em;
         margin-right: 2em;

@@ -9,6 +9,7 @@ mat-card {
     margin-top: 0.5em;
     margin-bottom: 0.5em;
     width: 25vw;
+    min-width: 16.53em;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -64,21 +65,36 @@ mat-card-content {
     }
 }
 @media (max-width: 700px) {
+    //mat-card {
+    //    //width: 26.46em;
+    //    width: 100%;
+    //}
+}
+@media (max-width: 530px) {
     mat-card {
-        width: 26.46em;
+        width: 100%;
+    }
+    .full-screen {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .full-screen-card {
+        border-radius: 0;
+        margin-top: 0;
+        margin-bottom: 0;
     }
 }
 @media (max-width: 495px) {
-    mat-card {
-        width: 19.5em;
-    }
+    //mat-card {
+    //    width: 19.5em;
+    //}
     .header-text {
         width: 78%;
     }
 }
 @media (max-width: 367px) {
     mat-card {
-        width: 17.5em;
+        //width: 17.5em;
         margin-left: auto;
         margin-right: auto;
     }
@@ -87,9 +103,9 @@ mat-card-content {
     }
 }
 @media (max-width: 335px) {
-    mat-card {
-        width: 16.53em;
-    }
+    //mat-card {
+    //    //width: 16.53em;
+    //}
     mat-card-header {
         padding-right: 0.4em;
     }

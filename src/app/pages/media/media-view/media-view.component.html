@@ -1,6 +1,6 @@
 <ion-header [translucent]="true">
     <app-navbar #toolbar currentPage="media" [displaySearchbar]="true" [displayBarcodeScanner]="true"
-                (searchbarValueChange)="searchbarValueChanges($event)"></app-navbar>
+                (searchbarValueChange)="searchbarValueChanges($event)" (mediaIDScanned)="processMediaQRCodeScan($event)"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
     @if (loading) {

@@ -2,8 +2,8 @@
     <app-navbar currentPage="lot"></app-navbar>
 </ion-header>
 <ion-content>
-    <div #viewpoint class="view-screen">
-        <mat-card class="view-card">
+    <div #viewpoint class="view-screen full-screen">
+        <mat-card class="view-card full-screen-card">
             <div class="view-card-content">
                 <mat-card-header>
                     <h2>{{lot.title}}</h2>
@@ -11,19 +11,19 @@
                 <mat-card-content>
                     <div class="lot-details">
                         <div class="lot-detail" style="padding-top: 1em;">
-                            <span class="label title-label">Title:</span>
+                            <span class="label title-label full-screen-title-label">Title:</span>
                             <span class="title-value">{{lot.title}}</span>
                         </div>
                         <div class="lot-detail">
-                            <span class="label description-label">Description:</span>
+                            <span class="label description-label full-screen-description-label">Description:</span>
                             <span class="description-value">{{lot.lot_description || emptyValue}}</span>
                         </div>
                         <div class="lot-detail">
-                            <span class="label cost-label">Cost:</span>
+                            <span class="label cost-label full-screen-cost-label">Cost:</span>
                             <span class="cost-value">{{lot.cost || emptyValue}}</span>
                         </div>
                         <div class="lot-detail">
-                            <span class="label acquisition-date-label">Acquisition Date:</span>
+                            <span class="label acquisition-date-label full-screen-acquisition-date-label">Acquisition Date:</span>
                             <span class="acquisition-date-value">{{Lot.formatAcquisitionDate(lot.acquisition_date) || emptyValue}}</span>
                         </div>
                     </div>

@@ -2,15 +2,15 @@
     <app-navbar currentPage="lot"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-    <div #viewpoint class="view-screen">
-        <mat-card>
+    <div #viewpoint [class]="getViewpointStyleClass()">
+        <mat-card [class]="getCardStyleCard()">
             <div class="card-without-buttons">
                 <mat-card-header>
                     <h2>Add New Lot</h2>
                 </mat-card-header>
                 <mat-card-content>
                     <div class="form" [formGroup]="formGroup">
-                        <mat-form-field appearance="outline">
+                        <mat-form-field [class]="getFieldStyleClass()" appearance="outline">
                             <mat-label>Title</mat-label>
                             <input #title matInput placeholder="Name of content..." formControlName="title" (keyup)="handleKeyUp($event)">
                             <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!formGroup.get('title')?.value"
@@ -21,7 +21,7 @@
                                 <mat-error>{{fieldErrors['title']}}</mat-error>
                             }
                         </mat-form-field>
-                        <mat-form-field class="description-wrapper" appearance="outline">
+                        <mat-form-field [class]="getFieldStyleClass('description-wrapper')" appearance="outline">
                             <mat-label>Description</mat-label>
                             <textarea matInput class="description-input-field" maxlength="1000" placeholder="Description of lot..."
                                       formControlName="lot_description" (keyup)="handleKeyUp($event)"></textarea>
@@ -30,7 +30,7 @@
                                 <mat-error>{{fieldErrors['lot_description']}}</mat-error>
                             }
                         </mat-form-field>
-                        <mat-form-field class="cost" appearance="outline">
+                        <mat-form-field [class]="getFieldStyleClass('cost')" appearance="outline">
                             <mat-label>Cost</mat-label>
                             <input matInput placeholder="Cost of lot..." formControlName="cost" (keyup)="handleKeyUp($event)">
                             <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!formGroup.get('cost')?.value"
@@ -42,7 +42,7 @@
                             }
                         </mat-form-field>
                         <p-floatlabel class="date-field" variant="on">
-                            <p-datePicker [readonlyInput]="iosDevice" [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle"
+                            <p-datePicker [readonlyInput]="nativeDevice" [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle"
                                           size="large" dateFormat="dd/mm/yy" iconDisplay="input" [showIcon]="true"
                                           [showButtonBar]="true" [minDate]="minDate" [maxDate]="maxDate" placeholder=""
                                           formControlName="acquisition_date" (onFocus)="dateFocus()" (onBlur)="dateBlur()"
@@ -53,9 +53,9 @@
                 </mat-card-content>
             </div>
             <div class="button-container">
-                <button class="outlined-button form-button" mat-stroked-button (click)="cancel()">Cancel</button>
-                <button class="filled-button form-button" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndLeave()">Save</button>
-                <button class="save-and-new filled-button form-button" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndNew()">Save and New</button>
+                <button [class]="getButtonStyleClass('outlined-button', 'form-button')" mat-stroked-button (click)="cancel()">Cancel</button>
+                <button [class]="getButtonStyleClass('filled-button', 'form-button')" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndLeave()">Save</button>
+                <button [class]="getButtonStyleClass('filled-button', 'save-and-new form-button')" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndNew()">Save and New</button>
             </div>
         </mat-card>
     </div>

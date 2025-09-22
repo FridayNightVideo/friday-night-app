@@ -37,6 +37,7 @@ export class NavbarComponent implements OnInit {
     @Input() displaySearchbar: boolean = false;
     @Input() displayBarcodeScanner: boolean = false;
     @Output() private searchbarValueChange = new EventEmitter<string>();
+    @Output() private mediaIDScanned = new EventEmitter<string>();
     protected readonly window = window;
     protected capacitorScanEnabled: boolean = false;
     protected searchControl: FormControl<string> = new FormControl<any>('');
@@ -158,7 +159,15 @@ export class NavbarComponent implements OnInit {
         }
         for (const barcode of barcodes) {
             const data = barcode.displayValue;
-            this.searchControl.setValue(data);
+            if (data != '') {
+                if (data.startsWith('https://assett.ag/a/')) {
+                    const assetTagParts = data.split('/');
+                    this.mediaIDScanned.emit(assetTagParts[assetTagParts.length-1]);
+                } else {
+                    this.searchControl.setValue(data);
+                }
+                break;
+            }
         }
         this.searchbar.nativeElement.focus();
     }

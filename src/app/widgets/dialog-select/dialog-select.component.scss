@@ -7,3 +7,71 @@
         ));
     }
 }
+@media (hover: hover) {
+    .media:hover {
+        cursor: pointer;
+        background-color: rgb(244, 244, 244);
+    }
+}
+.media:active {
+    cursor: pointer;
+    background-color: rgb(244, 244, 244);
+}
+.media:focus {
+    background-color: rgb(244, 244, 244);
+    outline: none;
+}
+.media {
+    margin-bottom: 0.5em;
+}
+mat-card-header {
+    padding: 0.5em 1em 0;
+}
+.collection-image {
+    margin-bottom: 0.1em;
+    margin-left: 0.5em;
+    width: 4em;
+    margin-right: 0.4em;
+}
+.collection-icon {
+    font-size: 2.9em;
+    height: 1em;
+    width: 1em;
+}
+.case-and-uhd-image {
+    margin-bottom: 0.65em;
+    margin-left: 0.3em;
+    margin-right: 0.6em;
+    width: 4em;
+}
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+    font-size: 3.25em;
+    padding-right: 0.3em;
+}
+.uhd-icon {
+    font-size: 3.3em;
+    height: 1em;
+    width: 1em;
+}
+.bd {
+    background-image: url("../../../assets/blu-ray.png");
+    background-size: cover;
+    width: 4.5em;
+    height: 3.5em;
+    margin-bottom: 0;
+    margin-right: 0.5em;
+}
+.dvd {
+    background-image: url("../../../assets/DVD.png");
+    background-size: cover;
+    width: 3.7em;
+    height: 2.35em;
+    margin-bottom: 1.15em;
+    margin-left: 0.5em;
+    margin-right: 0.75em;
+}

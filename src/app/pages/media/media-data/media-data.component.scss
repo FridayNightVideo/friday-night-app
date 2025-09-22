@@ -5,6 +5,7 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    width: 100%;
     overflow-x: auto;
     align-items: center;
     background-color: #B4EDE0;
@@ -131,21 +132,42 @@ app-object-select {
         padding-left: 1.5em;
         padding-right: 1.5em;
     }
+    .row-with-working {
+        justify-content: space-between;
+    }
+    .working-field {
+        margin-right: 16vw;
+    }
 }
-@media (min-width: 2250px) {
+@media (min-width: 2250px) and (max-width: 2349px) {
     .left-input-field-with-working {
-        margin-right: 5.2em;
+        margin-right: 0;
+        //margin-right: 5.2em;
+    }
+    .row-with-working {
+        justify-content: space-between;
+    }
+    .working-field {
+        margin-right: 23.7em;
     }
 }
 @media (max-width: 1111px) {
     .data-entry-card {
-        min-width: 55em;
+        //min-width: 55em;
+        min-width: 16.5em;
+        width: 100%;
     }
     mat-form-field {
         min-width: 24.5em;
     }
     app-object-select {
         min-width: 24.5em;
+    }
+    .row-with-working {
+        justify-content: space-between;
+    }
+    .working-field {
+        margin-right: 18.2em;
     }
     .left-button {
         width: 54%;
@@ -155,14 +177,27 @@ app-object-select {
     }
 }
 @media (max-width: 935px) {
-    .data-entry-card {
-        min-width: 45em;
-    }
+    //.data-entry-card {
+    //    min-width: 45em;
+    //}
     mat-form-field {
-        min-width: 19.5em;
+        //min-width: 19.5em;
+        min-width: 15.2em;
+        width: 46%;
     }
     app-object-select {
-        min-width: 19.5em;
+        //min-width: 19.5em;
+        min-width: 15.2em;
+        width: 46%;
+    }
+    .row-with-working {
+        justify-content: flex-start;
+    }
+    .left-input-field-with-working {
+        margin-right: 6%;
+    }
+    .working-field {
+        margin-right: 0;
     }
     .left-button {
         width: 47%;
@@ -172,15 +207,15 @@ app-object-select {
     }
 }
 @media (max-width: 775px) {
-    .data-entry-card {
-        min-width: 40em;
-    }
-    mat-form-field {
-        min-width: 17em;
-    }
-    app-object-select {
-        min-width: 17em;
-    }
+    //.data-entry-card {
+    //    min-width: 40em;
+    //}
+    //mat-form-field {
+    //    min-width: 17em;
+    //}
+    //app-object-select {
+    //    min-width: 17em;
+    //}
     .left-button {
         width: 42%;
     }
@@ -195,70 +230,86 @@ app-object-select {
     }
 }
 @media (max-width: 695px) {
-    mat-card-header {
-        padding-left: 2.5em;
+    .data-entry-header {
+        padding-left: 1.6em;
     }
-    .form {
-        padding-left: 0.5em;
-    }
+    //.form {
+    //    padding-left: 0.5em;
+    //}
     .row {
         flex-direction: column;
+        width: 100%;
     }
     .row-with-working {
         flex-direction: column;
     }
     .data-entry-card {
-        min-width: 30em;
+        //min-width: 30em;
         height: 47em;
     }
     .left-input-field {
         margin-right: 0;
-        margin-left: 1em;
+        margin-left: 0.5em;
     }
     .left-input-field-with-working {
         margin-right: 0;
-        margin-left: 1em;
+        margin-left: 0.5em;
+    }
+    .right-input-field {
+        margin-left: 0.5em;
     }
     .barcode-data-entry-field {
-        margin-left: 1em;
+        margin-left: 0.5em;
     }
     .working-field {
         padding-bottom: 0.5em;
         height: 1em;
+        width: 100%;
+        margin-left: 0;
     }
     mat-form-field {
-        min-width: 25em;
+        //min-width: 25em;
+        width: 95%;
     }
     app-object-select {
-        min-width: 25em;
+        //min-width: 25em;
+        width: 95%;
     }
     .form-buttons {
         margin-left: 1em;
     }
     .left-button {
-        width: 33.3%;
+        width: 47.3%;
     }
     .right-button {
-        width: 66.7%;
+        width: 52.7%;
     }
 }
 @media (min-width: 344px) and (max-width: 695px) and (max-height: 887px) and (min-height: 862px) {
     .form-buttons {
-        padding-top: 0.5em;
+        //padding-top: 0.5em;
         padding-bottom: 0;
     }
-    .working-field {
-        padding-bottom: 0.7em;
-        height: 0.1em;
-    }
-    .data-entry-card {
-        height: 45.9em;
-    }
+    //.working-field {
+    //    padding-bottom: 0.7em;
+    //    height: 0.1em;
+    //}
+    //.data-entry-card {
+    //    height: 45.9em;
+    //}
     .data-entry-screen {
         padding-top: 1em;
     }
     mat-card-content {
         padding-bottom: 0;
+    }
+}
+@media (max-width: 560px) {
+    .left-button {
+        width: 39%;
+    }
+    .right-button {
+        width: 61%;
     }
 }
 @media (max-width: 535px) {
@@ -271,22 +322,37 @@ app-object-select {
     app-object-select {
         min-width: 21em;
     }
-    .left-button {
-        width: 31.5%;
-    }
-    .right-button {
-        width: 68.5%;
-    }
     mat-card {
-        min-width: 25em;
+        //min-width: 25em;
+        min-width: 18.5em;
+        width: 100%;
     }
     .barcode-field {
-        min-width: 21.5em;
+        //min-width: 21.5em;
+        min-width: 16em;
+        width: 79.5vw;
+    }
+}
+@media (max-width: 500px) {
+    .form-buttons {
+        margin-right: 1em;
+    }
+    .normal-size {
+        width: 5em;
+    }
+    .big-button {
+        width: 7.38em;
+    }
+    .left-button {
+        width: 39.1%;
+    }
+    .right-button {
+        width: 60.9%;
     }
 }
 @media (max-width: 471px) {
-    mat-card-header {
-        padding-left: 1.1em;
+    .data-entry-header {
+        padding-left: 0.7em;
     }
     mat-card-content {
         padding-left: 0;
@@ -304,36 +370,30 @@ app-object-select {
     app-object-select {
         min-width: 17em;
     }
-    .form-buttons {
-        margin-right: 1em;
-    }
-    .normal-size {
-        width: 5em;
-    }
-    .big-button {
-        width: 7.38em;
-    }
-    .left-button {
-        width: 31.1%;
-    }
-    .right-button {
-        width: 68.9%;
-    }
 }
 @media (max-width: 455px) {
-    mat-card {
-        min-width: 20em;
-    }
+    //mat-card {
+    //    min-width: 20em;
+    //}
     .barcode-field {
         min-width: 16.5em;
     }
 }
+@media (max-width: 410px) {
+    .left-button {
+        width: 33.1%;
+    }
+    .right-button {
+        width: 66.9%;
+    }
+}
 @media (max-width: 375px) {
     mat-card {
-        min-width: 18.5em;
+        //min-width: 18.5em;
+        width: 92%;
     }
     .barcode-field {
-        min-width: 16em;
+        //min-width: 16em;
     }
     .initial-view-screen {
         padding-left: 0.5em;
@@ -343,7 +403,7 @@ app-object-select {
 @media (max-width: 361px) {
     .data-entry-card {
         min-width: 16.5em;
-        height: 48em;
+        //height: 48em;
     }
     mat-form-field {
         min-width: 15.2em;
@@ -361,9 +421,10 @@ app-object-select {
         margin-left: 0.6em;
     }
     .form-buttons {
-        padding-top: 0.5em;
+        //padding-top: 0.5em;
         margin-left: 0.5em;
         margin-right: 0.5em;
+        padding-bottom: 0;
     }
     app-object-select {
         min-width: 15.2em;
@@ -378,13 +439,21 @@ app-object-select {
         margin-left: 0.6em;
     }
     .left-button {
-        width: 22.6%;
+        width: 27.6%;
     }
     .right-button {
-        width: 77.4%;
+        width: 72.4%;
         margin-left: 1.2em;
     }
     .data-entry-screen {
         padding-top: 1em;
+    }
+}
+@media (max-width: 340px) {
+    .left-button {
+        width: 22%;
+    }
+    .right-button {
+        width: 78%;
     }
 }

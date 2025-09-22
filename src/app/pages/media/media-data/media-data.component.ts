@@ -176,19 +176,14 @@ export class MediaDataComponent implements OnInit {
                 else {
                     this.dialogService.open<DialogSelectComponent>(DialogSelectComponent, {
                         data: {
-                            title: "Media Selection",
-                            content: mediaResults,
-                            positive_action: "Confirm",
+                            title: "Multiple Matches",
+                            media_items: mediaResults,
+                            positive_action: "New",
                             negative_action: "Cancel"
                         }
                     }).subscribe(dialogRef => {
-                        if (typeof dialogRef === 'number') {
-                            for (let index = 0; index < mediaResults.length; index++) {
-                                if (mediaResults[index].id == dialogRef) {
-                                    this.media = mediaResults[index];
-                                    break;
-                                }
-                            }
+                        if (typeof dialogRef === 'object') {
+                            this.media = dialogRef;
                             this.#currentParent = -1;
                             this.#currentMediaType = 'no type';
                             if (this.#currentLot != -1) {
@@ -200,6 +195,41 @@ export class MediaDataComponent implements OnInit {
                                 this.titleInputField.nativeElement.focus();
                                 this.viewpoint.nativeElement.scrollTop = 0;
                             }, 50)
+                        }
+                        else if (dialogRef === 'new') {
+                            this.resetForm();
+                            if (this.#currentLot != -1) {
+                                this.formGroup.controls['lot'].setValue(this.#currentLot);
+                                setTimeout(() => {
+                                    this.lotField.setInputs(this.#currentLot);
+                                }, 200);
+                            }
+                            else {
+                                setTimeout(() => {
+                                    this.parentField.setInputs(0);
+                                }, 200);
+                            }
+                            if (this.#currentParent != -1) {
+                                this.formGroup.controls['parent'].setValue(this.#currentParent);
+                                this.formGroup.controls['ordinal'].setValidators(validOrdinal(this.formGroup.controls['parent'].value));
+                                this.formGroup.controls['ordinal'].updateValueAndValidity();
+                                setTimeout(() => {
+                                    this.parentField.setInputs(this.#currentParent);
+                                }, 200);
+                            }
+                            else {
+                                setTimeout(() => {
+                                    this.lotField.setInputs(0);
+                                }, 200);
+                            }
+                            if (this.#currentMediaType !== 'no type') {
+                                this.formGroup.controls['media_type'].setValue(this.#currentMediaType);
+                            }
+                            this.enteredBarcode = true;
+                            setTimeout(() => {
+                                this.formGroup.controls['barcode'].setValue(barcodeEntry);
+                                this.titleInputField.nativeElement.focus();
+                            }, 50);
                         }
                     });
                 }
@@ -311,6 +341,8 @@ export class MediaDataComponent implements OnInit {
         }
     }
     ionViewWillEnter() {
+        this.resetForm();
+        this.enteredBarcode = false;
         this.saving = false;
         this.#currentLot = -1;
         this.#currentParent = -1;
@@ -320,8 +352,8 @@ export class MediaDataComponent implements OnInit {
         }, 50);
     }
     ionViewWillLeave() {
-        this.resetForm();
-        this.enteredBarcode = false;
+        // this.resetForm();
+        // this.enteredBarcode = false;
         this.#currentNavigation = null;
     }
 

@@ -5,10 +5,10 @@
     @if (loading) {
         <mat-progress-bar mode="indeterminate"></mat-progress-bar>
     }
-    <div #viewpoint class="view-screen" [style.height.%]="loading ? 99 : 100" [style.padding-top.em]="loading ? 1.25 : 1.5"
+    <div #viewpoint [class]="getViewpointStyleClass()" [style.height.%]="loading ? 99 : 100" [style.padding-top.em]="loading ? 1.25 : 1.5"
          [style.overflow-y]="stopScroll ? 'hidden' : 'auto'" (scroll)="viewScroll($event)">
         @for (lot of lots; track lot.id) {
-            <mat-card class="lot" appearance="outlined" (click)="viewLotDetails(lot)" tabindex="0">
+            <mat-card [class]="getCardStyleCard()" appearance="outlined" (click)="viewLotDetails(lot)" tabindex="0">
                 <div class="card">
                     <mat-card-header>
                         <div class="lot-avatar" mat-card-avatar>

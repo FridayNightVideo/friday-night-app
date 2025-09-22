@@ -86,10 +86,14 @@ mat-form-field {
     mat-card {
         padding-left: 10px;
         padding-right: 10px;
-        min-width: 20em;
+        //min-width: 20em;
+        min-width: 16.5em;
+        width: 98%;
     }
     mat-form-field {
-        min-width: 15em;
+        //min-width: 15em;
+        min-width: 13.7em;
+        width: 75vw;
     }
     .button-container {
         justify-content: space-between;
@@ -99,15 +103,15 @@ mat-form-field {
     }
 }
 @media (max-width: 376px) {
-    mat-card {
-        min-width: 16.5em;
-    }
-    mat-form-field {
-        min-width: 13.7em;
-    }
-    .description-wrapper {
-        width: 94%;
-    }
+    //mat-card {
+    //    min-width: 16.5em;
+    //}
+    //mat-form-field {
+    //    min-width: 13.7em;
+    //}
+    //.description-wrapper {
+    //    width: 94%;
+    //}
     .button-container {
         justify-content: space-between;
     }

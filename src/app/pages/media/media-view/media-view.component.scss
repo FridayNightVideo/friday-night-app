@@ -1,6 +1,7 @@
 .view-screen {
     flex-direction: column;
     height: 100%;
+    width: 100%;
     display: flex;
     align-items: center;
     padding: 1.5em;
@@ -30,7 +31,8 @@ mat-card {
 mat-card-header {
     align-items: center;
     padding-top: 0.5em;
-    padding-right: 0.3em ;
+    padding-right: 0.3em;
+    width: 100%;
 }
 .collection-image {
     margin-bottom: 0.1em;
@@ -100,36 +102,44 @@ mat-card-title, mat-card-subtitle {
         min-width: 27em;
     }
     mat-card {
-        min-width: 35em;
+        width: 100%;
+        min-width: 19.9em;
+        //min-width: 35em;
     }
     mat-card-title, mat-card-subtitle {
-        min-width: 21em;
+        width: 100%;
+    }
+    mat-card-title {
+        min-width: 11.8em;
+    }
+    mat-card-subtitle {
+        min-width: 14.3em;
     }
 }
 @media (max-width: 615px) {
     .searchbar-field {
         min-width: 23em;
     }
-    mat-card {
-        min-width: 30em;
-    }
-    .media-info {
-        padding-left: 0;
-    }
-    mat-card-title, mat-card-subtitle {
-        min-width: 18em;
-    }
+    //mat-card {
+    //    min-width: 30em;
+    //}
+    //.media-info {
+    //    padding-left: 0;
+    //}
+    //mat-card-title, mat-card-subtitle {
+    //    min-width: 18em;
+    //}
 }
 @media (max-width: 535px) {
     .searchbar-field {
         min-width: 18.5em;
     }
-    mat-card {
-        min-width: 25em;
-    }
-    mat-card-title, mat-card-subtitle {
-        min-width: 14.5em;
-    }
+    //mat-card {
+    //    min-width: 25em;
+    //}
+    //mat-card-title, mat-card-subtitle {
+    //    min-width: 14.5em;
+    //}
 }
 @media (max-width: 456px) {
     .searchbar-field {
@@ -161,12 +171,12 @@ mat-card-title, mat-card-subtitle {
         width: 2.2em;
         height: 1.5em;
     }
-    mat-card-title {
-        min-width: 11.8em;
-    }
-    mat-card-subtitle {
-        min-width: 16em;
-    }
+    //mat-card-title {
+    //    min-width: 11.8em;
+    //}
+    //mat-card-subtitle {
+    //    min-width: 16em;
+    //}
 }
 @media (max-width: 375px) {
     .view-screen {

@@ -1,4 +1,4 @@
-import {Component, ElementRef, inject, ViewChild} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {MatButton} from '@angular/material/button';
 import {
     MAT_DIALOG_DATA,
@@ -8,9 +8,10 @@ import {
     MatDialogRef,
     MatDialogTitle
 } from '@angular/material/dialog';
-import {ObjectSelectComponent} from '@app/widgets/object-select/object-select.component';
-import {FormControl, Validators} from '@angular/forms';
-import {validObject} from '@app/helpers/validator.helper';
+import {MatCard, MatCardAvatar, MatCardHeader, MatCardSubtitle, MatCardTitle} from "@angular/material/card";
+import {MatIcon} from "@angular/material/icon";
+import {MediaView} from "@app/models/media-view.model";
+import {Media} from "@app/models/media.model";
 
 @Component({
     selector: 'app-dialog-select',
@@ -22,41 +23,26 @@ import {validObject} from '@app/helpers/validator.helper';
         MatDialogClose,
         MatDialogContent,
         MatDialogTitle,
-        ObjectSelectComponent
+        MatCard,
+        MatCardAvatar,
+        MatCardHeader,
+        MatCardSubtitle,
+        MatCardTitle,
+        MatIcon
     ]
 })
 export class DialogSelectComponent {
     #dialogRef = inject(MatDialogRef<DialogSelectComponent>);
     protected data = inject(MAT_DIALOG_DATA);
-    formControl: FormControl = new FormControl<any>('', [Validators.required, validObject()]);
-    @ViewChild('confirm_button') private confirmButton!: MatButton;
     constructor() {}
     cancel() {
         this.#dialogRef.close('cancel');
     }
-    confirm () {
-        this.#dialogRef.close(this.formControl.value);
+    addNew() {
+        this.#dialogRef.close('new');
     }
-    validate(): boolean {
-        return this.formControl.valid;
+    selectMedia(media: Media) {
+        this.#dialogRef.close(media);
     }
-    setInput(input: any) {
-        if (!input) {
-            this.formControl.setValue(-1);
-        } else if (typeof input === 'number') {
-            if (input == -1) {
-                this.formControl.setValue(-1);
-            }
-            else {
-                this.formControl.setValue(input);
-            }
-        } else {
-            this.formControl.setValue(input.id);
-            if (this.validate()) {
-                setTimeout(() => {
-                    this.confirmButton.focus();
-                }, 0);
-            }
-        }
-  }
+    protected readonly MediaView = MediaView;
 }

@@ -1,0 +1,130 @@
+#login-page {
+  width: 100%;
+  height: 100%;
+}
+.login-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.logo {
+  width: 50%;
+  max-width: 300px;
+}
+.login-card {
+  margin: auto;
+  padding: 2em 2em 1.5em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.2));
+  max-width: 90%;
+  min-height: 443px;
+}
+
+.sign-in-message {
+  margin: 1em;
+}
+
+.error-text {
+  color: red;
+}
+
+.input-wrapper {
+  width: 100%;
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+.login-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.75em;
+  .login-btn {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 26px 0
+  }
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  .navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    .nav-link {
+      color: #000;
+    }
+  }
+}
+
+.loading-spinner {
+  display: block;
+  margin: auto;
+}
+@media (max-width: 540px) {
+  .login-card {
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+  }
+}
+@media (min-width: 975px) {
+  .login-card {
+      width: 50%;
+  }
+}
+@media (min-width: 1850px) {
+  .login-card {
+    max-width: 950px;
+  }
+}
+@media (max-height: 700px) {
+  .logo {
+    height: 35vh;
+  }
+}
+@media (max-height: 600px) {
+  .login-card {
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+  }
+}
+@media (max-height: 540px) {
+  .login-btn-wrapper {
+    margin-top: 0.5em;
+  }
+}
+@media (max-height: 500px) {
+  .footer {
+    position: static;
+  }
+  .login-screen {
+    height: 94%;
+  }
+  .login-card {
+    margin-bottom: 0;
+    //margin-top: 1.25em;
+  }
+}
+@media (max-height: 490px) {
+  .login-card {
+    margin-top: 1.25em;
+  }
+  .login-screen {
+    height: 460px;
+  }
+  .logo {
+    height: 170px;
+  }
+}

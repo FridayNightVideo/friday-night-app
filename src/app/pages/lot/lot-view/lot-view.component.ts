@@ -37,6 +37,8 @@ export class LotViewComponent  implements OnInit {
     #newPage: boolean = false;
     #pageHeights: number[] = [];
     #lastPage: boolean = false;
+    #pageDifference: number = 30;
+    #nativeDevice: boolean = false;
     protected loading: boolean = true;
     #numberOfLotsWithFilter: number = 0;
     protected numberOfLots: number = 0;
@@ -48,16 +50,34 @@ export class LotViewComponent  implements OnInit {
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private lotService: LotService, protected router: Router, private platform: Platform) {}
     ngOnInit() {
-        this.#safariBrowser = this.platform.SAFARI || Capacitor.isNativePlatform();
+        this.#nativeDevice = Capacitor.isNativePlatform();
+        this.#safariBrowser = this.platform.SAFARI || this.#nativeDevice;
+        if (window.innerHeight < 1150 && this.#nativeDevice) {
+            this.#pageDifference = 15;
+        }
         this.#viewCreated = false;
         this.lotService.getLotCount('').subscribe(count => {
             this.#numberOfLotsWithFilter = count;
             this.numberOfLots = this.#numberOfLotsWithFilter;
         });
-        this.lotService.getLotsForView(this.#page, '').subscribe(lotEntries => {
+        this.lotService.getLotsForView(this.#page, '', this.#pageDifference).subscribe(lotEntries => {
             this.lots = lotEntries;
             this.loading = false;
         });
+    }
+    getViewpointStyleClass(): string {
+        let styleClass: string = "view-screen"
+        if (this.#nativeDevice) {
+            styleClass += " full-screen"
+        }
+        return styleClass;
+    }
+    getCardStyleCard() :string {
+        let styleClass: string = "lot"
+        if (this.#nativeDevice) {
+            styleClass += " full-screen-card"
+        }
+        return styleClass;
     }
     ionViewWillEnter() {
         this.#initialSearchbarEntry = true;
@@ -76,15 +96,15 @@ export class LotViewComponent  implements OnInit {
             this.#pageHeights = [];
         }
         this.toolbar.resetSearchbar();
-        this.toolbar.focusSearchbar();
     }
     ionViewDidEnter() {
+        this.toolbar.focusSearchbar();
         if (this.#viewCreated) {
             this.lotService.getLotCount('').subscribe(count => {
                 this.#numberOfLotsWithFilter = count;
                 this.numberOfLots = this.#numberOfLotsWithFilter;
             });
-            this.lotService.getLotsForView(this.#page, '').subscribe(lotEntries => {
+            this.lotService.getLotsForView(this.#page, '', this.#pageDifference).subscribe(lotEntries => {
                 this.lots = lotEntries;
                 this.loading = false;
             });
@@ -108,7 +128,7 @@ export class LotViewComponent  implements OnInit {
                 this.lotService.getLotCount(query).subscribe(count => {
                     this.#numberOfLotsWithFilter = count;
                 });
-                this.lotService.getLotsForView(this.#page, query).subscribe(lotEntries => {
+                this.lotService.getLotsForView(this.#page, query, this.#pageDifference).subscribe(lotEntries => {
                     this.lots = lotEntries;
                     setTimeout(() => {
                         this.viewpoint.nativeElement.scrollTop = 0;
@@ -141,7 +161,7 @@ export class LotViewComponent  implements OnInit {
                 this.#pageHeights.pop();
             }
             setTimeout(() => {
-                this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue(), this.#pageDifference).subscribe(entries => {
                     if (this.#safariBrowser) {
                         if (this.#page % 2 === 0) {
                             this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-2]-50;
@@ -162,12 +182,12 @@ export class LotViewComponent  implements OnInit {
             }, 100);
         }
         const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
-        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfLotsWithFilter && !this.#lastPage) {
+        if (limit < 1 && !this.#newPage && !this.loading && this.#page*this.#pageDifference < this.#numberOfLotsWithFilter && !this.#lastPage) {
             this.viewpoint.nativeElement.scrollTop = event.target.scrollHeight;
             this.stopScroll = true;
             this.loading = true;
             this.#newPage = true;
-            if (((this.#page+1)*15 <= this.#numberOfLotsWithFilter) || (this.#page === 1)) {
+            if (((this.#page+1)*this.#pageDifference <= this.#numberOfLotsWithFilter) || (this.#page === 1)) {
                 this.#page++;
                 if (this.#safariBrowser) {
                     if (this.#pageHeights.length == 0) {
@@ -178,7 +198,7 @@ export class LotViewComponent  implements OnInit {
                     }
                 }
                 setTimeout(() => {
-                    this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                    this.lotService.getLotsForView(this.#page, this.toolbar.getSearchbarValue(), this.#pageDifference).subscribe(entries => {
                         if (this.#page > 2 && this.#safariBrowser) {
                             if (this.#page % 2 === 0) {
                                 this.viewpoint.nativeElement.scrollTop = event.target.scrollTop - this.#pageHeights[this.#page-3];
@@ -196,7 +216,7 @@ export class LotViewComponent  implements OnInit {
             }
             else {
                 setTimeout(() => {
-                    this.lotService.getLastLotViewPage(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                    this.lotService.getLastLotViewPage(this.#page, this.toolbar.getSearchbarValue(), this.#pageDifference).subscribe(entries => {
                         this.lots = entries;
                         this.#lastPage = true;
                         this.#newPage = false;

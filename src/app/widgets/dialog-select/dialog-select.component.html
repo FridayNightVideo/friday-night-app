@@ -1,9 +1,30 @@
 <h2 mat-dialog-title>{{data.title}}</h2>
-<mat-dialog-content class="media-selection">
-    <app-object-select label="Select Media" objectType="media" displayField="title"
-                       [object]="data.content" (objectChange)="setInput($event)"></app-object-select>
+<mat-dialog-content>
+    <div>
+        @for (mediaItem of data.media_items; track mediaItem.id) {
+            <mat-card class="media" appearance="outlined" (click)="selectMedia(mediaItem)" tabindex="0">
+                <mat-card-header class="media-info">
+                    @if (mediaItem.media_type === 'Collection') {
+                        <div mat-card-avatar class="collection-image"><mat-icon class="collection-icon">video_library</mat-icon></div>
+                    } @else if (mediaItem.media_type === 'Case') {
+                        <div mat-card-avatar class="case-and-uhd-image">
+                            <span class="material-symbols-outlined">books_movies_and_music</span>
+                        </div>
+                    } @else if (mediaItem.media_type === 'UHD') {
+                        <div mat-card-avatar class="case-and-uhd-image"><mat-icon class="uhd-icon">4k</mat-icon></div>
+                    } @else {
+                        <div mat-card-avatar class="{{mediaItem.media_type.toLowerCase()}}"></div>
+                    }
+                    <mat-card-title>
+                        {{mediaItem.title}}
+                    </mat-card-title>
+                    <mat-card-subtitle>{{MediaView.addBrackets(MediaView.displayQuantity(mediaItem.quantity))}}</mat-card-subtitle>
+                </mat-card-header>
+            </mat-card>
+        }
+    </div>
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button #confirm_button mat-button mat-dialog-close [disabled]="!validate()" (click)="confirm()">{{data.positive_action}}</button>
     <button mat-button mat-dialog-close (click)="cancel()">{{data.negative_action}}</button>
+    <button mat-button mat-dialog-close (click)="addNew()" cdkFocusInitial>{{data.positive_action}}</button>
 </mat-dialog-actions>

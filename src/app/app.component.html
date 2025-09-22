@@ -1,12 +1,3 @@
 <ion-app>
-    @if (router.url === '/login') {
-        <ion-header [translucent]="true">
-            <app-navbar></app-navbar>
-        </ion-header>
-        <ion-content>
-            <ion-router-outlet></ion-router-outlet>
-        </ion-content>
-    } @else {
-        <ion-router-outlet></ion-router-outlet>
-    }
+    <ion-router-outlet></ion-router-outlet>
 </ion-app>

@@ -19,7 +19,6 @@ import {DialogComponent} from '@app/widgets/dialog/dialog.component';
 import {DialogService} from '@devfu/common';
 import {FloatLabel} from 'primeng/floatlabel';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import {Keyboard} from "@capacitor/keyboard";
 import {Capacitor} from "@capacitor/core";
 @Component({
     selector: 'app-lot-data',
@@ -49,10 +48,10 @@ export class LotDataComponent implements OnInit {
     #currentNavigation: Navigation | null = null;
     protected readonly minDate: Date = new Date(1500, 0, 1);
     protected readonly maxDate: Date = new Date(this.#currentDate.getFullYear()+1, this.#currentDate.getMonth(), this.#currentDate.getDate());
-    protected datepickerStyle = {};
-    protected datepickerPanelStyle = {};
+    protected datepickerStyle: {[p: string]: string} = {};
+    protected datepickerPanelStyle: {[p: string]: string} = {};
     #error: any;
-    protected iosDevice: boolean = false;
+    protected nativeDevice: boolean = false;
     protected saving: boolean = false;
     protected fieldErrors: { [field: string]: string } = {};
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
@@ -62,7 +61,7 @@ export class LotDataComponent implements OnInit {
     constructor(private lotService: LotService, protected router: Router, private dialogService: DialogService,
                 private snackBar:MatSnackBar) {}
     ngOnInit() {
-        this.iosDevice = Capacitor.isNativePlatform();
+        this.nativeDevice = Capacitor.isNativePlatform();
         this.initFormGroup();
         this.#currentNavigation = this.router.getCurrentNavigation();
         if (this.#currentNavigation != null) {
@@ -74,7 +73,6 @@ export class LotDataComponent implements OnInit {
       this.setDatepickerStyle();
     }
     setDatepickerStyle() {
-      console.log(window.innerWidth);
         if (window.innerWidth > 536) {
             this.datepickerStyle = {
                 'min-width': '25em',
@@ -89,36 +87,51 @@ export class LotDataComponent implements OnInit {
                 'min-width': '25em',
                 'scale': '0.8',
             };
-        } else if (window.innerWidth > 376) {
+        } else {
             this.datepickerStyle = {
-                'min-width': '17em',
+                'min-width': '13.7em',
+                'width': '75vw',
                 'height': '3.5em',
                 'font-size': '1em',
                 'padding-left': '0.95em',
                 'background-color': 'rgba(255, 255, 255, 0)',
                 'border-color': 'rgb(120, 120, 120)'
             };
-            this.datepickerPanelStyle = {
-                'min-width': '10em',
-                'scale': '0.6'
-            }
-        } else {
-            this.datepickerStyle = {
-                'min-width': '15em',
-                'height': '3.5em',
-                'font-size': '1em',
-                'padding-left': '0.95em',
-                'background-color': 'rgba(255, 255, 255, 0)',
-                'border-color': 'rgb(120, 120, 120)'
+            if (this.nativeDevice) {
+                this.datepickerStyle['width'] = '88vw';
             }
             this.datepickerPanelStyle = {
                 'min-width': '10em',
                 'scale': '0.6'
             }
         }
-        if (!this.iosDevice) {
+        if (!this.nativeDevice && this.date_picker.overlayVisible) {
             this.date_picker.hideOverlay();
         }
+    }
+    getViewpointStyleClass(): string {
+        let styleClass: string = "view-screen"
+        if (this.nativeDevice) {
+            styleClass += " full-screen"
+        }
+        return styleClass;
+    }
+    getCardStyleCard() :string {
+        let styleClass: string = ""
+        if (this.nativeDevice) {
+            styleClass += " full-screen-card"
+        }
+        return styleClass;
+    }
+    getFieldStyleClass(additionalClass?: string): string {
+        let styleClass: string = additionalClass ? additionalClass : ""
+        if (this.nativeDevice) {
+            styleClass += " full-screen-field"
+        }
+        return styleClass;
+    }
+    getButtonStyleClass(additionalClass: string, optionalClasses?: string): string {
+        return this.nativeDevice ? additionalClass : additionalClass + " " + optionalClasses;
     }
     initFormGroup() {
         let defaultLot = new Lot();

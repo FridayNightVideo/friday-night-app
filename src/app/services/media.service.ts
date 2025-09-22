@@ -31,6 +31,13 @@ export class MediaService extends CoreService {
     getMedia(mediaID: number): Observable<Media> {
         return this.cache.return(mediaID, this.http.get<Media>(this.endpoint(mediaID), this.options));
     }
+    getMediaIDFromAssetTag(assetTag: string): Observable<number> {
+        return this.http.get<number>(this.buildEndpoint('media', 'qrscan'), {
+            params: {
+                assetTag: assetTag
+            }
+        });
+    }
     getMediaDetails(mediaID: number): Observable<MediaView> {
         this.cacheView.invalidate(mediaID);
         return this.cacheView.return(mediaID, this.http.get<MediaView>(this.buildEndpoint('media', 'details', mediaID), this.options));
@@ -39,21 +46,23 @@ export class MediaService extends CoreService {
         this.cache.invalidate(media.id);
         return this.http.put<Media>(this.endpoint(media.id), JSON.stringify(media), this.options);
     }
-    getMediaForView(page: number, filter: string): Observable<MediaView[]> {
+    getMediaForView(page: number, filter: string, pageDifference: number): Observable<MediaView[]> {
         this.cacheView.invalidateCollection();
         return this.cacheView.returnAll(this.http.get<MediaView[]>(this.buildEndpoint('media', 'view'), {
             params: {
                 page: page,
-                q: filter
+                q: filter,
+                pageDifference: pageDifference
             }
         }));
     }
-    getLastMediaViewPage(page: number, filter: string): Observable<MediaView[]> {
+    getLastMediaViewPage(page: number, filter: string, pageDifference: number): Observable<MediaView[]> {
         this.cacheView.invalidateCollection();
         return this.cacheView.returnAll(this.http.get<MediaView[]>(this.buildEndpoint('media', 'view', 'last'), {
             params: {
                 page: page,
-                q: filter
+                q: filter,
+                pageDifference: pageDifference
             }
         }));
     }

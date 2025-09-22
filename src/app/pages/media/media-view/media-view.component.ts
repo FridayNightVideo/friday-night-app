@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
 import {IonContent, IonHeader} from '@ionic/angular/standalone';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {MediaService} from '@app/services/media.service';
@@ -37,6 +37,8 @@ export class MediaViewComponent  implements OnInit {
     #newPage: boolean = false;
     #pageHeights: number[] = [];
     #lastPage: boolean = false;
+    #pageDifference: number = 30;
+    #nativeDevice: boolean = false;
     protected loading: boolean = true;
     #numberOfMediaWithFilter: number = 0;
     protected numberOfMedia: number = 0;
@@ -50,16 +52,25 @@ export class MediaViewComponent  implements OnInit {
     constructor(private mediaService: MediaService, protected router: Router, private platform: Platform) {}
 
     ngOnInit() {
-        this.#safariBrowser = this.platform.SAFARI || Capacitor.isNativePlatform();
+        this.#nativeDevice = Capacitor.isNativePlatform();
+        this.#safariBrowser = this.platform.SAFARI || this.#nativeDevice;
+        if (window.innerHeight < 1150 && this.#nativeDevice) {
+            this.#pageDifference = 15;
+        }
         this.#viewCreated = false;
         this.mediaService.getMediaCount('').subscribe(count => {
             this.#numberOfMediaWithFilter = count;
             this.numberOfMedia = this.#numberOfMediaWithFilter;
         });
-        this.mediaService.getMediaForView(this.#page, '').subscribe(mediaEntries => {
+        this.mediaService.getMediaForView(this.#page, '', this.#pageDifference).subscribe(mediaEntries => {
             this.media = mediaEntries;
             this.loading = false;
         });
+    }
+    processMediaQRCodeScan(assetTag: string) {
+        this.mediaService.getMediaIDFromAssetTag(assetTag).subscribe(mediaID => {
+            this.router.navigateByUrl(`/media/${mediaID}`).then();
+        })
     }
     searchbarValueChanges(search: string) {
         if (this.numberOfMedia != 0 && !this.#initialSearchbarEntry) {
@@ -73,7 +84,7 @@ export class MediaViewComponent  implements OnInit {
                 this.mediaService.getMediaCount(query).subscribe(count => {
                     this.#numberOfMediaWithFilter = count;
                 });
-                this.mediaService.getMediaForView(this.#page, query).subscribe(mediaEntries => {
+                this.mediaService.getMediaForView(this.#page, query, this.#pageDifference).subscribe(mediaEntries => {
                     this.media = mediaEntries;
                     setTimeout(() => {
                         this.viewpoint.nativeElement.scrollTop = 0;
@@ -105,7 +116,7 @@ export class MediaViewComponent  implements OnInit {
                 this.#pageHeights.pop();
             }
             setTimeout(() => {
-                this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue(), this.#pageDifference).subscribe(entries => {
                     if (this.#safariBrowser) {
                         if (this.#page % 2 === 0) {
                             this.viewpoint.nativeElement.scrollTop = this.#pageHeights[this.#page-2]-50;
@@ -126,12 +137,12 @@ export class MediaViewComponent  implements OnInit {
             }, 100);
         }
         const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
-        if (limit < 1 && !this.#newPage && !this.loading && this.#page*15 < this.#numberOfMediaWithFilter && !this.#lastPage) {
+        if (limit < 1 && !this.#newPage && !this.loading && this.#page*this.#pageDifference < this.#numberOfMediaWithFilter && !this.#lastPage) {
             this.viewpoint.nativeElement.scrollTop = event.target.scrollHeight;
             this.stopScroll = true;
             this.loading = true;
             this.#newPage = true;
-            if (((this.#page+1)*15 <= this.#numberOfMediaWithFilter) || (this.#page === 1)) {
+            if (((this.#page+1)*this.#pageDifference <= this.#numberOfMediaWithFilter) || (this.#page === 1)) {
                 this.#page++;
                 if (this.#safariBrowser) {
                     if (this.#pageHeights.length === 0) {
@@ -142,7 +153,7 @@ export class MediaViewComponent  implements OnInit {
                     }
                 }
                 setTimeout(() => {
-                    this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                    this.mediaService.getMediaForView(this.#page, this.toolbar.getSearchbarValue(), this.#pageDifference).subscribe(entries => {
                         if (this.#page > 2 && this.#safariBrowser) {
                             if (this.#page % 2 === 0) {
                                 this.viewpoint.nativeElement.scrollTop = event.target.scrollTop - this.#pageHeights[this.#page-3];
@@ -160,7 +171,7 @@ export class MediaViewComponent  implements OnInit {
             }
             else {
                 setTimeout(() => {
-                    this.mediaService.getLastMediaViewPage(this.#page, this.toolbar.getSearchbarValue()).subscribe(entries => {
+                    this.mediaService.getLastMediaViewPage(this.#page, this.toolbar.getSearchbarValue(), this.#pageDifference).subscribe(entries => {
                         this.media = entries;
                         this.#lastPage = true;
                         this.#newPage = false;
@@ -188,15 +199,15 @@ export class MediaViewComponent  implements OnInit {
             this.#pageHeights = [];
         }
         this.toolbar.resetSearchbar();
-        this.toolbar.focusSearchbar();
     }
     ionViewDidEnter() {
+        this.toolbar.focusSearchbar();
         if (this.#viewCreated) {
             this.mediaService.getMediaCount('').subscribe(count => {
                 this.#numberOfMediaWithFilter = count;
                 this.numberOfMedia = this.#numberOfMediaWithFilter;
             });
-            this.mediaService.getMediaForView(this.#page, '').subscribe(mediaEntries => {
+            this.mediaService.getMediaForView(this.#page, '', this.#pageDifference).subscribe(mediaEntries => {
                 this.media = mediaEntries;
                 this.loading = false;
             });

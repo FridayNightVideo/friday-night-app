@@ -21,21 +21,23 @@ export class LotService extends CoreService {
         this.cache.invalidateCollection();
         return this.cache.returnAll(this.http.get<Lot[]>(this.endpoint(), this.options));
     }
-    getLotsForView(page: number, filter: string): Observable<Lot[]> {
+    getLotsForView(page: number, filter: string, pageDifference: number): Observable<Lot[]> {
         this.cache.invalidateCollection();
         return this.cache.returnAll(this.http.get<Lot[]>(this.buildEndpoint('lot', 'view'), {
             params: {
                 page: page,
-                q: filter
+                q: filter,
+                pageDifference: pageDifference
             }
         }));
     }
-    getLastLotViewPage(page: number, filter: string): Observable<Lot[]> {
+    getLastLotViewPage(page: number, filter: string, pageDifference: number): Observable<Lot[]> {
         this.cache.invalidateCollection();
         return this.cache.returnAll(this.http.get<Lot[]>(this.buildEndpoint('lot', 'view', 'last'), {
             params: {
                 page: page,
-                q: filter
+                q: filter,
+                pageDifference: pageDifference
             }
         }));
     }

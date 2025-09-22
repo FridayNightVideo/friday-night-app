@@ -103,22 +103,10 @@ export class LotEditComponent  implements OnInit {
                 'min-width': '25em',
                 'scale': '0.8',
             };
-        } else if (window.innerWidth > 376) {
-            this.datepickerStyle = {
-                'min-width': '15em',
-                'height': '3.5em',
-                'font-size': '1em',
-                'padding-left': '0.95em',
-                'background-color': 'rgba(255, 255, 255, 0)',
-                'border-color': 'rgb(120, 120, 120)'
-            }
-            this.datepickerPanelStyle = {
-                'min-width': '10em',
-                'scale': '0.6',
-            };
         } else {
             this.datepickerStyle = {
-                'min-width': '13em',
+                'min-width': '13.7em',
+                'width': '75vw',
                 'height': '3.5em',
                 'font-size': '1em',
                 'padding-left': '0.95em',
@@ -130,7 +118,7 @@ export class LotEditComponent  implements OnInit {
                 'scale': '0.6',
             };
         }
-        if (!this.iosDevice) {
+        if (!this.iosDevice && this.datePicker.overlayVisible) {
             this.datePicker.hideOverlay();
         }
     }

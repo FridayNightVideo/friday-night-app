@@ -221,7 +221,7 @@
         margin-bottom: 1.6em;
     }
     .search-toolbar-media-view-with-barcode-scanner {
-        margin-right: 10.6em;
+        margin-right: 11.6em;
     }
 }
 @media (max-width: 867px) {
@@ -243,58 +243,79 @@
 }
 @media (max-width: 711px) {
     .search-toolbar-media-view {
-        margin-right: 11.4em;
+        justify-content: flex-start;
+        margin-left: 1.7em;
     }
     .search-toolbar-media-view-with-barcode-scanner {
-        margin-right: 4.4em;
+        //margin-right: 4.4em;
+        margin-right: 0;
+        justify-content: flex-start;
+        margin-left: 1.65em;
     }
 }
 @media (max-width: 700px) {
-    .search-toolbar {
-        margin-right: 5.4em;
-    }
+    //.search-toolbar {
+    //    justify-content: flex-start;
+    //    margin-left: 7em;
+    //    //margin-right: 5.4em;
+    //}
 }
 @media (max-width: 615px) {
-    .search-toolbar-media-view {
-        margin-right: 6.3em;
-    }
-    .search-toolbar-media-view-with-barcode-scanner {
-        margin-right: 0;
-        margin-left: 0.4em;
-    }
+    //.search-toolbar-media-view {
+    //    margin-right: 6.3em;
+    //}
+    //.search-toolbar-media-view-with-barcode-scanner {
+    //    margin-right: 0;
+    //    margin-left: 0.4em;
+    //}
 }
 @media (max-width: 535px) {
-    .search-toolbar-media-view {
-        margin-right: 5.3em;
-    }
-    .searchbar-field-media-view {
-        min-width: 17em;
-    }
+    //.search-toolbar-media-view {
+    //    margin-right: 5.3em;
+    //}
+    //.searchbar-field-media-view {
+    //    min-width: 17em;
+    //}
     .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 16em;
+        //min-width: 16em;
+        min-width: 10em;
+        width: 63vw;
     }
 }
-@media (max-width: 495px) {
+@media (max-width: 520px) {
     .search-toolbar {
-        margin-right: 2.9em;
+        justify-content: flex-start;
+        margin-right: 0;
+        margin-left: 1.7em;
     }
-    .searchbar-field {
-        width: 13.5em;
+}
+//@media (max-width: 495px) {
+//    .search-toolbar {
+//        margin-right: 2.9em;
+//    }
+//    .searchbar-field {
+//        width: 13.5em;
+//    }
+//}
+@media (max-width: 500px) {
+    .searchbar-field-media-view-with-barcode-scanner {
+        width: 58vw;
     }
 }
 @media (max-width: 455px) {
-    .search-toolbar-media-view {
-        margin-right: 1.35em;
-    }
-    .search-toolbar-media-view-with-barcode-scanner {
-        margin-left: 0;
-    }
+    //.search-toolbar-media-view {
+    //    margin-right: 1.35em;
+    //}
+    //.search-toolbar-media-view-with-barcode-scanner {
+    //    margin-left: 0;
+    //}
     .searchbar-field-media-view {
-        min-width: 16em;
+        //min-width: 13em;
+        min-width: 74vw;
     }
-    .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 15em;
-    }
+    //.searchbar-field-media-view-with-barcode-scanner {
+    //    min-width: 15em;
+    //}
 }
 @media (max-width: 421px) {
     .pages-toolbar {
@@ -309,9 +330,9 @@
     .scan-barcode-button {
         margin-right: 0.8em;
     }
-    .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 13em;
-    }
+    //.searchbar-field-media-view-with-barcode-scanner {
+    //    min-width: 13em;
+    //}
     .add-button-with-barcode-scanner {
         margin-left: 0.2em;
     }
@@ -330,8 +351,10 @@
         margin-right: 0.3em;
     }
 }
-@media (max-width: 387px) {
-
+@media (max-width: 385px) {
+    .searchbar-field-media-view-with-barcode-scanner {
+        width: 50vw;
+    }
 }
 @media (max-width: 379px) {
     .library-button {
@@ -355,32 +378,33 @@
 }
 @media (max-width: 375px) {
     .search-toolbar-media-view {
-        margin-right: 1em;
+        margin-left: 1.3em;
     }
-    .searchbar-field-media-view {
-        min-width: 13em;
-    }
-    .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 12em;
-    }
+    //.searchbar-field-media-view {
+    //    min-width: 13em;
+    //}
+    //.searchbar-field-media-view-with-barcode-scanner {
+    //    min-width: 12em;
+    //}
 }
 @media (max-width: 367px) {
-    .search-toolbar {
-        margin-left: auto;
-        margin-right: auto;
-    }
+    //.search-toolbar {
+    //    margin-left: auto;
+    //    margin-right: auto;
+    //}
     .searchbar-field {
-        width: 14em;
+        //width: 14em;
+        width: 70vw;
     }
 }
 @media (max-width: 350px) {
-    .searchbar-field-media-view-with-barcode-scanner {
-        min-width: 11.3em;
-    }
+    //.searchbar-field-media-view-with-barcode-scanner {
+    //    min-width: 11.3em;
+    //}
 }
-@media (max-width: 335px) {
-    .searchbar-field {
-        width: 13em;
-    }
-}
+//@media (max-width: 335px) {
+//    .searchbar-field {
+//        width: 13em;
+//    }
+//}
 

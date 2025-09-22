@@ -118,8 +118,21 @@ span {
     }
 }
 @media (max-width: 536px) {
+    .full-screen {
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 0;
+    }
     mat-card {
-        min-width: 25em;
+        //min-width: 25em;
+        min-width: 16.5em;
+        width: 98%;
+    }
+    .full-screen-card {
+        border-radius: 0 0 12px 12px;
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
     }
     .title-label {
         width: 15%;
@@ -144,6 +157,18 @@ span {
     }
     .acquisition-date-value {
         width: 57%;
+    }
+    .full-screen-title-label {
+        width: 2.8em;
+    }
+    .full-screen-description-label {
+        width: 5.9em;
+    }
+    .full-screen-cost-label {
+        width: 2.9em;
+    }
+    .full-screen-acquisition-date-label {
+        width: 8.2em;
     }
 }
 @media (max-width: 456px) {

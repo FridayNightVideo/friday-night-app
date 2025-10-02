@@ -297,7 +297,7 @@ app-object-select {
     //.data-entry-card {
     //    height: 45.9em;
     //}
-    .data-entry-screen {
+    .no-full-data-entry-screen {
         padding-top: 1em;
     }
     mat-card-content {
@@ -310,6 +310,28 @@ app-object-select {
     }
     .right-button {
         width: 61%;
+    }
+}
+@media (max-width: 555px) {
+    .full-initial-view-screen {
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 0;
+    }
+    .full-screen-initial-card {
+        border-radius: 0 0 12px 12px;
+        width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .full-data-entry-screen {
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 0;
+    }
+    .full-screen-card {
+        border-radius: 0 0 12px 12px;
+        width: 100%;
     }
 }
 @media (max-width: 535px) {
@@ -351,10 +373,10 @@ app-object-select {
     }
 }
 @media (max-width: 471px) {
-    .data-entry-header {
-        padding-left: 0.7em;
-    }
-    mat-card-content {
+    //.data-entry-header {
+    //    padding-left: 0.7em;
+    //}
+    .data-card-content {
         padding-left: 0;
         padding-right: 0;
     }
@@ -395,7 +417,7 @@ app-object-select {
     .barcode-field {
         //min-width: 16em;
     }
-    .initial-view-screen {
+    .no-full-initial-view-screen {
         padding-left: 0.5em;
         padding-right: 0.5em;
     }
@@ -408,18 +430,18 @@ app-object-select {
     mat-form-field {
         min-width: 15.2em;
     }
-    .barcode-data-entry-field {
-        margin-left: 0.6em;
-    }
-    .left-input-field {
-        margin-left: 0.6em;
-    }
-    .left-input-field-with-working {
-        margin-left: 0.6em;
-    }
-    .right-input-field {
-        margin-left: 0.6em;
-    }
+    //.barcode-data-entry-field {
+    //    margin-left: 0.6em;
+    //}
+    //.left-input-field {
+    //    margin-left: 0.6em;
+    //}
+    //.left-input-field-with-working {
+    //    margin-left: 0.6em;
+    //}
+    //.right-input-field {
+    //    margin-left: 0.6em;
+    //}
     .form-buttons {
         //padding-top: 0.5em;
         margin-left: 0.5em;
@@ -445,7 +467,7 @@ app-object-select {
         width: 72.4%;
         margin-left: 1.2em;
     }
-    .data-entry-screen {
+    .no-full-data-entry-screen {
         padding-top: 1em;
     }
 }

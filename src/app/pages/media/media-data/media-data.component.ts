@@ -21,6 +21,7 @@ import {DialogSelectComponent} from '@app/widgets/dialog-select/dialog-select.co
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCheckbox} from '@angular/material/checkbox';
 import {CapacitorScan, CapacitorScanEnabled} from "@app/helpers/barcode.helper";
+import {Capacitor} from "@capacitor/core";
 
 @Component({
     selector: 'app-media-data',
@@ -54,6 +55,7 @@ export class MediaDataComponent implements OnInit {
     protected mediaTypes: string[] = ['UHD', 'BD', 'DVD', 'Collection', 'Case'];
     protected enteredBarcode: boolean = false;
     #error: any;
+    protected nativeDevice: boolean = false;
     protected fieldErrors: { [field: string]: string } = {};
     #currentLot: number = -1;
     #currentParent: number = -1;
@@ -69,6 +71,7 @@ export class MediaDataComponent implements OnInit {
     constructor(private snackBar:MatSnackBar, private mediaService: MediaService, private router: Router,
                 private dialogService: DialogService) {}
     ngOnInit() {
+        this.nativeDevice = Capacitor.isNativePlatform();
         CapacitorScanEnabled().then(result => {
             this.capacitorScanEnabled = result;
         });
@@ -77,6 +80,45 @@ export class MediaDataComponent implements OnInit {
         if (this.#currentNavigation != null) {
             this.formGroup.get('barcode')?.reset(this.#currentNavigation.extras.state?.['searchbarInput']);
         }
+    }
+    getViewpointStyleClass(type: string): string {
+        let styleClass: string = type + "-screen";
+        // if (this.nativeDevice) {
+            styleClass += "  full-" + type + "-screen";
+        // }
+        // else {
+        //     styleClass += "  no-full-" + type + "-screen";
+        // }
+        return styleClass;
+    }
+    getCardStyleClass(type: string) :string {
+        let styleClass: string = "";
+        if (type === 'data-entry') {
+            styleClass = type + "-card";
+        }
+        // if (this.nativeDevice) {
+            if (type === 'initial') {
+                styleClass = "full-screen-initial-card";
+            }
+            else if (type === 'data-entry') {
+                styleClass += " full-screen-card";
+            }
+        // }
+        return styleClass;
+    }
+    getCardHeaderStyleClass(): string {
+        let styleClass: string = "data-entry-header";
+        // if (!this.nativeDevice) {
+        //     styleClass = "data-entry-header";
+        // }
+        return styleClass;
+    }
+    getCardContentStyleClass(): string {
+        let styleClass: string = "";
+        // if (!this.nativeDevice) {
+        //     styleClass = "data-card-content";
+        // }
+        return styleClass;
     }
     initFormGroup() {
         let defaultMedia = new Media();
@@ -341,7 +383,6 @@ export class MediaDataComponent implements OnInit {
         }
     }
     ionViewWillEnter() {
-        this.resetForm();
         this.enteredBarcode = false;
         this.saving = false;
         this.#currentLot = -1;
@@ -356,7 +397,9 @@ export class MediaDataComponent implements OnInit {
         // this.enteredBarcode = false;
         this.#currentNavigation = null;
     }
-
+    ionViewDidLeave() {
+        this.resetForm();
+    }
     handleKeyUp(event: KeyboardEvent) {
         if (event.key === "Enter") {
             if (event.altKey && event.ctrlKey && !this.saving) {

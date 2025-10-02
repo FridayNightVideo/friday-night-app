@@ -52,6 +52,7 @@ export class ObjectSelectComponent implements OnInit {
     @Output() keyEntry = new EventEmitter<string>();
     @Input() label: string = 'Select';
     @Input() objectType: string = '';
+    @Input() currentObjectID: number = 0;
     @Input() displayFn!: Function;
     @Input() displayField!: string;
     @Input() error!: string;
@@ -77,7 +78,7 @@ export class ObjectSelectComponent implements OnInit {
             this.formControl.setValidators([Validators.required]);
         }
         else {
-            this.multiService.get(this.objectType).subscribe( objects => {
+            this.multiService.get(this.objectType, this.currentObjectID).subscribe( objects => {
                 this.selectObjects = objects;
                 this.shownObjects = this.selectObjects;
                 if (this.value) {
@@ -123,7 +124,7 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     refresh() {
-        this.multiService.get(this.objectType).subscribe(objects=> {
+        this.multiService.get(this.objectType, this.currentObjectID).subscribe(objects=> {
             this.selectObjects = objects;
             this.shownObjects = this.selectObjects;
         });

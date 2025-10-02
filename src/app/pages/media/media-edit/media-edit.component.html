@@ -2,15 +2,15 @@
     <app-navbar currentPage="media"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-    <div #viewpoint class="view-screen">
-        <mat-card class="view-and-edit-card">
+    <div #viewpoint [class]="getViewpointStyleClass()">
+        <mat-card [class]="getCardStyleClass()">
             <div class="view-and-edit-card-content">
                 <mat-card-header>
                     <h2>{{media.title}}</h2>
                 </mat-card-header>
                 <mat-card-content>
                     <div class="form" [formGroup]="formGroup">
-                        <mat-form-field class="barcode-input-field" appearance="outline">
+                        <mat-form-field [class]="getFieldStyleClass('', 'barcode', false)" appearance="outline">
                             <mat-label>Barcode</mat-label>
                             <input #barcode matInput placeholder="Barcode of media..." formControlName="barcode"
                                    (keyup)="handleKeyUp($event)">
@@ -24,7 +24,7 @@
                             }
                         </mat-form-field>
                         <div class="row">
-                            <mat-form-field class="left-input-field" appearance="outline">
+                            <mat-form-field [class]="getFieldStyleClass('', 'left', false)" appearance="outline">
                                 <mat-label>Title</mat-label>
                                 <input matInput placeholder="Name of media..." formControlName="title"
                                        (keyup)="handleKeyUp($event)">
@@ -37,17 +37,17 @@
                                     <mat-error>{{ fieldErrors['title'] }}</mat-error>
                                 }
                             </mat-form-field>
-                            <app-object-select class="right-input-field" #parent label="Select Parent"
+                            <app-object-select [class]="getFieldStyleClass('', 'right', false)" #parent label="Select Parent"
                                                objectType="media" displayField="title" usage="update" [(value)]="media.parent"
-                                               (objectChange)="setObjectSelectFormControlValue($event, 'media')"
+                                               [currentObjectID]="media.id" (objectChange)="setObjectSelectFormControlValue($event, 'media')"
                                                (keyEntry)="handleKeyEntry($event)"></app-object-select>
                         </div>
                         <div class="row">
-                            <app-object-select class="left-input-field" #lot label="Select Lot"
+                            <app-object-select [class]="getFieldStyleClass('', 'left', false)" #lot label="Select Lot"
                                                objectType="lot" displayField="title" usage="update" [(value)]="media.lot"
                                                (objectChange)="setObjectSelectFormControlValue($event, 'lot')"
                                                (keyEntry)="handleKeyEntry($event)"></app-object-select>
-                            <mat-form-field class="right-input-field" appearance="outline">
+                            <mat-form-field [class]="getFieldStyleClass('', 'right', false)" appearance="outline">
                                 <mat-label>Media Type</mat-label>
                                 <mat-select placeholder="Select Type..." formControlName="media_type"
                                             (keyup)="handleKeyUp($event)">
@@ -61,7 +61,7 @@
                             </mat-form-field>
                         </div>
                         <div class="row">
-                            <mat-form-field class="left-input-field" appearance="outline">
+                            <mat-form-field [class]="getFieldStyleClass('', 'left', false)" appearance="outline">
                                 <mat-label>Ordinal</mat-label>
                                 <input matInput type="number" min="1" placeholder="Series Number Of Media..."
                                        formControlName="ordinal" (keydown)="handleKeyDown($event)"
@@ -70,7 +70,7 @@
                                     <mat-error>{{ fieldErrors['ordinal'] }}</mat-error>
                                 }
                             </mat-form-field>
-                            <mat-form-field class="right-input-field" appearance="outline">
+                            <mat-form-field [class]="getFieldStyleClass('', 'right', false)" appearance="outline">
                                 <mat-label>Quantity</mat-label>
                                 <input matInput type="number" min="1" placeholder="Number of discs..."
                                        formControlName="quantity" (keyup)="handleKeyUp($event)">
@@ -80,7 +80,7 @@
                             </mat-form-field>
                         </div>
                         <div class="row-with-working">
-                            <mat-form-field class="left-input-field-with-working" appearance="outline">
+                            <mat-form-field [class]="getFieldStyleClass('', 'left', true)" appearance="outline">
                                 <mat-label>Media Condition</mat-label>
                                 <input matInput placeholder="Condition of media..." formControlName="media_condition"
                                        (keyup)="handleKeyUp($event)">
@@ -94,7 +94,7 @@
                                     <mat-error>{{ fieldErrors['media_condition'] }}</mat-error>
                                 }
                             </mat-form-field>
-                            <div class="working-field">
+                            <div [class]="getFieldStyleClass('', 'working', true)">
                                 <mat-checkbox [formControlName]="'is_working'" (keyup)="handleKeyUp($event)">
                                     Is Working
                                 </mat-checkbox>

@@ -48,6 +48,7 @@ mat-card-header {
 .case-and-uhd-image {
     margin-bottom: 0.5em;
     margin-left: 0.3em;
+    margin-right: 0.7em;
     width: 4em;
 }
 .material-symbols-outlined {
@@ -98,6 +99,15 @@ mat-card-title, mat-card-subtitle {
     padding-bottom: 0.85em;
 }
 @media (max-width: 711px) {
+    .full-screen {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .full-screen-card {
+        border-radius: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
     .searchbar-field {
         min-width: 27em;
     }
@@ -106,8 +116,11 @@ mat-card-title, mat-card-subtitle {
         min-width: 19.9em;
         //min-width: 35em;
     }
-    mat-card-title, mat-card-subtitle {
-        width: 100%;
+    .headings {
+        width: 70vw;
+    }
+    .full-screen-headings {
+        width: 76vw;
     }
     mat-card-title {
         min-width: 11.8em;
@@ -129,6 +142,11 @@ mat-card-title, mat-card-subtitle {
     //mat-card-title, mat-card-subtitle {
     //    min-width: 18em;
     //}
+}
+@media (max-width: 550px) {
+    mat-card-title, mat-card-subtitle {
+        width: 70vw;
+    }
 }
 @media (max-width: 535px) {
     .searchbar-field {
@@ -179,7 +197,7 @@ mat-card-title, mat-card-subtitle {
     //}
 }
 @media (max-width: 375px) {
-    .view-screen {
+    .non-full-screen {
         padding-left: 1em;
         padding-right: 1em;
     }

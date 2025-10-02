@@ -1,4 +1,4 @@
-import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {IonContent, IonHeader} from '@ionic/angular/standalone';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {MediaService} from '@app/services/media.service';
@@ -66,6 +66,39 @@ export class MediaViewComponent  implements OnInit {
             this.media = mediaEntries;
             this.loading = false;
         });
+    }
+    getViewpointStyleClass(): string {
+        let styleClass: string = "view-screen";
+        // if (this.#nativeDevice) {
+            styleClass += " full-screen";
+        // }
+        // else {
+        //     styleClass += " non-full-screen";
+        // }
+        return styleClass;
+    }
+    getCardStyleCard(errorCard: boolean) :string {
+        let styleClass: string;
+        if (!errorCard) {
+            styleClass = "media";
+        }
+        else {
+            styleClass = "error-card";
+        }
+        // if (this.#nativeDevice) {
+            styleClass += " full-screen-card";
+        // }
+        return styleClass;
+    }
+    getTitleAndSubtitleStyleClass(): string {
+        let styleClass: string = "";
+        // if (this.#nativeDevice) {
+            styleClass = "full-screen-headings";
+        // }
+        // else {
+        //     styleClass = "headings";
+        // }
+        return styleClass;
     }
     processMediaQRCodeScan(assetTag: string) {
         this.mediaService.getMediaIDFromAssetTag(assetTag).subscribe(mediaID => {

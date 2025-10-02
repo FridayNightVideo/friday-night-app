@@ -56,8 +56,8 @@ export class LotEditComponent  implements OnInit {
     #currentDate: Date = new Date();
     protected readonly minDate: Date = new Date(1500, 0, 1);
     protected readonly maxDate: Date = new Date(this.#currentDate.getFullYear()+1, this.#currentDate.getMonth(), this.#currentDate.getDate());
-    protected datepickerStyle = {};
-    protected datepickerPanelStyle = {};
+    protected datepickerStyle: {[p: string]: string} = {};
+    protected datepickerPanelStyle: {[p: string]: string} = {};
     protected iosDevice: boolean = false;
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
     @ViewChild(DatePicker) private datePicker!: DatePicker;
@@ -113,6 +113,9 @@ export class LotEditComponent  implements OnInit {
                 'background-color': 'rgba(255, 255, 255, 0)',
                 'border-color': 'rgb(120, 120, 120)'
             }
+            // if (this.iosDevice) {
+                this.datepickerStyle['width'] = '88vw';
+            // }
             this.datepickerPanelStyle = {
                 'min-width': '10em',
                 'scale': '0.6',
@@ -121,6 +124,31 @@ export class LotEditComponent  implements OnInit {
         if (!this.iosDevice && this.datePicker.overlayVisible) {
             this.datePicker.hideOverlay();
         }
+    }
+    getViewpointStyleClass(): string {
+        let styleClass: string = "view-screen";
+        // if (this.iosDevice) {
+            styleClass += " full-screen";
+        // }
+        return styleClass;
+    }
+    getCardStyleCard() :string {
+        let styleClass: string = "";
+        // if (this.iosDevice) {
+            styleClass += " full-screen-card";
+        // }
+        return styleClass;
+    }
+    getFieldStyleClass(additionalClass?: string): string {
+        let styleClass: string = additionalClass ? additionalClass : "";
+        // if (this.iosDevice) {
+            styleClass += " full-screen-field";
+        // }
+        return styleClass;
+    }
+    getButtonStyleClass(additionalClass: string): string {
+        // return this.iosDevice ? "full-screen-button " + additionalClass : "button " + additionalClass;
+        return "full-screen-button " + additionalClass;
     }
     initFormGroup() {
         let defaultLot = new Lot();

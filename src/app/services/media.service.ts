@@ -73,9 +73,13 @@ export class MediaService extends CoreService {
             }
         });
     }
-    getAllParents(): Observable<Media[]> {
+    getAllParents(currentMediaID: number): Observable<Media[]> {
         this.cache.invalidateCollection();
-        return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(), this.options));
+        return this.cache.returnAll(this.http.get<Media[]>(this.endpoint(), {
+            params: {
+                currentMediaID: currentMediaID
+            }
+        }));
     }
     deleteMedia(mediaID: number): Observable<any> {
         this.cache.invalidate(mediaID);

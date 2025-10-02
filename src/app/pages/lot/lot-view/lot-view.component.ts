@@ -66,17 +66,23 @@ export class LotViewComponent  implements OnInit {
         });
     }
     getViewpointStyleClass(): string {
-        let styleClass: string = "view-screen"
-        if (this.#nativeDevice) {
-            styleClass += " full-screen"
-        }
+        let styleClass: string = "view-screen";
+        // if (this.#nativeDevice) {
+            styleClass += " full-screen";
+        // }
         return styleClass;
     }
-    getCardStyleCard() :string {
-        let styleClass: string = "lot"
-        if (this.#nativeDevice) {
-            styleClass += " full-screen-card"
+    getCardStyleCard(errorCard: boolean) :string {
+        let styleClass: string;
+        if (!errorCard) {
+            styleClass = "lot";
         }
+        else {
+            styleClass = "error-card";
+        }
+        // if (this.#nativeDevice) {
+            styleClass += " full-screen-card";
+        // }
         return styleClass;
     }
     ionViewWillEnter() {

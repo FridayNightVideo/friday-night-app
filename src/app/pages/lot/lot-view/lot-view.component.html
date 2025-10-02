@@ -8,7 +8,7 @@
     <div #viewpoint [class]="getViewpointStyleClass()" [style.height.%]="loading ? 99 : 100" [style.padding-top.em]="loading ? 1.25 : 1.5"
          [style.overflow-y]="stopScroll ? 'hidden' : 'auto'" (scroll)="viewScroll($event)">
         @for (lot of lots; track lot.id) {
-            <mat-card [class]="getCardStyleCard()" appearance="outlined" (click)="viewLotDetails(lot)" tabindex="0">
+            <mat-card [class]="getCardStyleCard(false)" appearance="outlined" (click)="viewLotDetails(lot)" tabindex="0">
                 <div class="card">
                     <mat-card-header>
                         <div class="lot-avatar" mat-card-avatar>
@@ -28,7 +28,7 @@
             </mat-card>
         }
         @if (lots.length === 0 && numberOfLots !== 0 && !loading) {
-            <mat-card class="error-card" appearance="outlined">
+            <mat-card [class]="getCardStyleCard(true)" appearance="outlined">
                 <mat-card-header>
                     <mat-card-title>No Lot Found</mat-card-title>
                     <mat-card-subtitle>Try another search or click 'Add'</mat-card-subtitle>
@@ -36,7 +36,7 @@
             </mat-card>
         }
         @if (numberOfLots === 0 && !loading) {
-            <mat-card class="error-card" appearance="outlined">
+            <mat-card [class]="getCardStyleCard(true)" appearance="outlined">
                 <mat-card-header>
                     <mat-card-title>No Lots Defined</mat-card-title>
                     <mat-card-subtitle>Click 'Add' to create one</mat-card-subtitle>

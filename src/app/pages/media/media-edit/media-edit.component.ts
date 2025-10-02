@@ -19,6 +19,7 @@ import {DialogComponent} from '@app/widgets/dialog/dialog.component';
 import {validObject, validOrdinal} from '@app/helpers/validator.helper';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatCheckbox} from '@angular/material/checkbox';
+import {Capacitor} from "@capacitor/core";
 
 @Component({
     selector: 'app-media-edit',
@@ -51,6 +52,7 @@ export class MediaEditComponent  implements OnInit {
     protected formGroup!: FormGroup;
     protected media_types: string[] = ['UHD', 'BD', 'DVD', 'Collection', 'Case'];
     #error: any;
+    protected nativeDevice: boolean = false;
     protected fieldErrors: { [field: string]: string } = {};
     @ViewChild('barcode') private barcodeInputField!: ElementRef<HTMLInputElement>;
     @ViewChild('parent') private parentField!: ObjectSelectComponent;
@@ -61,12 +63,16 @@ export class MediaEditComponent  implements OnInit {
                 private dialogService: DialogService, private snackBar:MatSnackBar) {}
 
     ngOnInit() {
+        this.nativeDevice = Capacitor.isNativePlatform();
         this.initFormGroup();
         this.route.params.subscribe(x => {
             this.#mediaID = +x['id'] || 0;
             if (this.#mediaID) {
                 this.mediaService.getMedia(this.#mediaID).subscribe(m => {
                     this.media = m;
+                    setTimeout(() => {
+                      this.parentField.refresh();
+                    }, 0);
                     this.setFormGroup(this.media);
                 });
             }
@@ -74,6 +80,40 @@ export class MediaEditComponent  implements OnInit {
                 this.router.navigateByUrl('error/not-found').then();
             }
         });
+    }
+    getViewpointStyleClass(): string {
+        let styleClass: string = "view-screen";
+        // if (this.nativeDevice) {
+            styleClass += "  full-view-screen";
+        // }
+        // else {
+        //     styleClass += " no-full-view-screen";
+        // }
+        return styleClass;
+    }
+    getCardStyleClass() :string {
+        let styleClass: string = "view-and-edit-card";
+        // if (this.nativeDevice) {
+            styleClass += " full-screen-card";
+        // }
+        return styleClass;
+    }
+    getFieldStyleClass(originalClass: string, type: string, workingField: boolean): string {
+        let styleClass = originalClass;
+        // if (!this.nativeDevice) {
+            if (workingField) {
+                if (type === 'working') {
+                    styleClass += " working-field";
+                }
+                else {
+                    styleClass += " left-input-field-with-working";
+                }
+            }
+            else {
+                styleClass += " " + type + "-input-field";
+            }
+        // }
+        return styleClass;
     }
     initFormGroup() {
         let defaultMedia = new Media();

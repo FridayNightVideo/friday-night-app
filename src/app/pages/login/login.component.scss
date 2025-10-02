@@ -55,7 +55,7 @@
 
 .footer {
   position: fixed;
-  bottom: 0;
+  bottom: 0.3em;
   left: 0;
   width: 100%;
   .navbar {
@@ -94,30 +94,32 @@
     height: 35vh;
   }
 }
-@media (max-height: 600px) {
+@media (max-height: 620px) {
   .login-card {
     padding-top: 0.5em;
     padding-bottom: 0.5em;
   }
 }
-@media (max-height: 540px) {
+@media (max-height: 570px) {
   .login-btn-wrapper {
     margin-top: 0.5em;
   }
 }
-@media (max-height: 500px) {
+@media (max-height: 520px) {
   .footer {
     position: static;
+    padding-bottom: 0.5em;
   }
   .login-screen {
-    height: 94%;
+    height: 100%;
+    margin-bottom: 0.5em;
   }
   .login-card {
     margin-bottom: 0;
     //margin-top: 1.25em;
   }
 }
-@media (max-height: 490px) {
+@media (max-height: 500px) {
   .login-card {
     margin-top: 1.25em;
   }

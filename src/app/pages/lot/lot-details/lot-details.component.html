@@ -2,40 +2,40 @@
     <app-navbar currentPage="lot"></app-navbar>
 </ion-header>
 <ion-content>
-    <div #viewpoint class="view-screen full-screen">
-        <mat-card class="view-card full-screen-card">
+    <div #viewpoint [class]="getViewpointStyleClass()">
+        <mat-card [class]="getCardStyleCard()">
             <div class="view-card-content">
                 <mat-card-header>
                     <h2>{{lot.title}}</h2>
                 </mat-card-header>
-                <mat-card-content>
+                <mat-card-content [class]="getMatCardContentStyleClass()">
                     <div class="lot-details">
                         <div class="lot-detail" style="padding-top: 1em;">
-                            <span class="label title-label full-screen-title-label">Title:</span>
-                            <span class="title-value">{{lot.title}}</span>
+                            <span [class]="getLabelAndValueStyleClass('title', 'label')">Title:</span>
+                            <span [class]="getLabelAndValueStyleClass('title', 'value')">{{lot.title}}</span>
                         </div>
                         <div class="lot-detail">
-                            <span class="label description-label full-screen-description-label">Description:</span>
-                            <span class="description-value">{{lot.lot_description || emptyValue}}</span>
+                            <span [class]="getLabelAndValueStyleClass('description', 'label')">Description:</span>
+                            <span [class]="getLabelAndValueStyleClass('description', 'value')">{{lot.lot_description || emptyValue}}</span>
                         </div>
                         <div class="lot-detail">
-                            <span class="label cost-label full-screen-cost-label">Cost:</span>
-                            <span class="cost-value">{{lot.cost || emptyValue}}</span>
+                            <span [class]="getLabelAndValueStyleClass('cost', 'label')">Cost:</span>
+                            <span [class]="getLabelAndValueStyleClass('cost', 'value')">{{lot.cost || emptyValue}}</span>
                         </div>
                         <div class="lot-detail">
-                            <span class="label acquisition-date-label full-screen-acquisition-date-label">Acquisition Date:</span>
-                            <span class="acquisition-date-value">{{Lot.formatAcquisitionDate(lot.acquisition_date) || emptyValue}}</span>
+                            <span [class]="getLabelAndValueStyleClass('acquisition-date', 'label')">Acquisition Date:</span>
+                            <span [class]="getLabelAndValueStyleClass('acquisition-date', 'value')">{{Lot.formatAcquisitionDate(lot.acquisition_date) || emptyValue}}</span>
                         </div>
                     </div>
                     <div class="card-buttons">
                         <div>
-                            <button #back class="button back-button" mat-stroked-button (click)="goBackToView()">Back</button>
+                            <button #back [class]="getButtonStyleClass('back')" mat-stroked-button (click)="goBackToView()">Back</button>
                         </div>
                         <div class="button-row">
-                            <button class="delete-button" mat-stroked-button (click)="deleteLot()">
+                            <button [class]="getButtonStyleClass('delete')" mat-stroked-button (click)="deleteLot()">
                                 Delete
                             </button>
-                            <button class="button edit-button" mat-flat-button color="primary" (click)="editLot()">
+                            <button [class]="getButtonStyleClass('edit')" mat-flat-button color="primary" (click)="editLot()">
                                 Edit
                             </button>
                         </div>

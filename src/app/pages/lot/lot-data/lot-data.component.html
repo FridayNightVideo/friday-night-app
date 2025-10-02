@@ -55,7 +55,7 @@
             <div class="button-container">
                 <button [class]="getButtonStyleClass('outlined-button', 'form-button')" mat-stroked-button (click)="cancel()">Cancel</button>
                 <button [class]="getButtonStyleClass('filled-button', 'form-button')" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndLeave()">Save</button>
-                <button [class]="getButtonStyleClass('filled-button', 'save-and-new form-button')" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndNew()">Save and New</button>
+                <button [class]="getButtonStyleClass('filled-button large-button', 'save-and-new form-button')" [disabled]="!validate() || saving" mat-flat-button color="primary" (click)="saveAndNew()">Save and New</button>
             </div>
         </mat-card>
     </div>

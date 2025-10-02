@@ -11,6 +11,7 @@ import {IonContent, IonHeader} from '@ionic/angular/standalone';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {MatCard, MatCardContent, MatCardHeader} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
+import {Capacitor} from "@capacitor/core";
 
 @Component({
   selector: 'app-lot-details',
@@ -31,12 +32,14 @@ export class LotDetailsComponent  implements OnInit {
     protected lot: Lot = new Lot();
     protected emptyValue: string = 'N/A';
     #error: any;
+    protected nativeDevice: boolean = false;
     @ViewChild('back', {read: ElementRef}) private backButton!: ElementRef<HTMLButtonElement>;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private route: ActivatedRoute, private router: Router, private lotService: LotService,
                 private dialogService: DialogService, private snackBar:MatSnackBar) {}
 
     ngOnInit() {
+        this.nativeDevice = Capacitor.isNativePlatform();
         this.route.params.subscribe(x => {
             this.#lotID = +x['id'] || 0;
             if (this.#lotID) {
@@ -48,6 +51,68 @@ export class LotDetailsComponent  implements OnInit {
                 this.router.navigateByUrl('error/not-found').then();
             }
         });
+    }
+    getViewpointStyleClass(): string {
+        let styleClass: string = "view-screen";
+        // if (this.nativeDevice) {
+            styleClass += " full-screen";
+        // }
+        return styleClass;
+    }
+    getCardStyleCard(): string {
+        let styleClass: string = "view-card";
+        // if (this.nativeDevice) {
+            styleClass += " full-screen-card";
+        // }
+        return styleClass;
+    }
+    getMatCardContentStyleClass(): string {
+        let styleClass: string = "";
+        // if (!this.nativeDevice) {
+        //     styleClass += "non-full-screen-card-content";
+        // }
+        return styleClass;
+    }
+    getLabelAndValueStyleClass(fieldType: string, type: string): string {
+        let styleClass: string = "";
+        if (type === 'label') {
+            styleClass = "label "
+            // if (this.nativeDevice) {
+                styleClass += "full-screen-" + fieldType + "-label";
+            // }
+            // else {
+            //     styleClass += fieldType + "-label";
+            // }
+        }
+        else if (type === 'value') {
+            // if (this.nativeDevice) {
+                styleClass += " full-screen-" + fieldType + "-value";
+            // }
+            // else {
+            //     styleClass += fieldType + "-value";
+            // }
+        }
+        return styleClass;
+    }
+    getButtonStyleClass(buttonType: string): string {
+        let styleClass: string = buttonType + "-button";
+        // if (this.nativeDevice) {
+            if (buttonType === 'delete') {
+                styleClass += " full-screen-delete-button";
+            }
+            else {
+                styleClass += " full-screen-button";
+            }
+        // }
+        // else {
+        //     if (buttonType === 'delete') {
+        //         styleClass += " delete-button-non-full-screen";
+        //     }
+        //     else {
+        //         styleClass += " button";
+        //     }
+        // }
+        return styleClass;
     }
     goBackToView() {
         this.router.navigateByUrl('/lot').then();

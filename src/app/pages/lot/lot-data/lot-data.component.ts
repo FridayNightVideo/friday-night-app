@@ -97,9 +97,9 @@ export class LotDataComponent implements OnInit {
                 'background-color': 'rgba(255, 255, 255, 0)',
                 'border-color': 'rgb(120, 120, 120)'
             };
-            if (this.nativeDevice) {
+            // if (this.nativeDevice) {
                 this.datepickerStyle['width'] = '88vw';
-            }
+            // }
             this.datepickerPanelStyle = {
                 'min-width': '10em',
                 'scale': '0.6'
@@ -110,28 +110,29 @@ export class LotDataComponent implements OnInit {
         }
     }
     getViewpointStyleClass(): string {
-        let styleClass: string = "view-screen"
-        if (this.nativeDevice) {
-            styleClass += " full-screen"
-        }
+        let styleClass: string = "view-screen";
+        // if (this.nativeDevice) {
+            styleClass += " full-screen";
+        // }
         return styleClass;
     }
     getCardStyleCard() :string {
-        let styleClass: string = ""
-        if (this.nativeDevice) {
-            styleClass += " full-screen-card"
-        }
+        let styleClass: string = "";
+        // if (this.nativeDevice) {
+            styleClass += " full-screen-card";
+        // }
         return styleClass;
     }
     getFieldStyleClass(additionalClass?: string): string {
-        let styleClass: string = additionalClass ? additionalClass : ""
-        if (this.nativeDevice) {
-            styleClass += " full-screen-field"
-        }
+        let styleClass: string = additionalClass ? additionalClass : "";
+        // if (this.nativeDevice) {
+            styleClass += " full-screen-field";
+        // }
         return styleClass;
     }
     getButtonStyleClass(additionalClass: string, optionalClasses?: string): string {
-        return this.nativeDevice ? additionalClass : additionalClass + " " + optionalClasses;
+        // return this.nativeDevice ? additionalClass : additionalClass + " " + optionalClasses;
+        return additionalClass;
     }
     initFormGroup() {
         let defaultLot = new Lot();
@@ -203,6 +204,7 @@ export class LotDataComponent implements OnInit {
         this.saving = true;
         this.save();
         this.clearPage();
+        this.saving = false;
     }
     resetForm(){
         this.formGroup.reset({

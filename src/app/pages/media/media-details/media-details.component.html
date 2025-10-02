@@ -2,8 +2,8 @@
     <app-navbar currentPage="media"></app-navbar>
 </ion-header>
 <ion-content>
-    <div #viewpoint class="view-screen">
-        <mat-card class="view-card">
+    <div #viewpoint [class]="getViewpointStyleClass()">
+        <mat-card [class]="getCardStyleCard()">
             <div class="view-card-content">
                 <mat-card-header>
                     <h2>{{media.title}}</h2>
@@ -11,27 +11,27 @@
                 <mat-card-content>
                     <div class="media-details">
                         <div class="media-detail-left" style="width: 100%; margin-right: 0;">
-                            <span class="barcode-label">Barcode:</span>
-                            <span class="barcode-value">{{media.barcode || emptyValue}}</span>
+                            <span [class]="getLabelAndValueStyleClass('barcode', 'label')">Barcode:</span>
+                            <span [class]="getLabelAndValueStyleClass('barcode', 'value')">{{media.barcode || emptyValue}}</span>
                         </div>
                         <div class="row">
                             <div class="media-detail-left">
-                                <span class="label title-label">Title:</span>
-                                <span class="title-value">{{media.title}}</span>
+                                <span [class]="getLabelAndValueStyleClass('title', 'label')">Title:</span>
+                                <span [class]="getLabelAndValueStyleClass('title', 'value')">{{media.title}}</span>
                             </div>
                             <div class="media-detail-right">
-                                <span class="label parent-label">Parent:</span>
-                                <span class="parent-value">{{media.parent || emptyValue}}</span>
+                                <span [class]="getLabelAndValueStyleClass('parent', 'label')">Parent:</span>
+                                <span [class]="getLabelAndValueStyleClass('parent', 'value')">{{media.parent || emptyValue}}</span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="media-detail-left">
-                                <span class="label lot-label">Lot:</span>
-                                <span class="lot-value">{{media.lot || emptyValue}}</span>
+                                <span [class]="getLabelAndValueStyleClass('lot', 'label')">Lot:</span>
+                                <span [class]="getLabelAndValueStyleClass('lot', 'value')">{{media.lot || emptyValue}}</span>
                             </div>
                             <div class="media-detail-right">
-                                <span class="label media-type-label">Media Type:</span>
-                                <span class="media-type-value">{{media.media_type}}</span>
+                                <span [class]="getLabelAndValueStyleClass('media-type', 'label')">Media Type:</span>
+                                <span [class]="getLabelAndValueStyleClass('media-type', 'value')">{{media.media_type}}</span>
                             </div>
                         </div>
                         <div class="row">
@@ -46,12 +46,12 @@
                         </div>
                         <div class="row">
                             <div class="media-detail-left media-condition-wrapper">
-                                <span class="label media-condition-label">Media Condition:</span>
-                                <span class="media-condition-value">{{media.media_condition}}</span>
+                                <span [class]="getLabelAndValueStyleClass('media-condition', 'label')">Media Condition:</span>
+                                <span [class]="getLabelAndValueStyleClass('media-condition', 'value')">{{media.media_condition}}</span>
                             </div>
                             <div class="media-detail-right-is-working">
-                                <span class="label is-working-label">Is Working:</span>
-                                <span class="is-working-value">{{MediaView.displayWorking(media.is_working)}}</span>
+                                <span [class]="getLabelAndValueStyleClass('is-working', 'label')">Is Working:</span>
+                                <span [class]="getLabelAndValueStyleClass('is-working', 'value')">{{MediaView.displayWorking(media.is_working)}}</span>
                             </div>
                         </div>
                     </div>

@@ -114,7 +114,7 @@ textarea {
         width: 3em;
     }
     .save-and-new {
-        width: 8em;
+        width: 9.9em;
     }
 }
 @media (max-width: 376px) {
@@ -135,6 +135,12 @@ textarea {
         padding: 10px;
     }
     .save-and-new {
+        width: 40%;
+    }
+    .outlined-button, .filled-button {
+        width: 3em;
+    }
+    .large-button {
         width: 40%;
     }
 }

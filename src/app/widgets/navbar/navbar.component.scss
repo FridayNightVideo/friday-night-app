@@ -40,7 +40,7 @@
     width: 5.8em;
 }
 @media (hover: none) {
-    .library-button:hover, .lot-button:hover {
+    .library-button:hover, .lot-button:hover, .logout-button:hover {
         @include mat.fab-overrides((
             hover-state-layer-opacity: 0%
         ));

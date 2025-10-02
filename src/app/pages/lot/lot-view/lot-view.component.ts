@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
 import {IonContent, IonHeader} from '@ionic/angular/standalone';
 import {ReactiveFormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
@@ -45,15 +45,44 @@ export class LotViewComponent  implements OnInit {
     #viewCreated: boolean = true;
     #initialSearchbarEntry: boolean = true;
     #safariBrowser: boolean = false;
+    #screenWidth: number = 0;
     protected stopScroll: boolean = false;
     @ViewChild('toolbar') private toolbar!: NavbarComponent;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     constructor(private lotService: LotService, protected router: Router, private platform: Platform) {}
+    @HostListener('window:resize', ['$event'])
+    onWindowResize() {
+        if (!this.#nativeDevice) {
+            if (window.innerWidth !== this.#screenWidth) {
+                if ((window.innerWidth >= 1531 && this.#screenWidth < 1531) || (window.innerWidth < 1531 && this.#screenWidth >= 1531)) {
+                    location.reload();
+                    // this.#pageDifference = 90;
+                }
+                else if ((window.innerWidth >= 1040 && this.#screenWidth < 1040) || (window.innerWidth < 1040 && this.#screenWidth >= 1040)) {
+                    location.reload();
+                    // this.#pageDifference = 75;
+                }
+                this.#screenWidth = window.innerWidth;
+            }
+        }
+    }
     ngOnInit() {
+        this.#screenWidth = window.innerWidth;
+        this.stopScroll = true;
         this.#nativeDevice = Capacitor.isNativePlatform();
         this.#safariBrowser = this.platform.SAFARI || this.#nativeDevice;
-        if (window.innerHeight < 1150 && this.#nativeDevice) {
-            this.#pageDifference = 15;
+        if (this.#nativeDevice) {
+            if (window.innerHeight < 1150) {
+                this.#pageDifference = 15;
+            }
+        }
+        else {
+            if (window.innerWidth >= 1531) {
+                this.#pageDifference = 90;
+            }
+            else if (window.innerWidth >= 1040) {
+                this.#pageDifference = 76;
+            }
         }
         this.#viewCreated = false;
         this.lotService.getLotCount('').subscribe(count => {
@@ -62,6 +91,7 @@ export class LotViewComponent  implements OnInit {
         });
         this.lotService.getLotsForView(this.#page, '', this.#pageDifference).subscribe(lotEntries => {
             this.lots = lotEntries;
+            this.stopScroll = false;
             this.loading = false;
         });
     }
@@ -88,12 +118,21 @@ export class LotViewComponent  implements OnInit {
     ionViewWillEnter() {
         this.#initialSearchbarEntry = true;
         if (this.#viewCreated) {
+            this.stopScroll = true;
             this.loading = true;
             this.#numberOfLotsWithFilter = 0;
             this.numberOfLots = 0;
             this.lots = [];
+            if (!this.#nativeDevice) {
+                if (window.innerWidth >= 1531) {
+                    this.#pageDifference = 90;
+                }
+                else if (window.innerWidth >= 1040) {
+                    this.#pageDifference = 76;
+                }
+            }
         }
-        this.stopScroll = false;
+        // this.stopScroll = false;
         this.#page = 1;
         this.#newPage = false;
         this.#lastPage = false;
@@ -112,6 +151,7 @@ export class LotViewComponent  implements OnInit {
             });
             this.lotService.getLotsForView(this.#page, '', this.#pageDifference).subscribe(lotEntries => {
                 this.lots = lotEntries;
+                this.stopScroll = false;
                 this.loading = false;
             });
         }
@@ -125,10 +165,11 @@ export class LotViewComponent  implements OnInit {
     searchbarValueChanges(search: string) {
         if (this.numberOfLots != 0 && !this.#initialSearchbarEntry) {
             this.loading = true;
+            this.stopScroll = true;
             this.#page = 1;
             this.#newPage = false;
             this.#lastPage = false;
-            this.stopScroll = false;
+            // this.stopScroll = false;
             const query = search.toLowerCase().trim() || '';
             if (!this.#initialSearchbarEntry || search !== '') {
                 this.lotService.getLotCount(query).subscribe(count => {
@@ -141,6 +182,7 @@ export class LotViewComponent  implements OnInit {
                         if (this.#safariBrowser) {
                             this.#pageHeights = [];
                         }
+                        this.stopScroll = false;
                         this.loading = false;
                     }, 50);
                 });

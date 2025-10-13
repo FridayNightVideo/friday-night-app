@@ -27,6 +27,12 @@
                 </div>
             </mat-card>
         }
+        @if (lots.length % 3 !== 0 && window.innerWidth >= 1531) {
+            <mat-card class="blank-card" appearance="outlined"></mat-card>
+        }
+        @if ((lots.length % 2 === 1 && window.innerWidth >= 1024 && window.innerWidth < 1531) || (lots.length % 3 === 1 && window.innerWidth >= 1531)) {
+            <mat-card class="blank-card" appearance="outlined"></mat-card>
+        }
         @if (lots.length === 0 && numberOfLots !== 0 && !loading) {
             <mat-card [class]="getCardStyleCard(true)" appearance="outlined">
                 <mat-card-header>

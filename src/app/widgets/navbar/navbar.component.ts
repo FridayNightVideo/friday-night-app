@@ -12,6 +12,7 @@ import {AuthenticationService} from '@devfu/common';
 import {CapacitorScan, CapacitorScanEnabled} from '@app/helpers/barcode.helper';
 import {DomSanitizer} from '@angular/platform-browser';
 import {debounceTime} from 'rxjs';
+import {SocialLogin} from "@capgo/capacitor-social-login";
 
 @Component({
     selector: 'app-navbar',
@@ -120,8 +121,12 @@ export class NavbarComponent implements OnInit {
         }
     }
     logout() {
-        this.auth.logout();
-        this.router.navigateByUrl('/login').then();
+        SocialLogin.logout({
+            provider: 'google'
+        }).then(() => {
+            this.auth.logout();
+            this.router.navigateByUrl('/login').then();
+        });
     }
     handleKeyUp(event: KeyboardEvent) {
         if (this.displaySearchbar) {

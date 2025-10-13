@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, HostListener, OnInit, ViewChild} from '@angular/core';
 import {IonContent, IonHeader} from '@ionic/angular/standalone';
 import {NavbarComponent} from '@app/widgets/navbar/navbar.component';
 import {MediaService} from '@app/services/media.service';
@@ -45,17 +45,47 @@ export class MediaViewComponent  implements OnInit {
     #viewCreated: boolean = true;
     #initialSearchbarEntry: boolean = true;
     #safariBrowser: boolean = false;
+    #screenWidth: number = 0;
     protected stopScroll: boolean = false;
     @ViewChild('toolbar') private toolbar!: NavbarComponent;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
 
     constructor(private mediaService: MediaService, protected router: Router, private platform: Platform) {}
 
+    @HostListener('window:resize', ['$event'])
+    onWindowResize() {
+        if (!this.#nativeDevice) {
+            if (window.innerWidth !== this.#screenWidth) {
+                if ((window.innerWidth >= 2071 && this.#screenWidth < 2071) || (window.innerWidth < 2071 && this.#screenWidth >= 2071)) {
+                    location.reload();
+                    // this.#pageDifference = 90;
+                }
+                else if ((window.innerWidth >= 1400 && this.#screenWidth < 1400) || (window.innerWidth < 1400 && this.#screenWidth >= 1400)) {
+                    location.reload();
+                    // this.#pageDifference = 75;
+                }
+                this.#screenWidth = window.innerWidth;
+            }
+        }
+    }
+
     ngOnInit() {
+        this.#screenWidth = window.innerWidth;
+        this.stopScroll = true;
         this.#nativeDevice = Capacitor.isNativePlatform();
         this.#safariBrowser = this.platform.SAFARI || this.#nativeDevice;
-        if (window.innerHeight < 1150 && this.#nativeDevice) {
-            this.#pageDifference = 15;
+        if (this.#nativeDevice) {
+            if (window.innerHeight < 1150) {
+                this.#pageDifference = 15;
+            }
+        }
+        else {
+            if (window.innerWidth >= 2071) {
+                this.#pageDifference = 90;
+            }
+            else if (window.innerWidth >= 1400) {
+                this.#pageDifference = 76;
+            }
         }
         this.#viewCreated = false;
         this.mediaService.getMediaCount('').subscribe(count => {
@@ -64,11 +94,15 @@ export class MediaViewComponent  implements OnInit {
         });
         this.mediaService.getMediaForView(this.#page, '', this.#pageDifference).subscribe(mediaEntries => {
             this.media = mediaEntries;
+            this.stopScroll = false;
             this.loading = false;
         });
     }
     getViewpointStyleClass(): string {
         let styleClass: string = "view-screen";
+        if (this.media.length === 0 || this.numberOfMedia === 0) {
+            styleClass += " error-card-layout";
+        }
         // if (this.#nativeDevice) {
             styleClass += " full-screen";
         // }
@@ -108,10 +142,11 @@ export class MediaViewComponent  implements OnInit {
     searchbarValueChanges(search: string) {
         if (this.numberOfMedia != 0 && !this.#initialSearchbarEntry) {
             this.loading = true;
+            this.stopScroll = true;
             this.#page = 1;
             this.#newPage = false;
             this.#lastPage = false;
-            this.stopScroll = false;
+            // this.stopScroll = false;
             const query = search.toLowerCase().trim() || '';
             if (!this.#initialSearchbarEntry || search !== '') {
                 this.mediaService.getMediaCount(query).subscribe(count => {
@@ -124,6 +159,7 @@ export class MediaViewComponent  implements OnInit {
                         if (this.#safariBrowser) {
                             this.#pageHeights = [];
                         }
+                        this.stopScroll = false;
                         this.loading = false;
                     }, 50);
                 });
@@ -166,7 +202,7 @@ export class MediaViewComponent  implements OnInit {
                     this.#newPage = false;
                     this.loading = false;
                     this.stopScroll = false;
-              });
+                });
             }, 100);
         }
         const limit = event.target.scrollHeight-event.target.scrollTop-event.target.offsetHeight;
@@ -218,10 +254,19 @@ export class MediaViewComponent  implements OnInit {
     ionViewWillEnter() {
         this.#initialSearchbarEntry = true;
         if (this.#viewCreated) {
+            this.stopScroll = true;
             this.loading = true;
             this.media = [];
             this.#numberOfMediaWithFilter = 0;
             this.numberOfMedia = 0;
+            if (!this.#nativeDevice) {
+                if (window.innerWidth >= 2071) {
+                    this.#pageDifference = 90;
+                }
+                else if (window.innerWidth >= 1400) {
+                    this.#pageDifference = 76;
+                }
+            }
         }
         this.stopScroll = false;
         this.#page = 1;
@@ -242,6 +287,7 @@ export class MediaViewComponent  implements OnInit {
             });
             this.mediaService.getMediaForView(this.#page, '', this.#pageDifference).subscribe(mediaEntries => {
                 this.media = mediaEntries;
+                this.stopScroll = false;
                 this.loading = false;
             });
         }
@@ -252,4 +298,6 @@ export class MediaViewComponent  implements OnInit {
     ionViewWillLeave() {
         this.#viewCreated = true;
     }
+
+  protected readonly window = window;
 }

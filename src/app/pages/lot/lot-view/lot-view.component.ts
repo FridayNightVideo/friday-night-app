@@ -97,6 +97,9 @@ export class LotViewComponent  implements OnInit {
     }
     getViewpointStyleClass(): string {
         let styleClass: string = "view-screen";
+        if (this.lots.length === 0 || this.numberOfLots === 0) {
+            styleClass += " error-card-layout";
+        }
         // if (this.#nativeDevice) {
             styleClass += " full-screen";
         // }
@@ -238,7 +241,7 @@ export class LotViewComponent  implements OnInit {
             if (((this.#page+1)*this.#pageDifference <= this.#numberOfLotsWithFilter) || (this.#page === 1)) {
                 this.#page++;
                 if (this.#safariBrowser) {
-                    if (this.#pageHeights.length == 0) {
+                    if (this.#pageHeights.length === 0) {
                         this.#pageHeights.push(event.target.scrollHeight);
                     }
                     else {
@@ -275,4 +278,6 @@ export class LotViewComponent  implements OnInit {
             }
         }
     }
+
+  protected readonly window = window;
 }

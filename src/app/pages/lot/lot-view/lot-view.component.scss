@@ -3,12 +3,26 @@
     flex-wrap: wrap;
     display: flex;
     //align-items: center;
+    //align-items: center;
     align-items: stretch;
     align-content: flex-start;
-    justify-content: space-evenly;
+    justify-content: space-around;
     overflow-x: auto;
     padding: 1.5em;
 }
+.error-card-layout {
+    justify-content: center;
+}
+//.gallery {
+//    display: flex;
+//    flex-wrap: wrap;
+//    flex-direction: row;
+//    align-items: stretch;
+//    align-content: flex-start;
+//    justify-content: flex-start;
+//    padding: 1.5em;
+//    overflow-x: auto;
+//}
 mat-card {
     //margin-top: 0.5em;
     //margin-bottom: 0.5em;
@@ -19,6 +33,10 @@ mat-card {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+}
+.blank-card {
+    background-color: transparent;
+    border: none;
 }
 @media (hover: hover) {
     .lot:hover {

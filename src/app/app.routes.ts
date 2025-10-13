@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { ERROR_ROUTES, requiresLogin} from '@devfu/common';
+import { ERROR_ROUTES, requiresLogin } from '@devfu/common';
 import {MediaDataComponent} from '@app/pages/media/media-data/media-data.component';
 import {LotDataComponent} from '@app/pages/lot/lot-data/lot-data.component';
 import {MediaViewComponent} from '@app/pages/media/media-view/media-view.component';
@@ -9,6 +9,7 @@ import {LotEditComponent} from '@app/pages/lot/lot-edit/lot-edit.component';
 import {MediaDetailsComponent} from '@app/pages/media/media-details/media-details.component';
 import {LotDetailsComponent} from '@app/pages/lot/lot-details/lot-details.component';
 import {LoginComponent} from "@app/pages/login/login.component";
+import {GoogleComponent} from "@app/pages/google/google.component";
 
 export const routes: Routes = [
   {path: '', redirectTo: '/media', pathMatch: 'full'},
@@ -20,6 +21,7 @@ export const routes: Routes = [
   {path: 'lot/create', canActivate: [requiresLogin], component: LotDataComponent},
   {path: 'lot/edit/:id', canActivate: [requiresLogin], component: LotEditComponent},
   {path: 'lot/:id', canActivate: [requiresLogin], component: LotDetailsComponent},
+  {path: 'google', component: GoogleComponent},
   {path: 'login', component: LoginComponent},
   ...ERROR_ROUTES
 ];

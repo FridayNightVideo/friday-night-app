@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 #login-page {
   width: 100%;
   height: 100%;
@@ -45,12 +47,29 @@
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-top: 1.75em;
+  //margin-top: 1.75em;
+  margin-top: 1em;
   .login-btn {
     width: 100%;
     margin-bottom: 10px;
     padding: 26px 0
   }
+}
+
+.google-login-btn-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.5em;
+}
+
+.google-login-button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+  margin-top: 1.75em;
 }
 
 .footer {
@@ -73,6 +92,26 @@
   display: block;
   margin: auto;
 }
+.divider {
+    @include mat.divider-overrides((
+        color: 'darkgray'
+    ));
+}
+.divider-wrapper {
+    position: relative;
+}
+.divider-text {
+  position: absolute;
+  top: -9px;
+  bottom: 0;
+  left: 45%;
+  width: 10%;
+  min-width: 1.75em;
+  height: 1em;
+  text-align: center;
+  background-color: rgb(244, 243, 246);
+  color: gray;
+}
 @media (max-width: 540px) {
   .login-card {
     padding-left: 1.25em;
@@ -91,21 +130,25 @@
 }
 @media (max-height: 700px) {
   .logo {
-    height: 35vh;
+    height: 25vh;
   }
 }
-@media (max-height: 620px) {
+@media (max-height: 630px) {
   .login-card {
     padding-top: 0.5em;
     padding-bottom: 0.5em;
   }
+  .google-login-button {
+      margin-top: 1.25em;
+      margin-bottom: 0.5em;
+  }
 }
-@media (max-height: 570px) {
+@media (max-height: 580px) {
   .login-btn-wrapper {
     margin-top: 0.5em;
   }
 }
-@media (max-height: 520px) {
+@media (max-height: 565px) {
   .footer {
     position: static;
     padding-bottom: 0.5em;

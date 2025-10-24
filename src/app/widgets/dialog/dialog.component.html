@@ -1,8 +1,14 @@
 <h2 mat-dialog-title>{{data.title}}</h2>
 <mat-dialog-content>
-    {{data.content}}
+    @if (data.image) {
+        <div>
+            <img src="{{data.image}}" width="1000em" alt="QR-Code">
+        </div>
+    } @else {
+        {{data.content}}
+    }
 </mat-dialog-content>
 <mat-dialog-actions>
-    <button mat-button mat-dialog-close (click)="confirm()" cdkFocusInitial>{{data.positive_action}}</button>
     <button mat-button mat-dialog-close (click)="cancel()">{{data.negative_action}}</button>
+    <button mat-button mat-dialog-close (click)="confirm()" cdkFocusInitial>{{data.positive_action}}</button>
 </mat-dialog-actions>

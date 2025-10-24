@@ -10,6 +10,7 @@ import {MediaView} from '@app/models/media-view.model';
 import {MatProgressBar} from '@angular/material/progress-bar';
 import {Platform} from '@angular/cdk/platform';
 import {Capacitor} from "@capacitor/core";
+import {ERROR_ROUTES} from "@devfu/common";
 
 @Component({
     selector: 'app-media-view',
@@ -136,7 +137,15 @@ export class MediaViewComponent  implements OnInit {
     }
     processMediaQRCodeScan(assetTag: string) {
         this.mediaService.getMediaIDFromAssetTag(assetTag).subscribe(mediaID => {
-            this.router.navigateByUrl(`/media/${mediaID}`).then();
+            console.log(mediaID);
+            if (mediaID == 0) {
+              if (ERROR_ROUTES[4].path) {
+                  this.router.navigateByUrl(ERROR_ROUTES[4].path).then();
+              }
+            }
+            else {
+                this.router.navigateByUrl(`/media/${mediaID}`).then();
+            }
         })
     }
     searchbarValueChanges(search: string) {

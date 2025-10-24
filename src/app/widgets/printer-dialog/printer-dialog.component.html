@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{data.title}}</h2>
+<mat-dialog-content>
+    @if (data.apiEndpoints.length === 0) {
+        <mat-form-field appearance="outline">
+            <mat-label>Printing Service API Endpoint</mat-label>
+            <input #input matInput placeholder="Full endpoint for API of printing service..."
+                   [formControl]="searchControl" (keyup)="handleKeyUp($event)">
+            <button mat-icon-button matSuffix color="primary" type="button" [hidden]="!searchControl.value"
+                    (click)="searchControl.setValue('')" aria-label="Clear">
+                <mat-icon>close</mat-icon>
+            </button>
+        </mat-form-field>
+    } @else {
+        <mat-form-field appearance="outline">
+            <mat-label>Printing Service API Endpoint</mat-label>
+            <mat-select placeholder="Select printing service API endpoint..." [formControl]="searchControlSelect"
+                        (keyup)="handleKeyUp($event)">
+                @for (endpoint of data.apiEndpoints; track endpoint) {
+                    <mat-option [value]="endpoint">{{endpoint}}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+    }
+</mat-dialog-content>
+<mat-dialog-actions>
+  @if (data.apiEndpoints.length !== 0) {
+      <button mat-button mat-dialog-close [disabled]="!searchControlSelect.value" (click)="delete()">Delete</button>
+  }
+  <button mat-button mat-dialog-close (click)="cancel()">{{data.negative_action}}</button>
+  @if (data.apiEndpoints.length === 0) {
+      <button mat-button mat-dialog-close [disabled]="!searchControl.value" (click)="confirm()">{{data.positive_action}}</button>
+  }
+  @else {
+      <button mat-button mat-dialog-close [disabled]="!searchControlSelect.value" (click)="confirm()" cdkFocusInitial>{{data.positive_action}}</button>
+  }
+</mat-dialog-actions>

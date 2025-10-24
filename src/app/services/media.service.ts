@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {CacheHelper, CoreService} from '@devfu/common';
 import {HttpClient} from '@angular/common/http';
 import {Media} from '@app/models/media.model';
-import {Observable} from 'rxjs';
+import {Observable, retry} from 'rxjs';
 import {MediaView} from '@app/models/media-view.model';
 
 @Injectable({
@@ -37,6 +37,12 @@ export class MediaService extends CoreService {
                 assetTag: assetTag
             }
         });
+    }
+    getMediaQRCode(mediaID: number): Observable<string> {
+        return this.http.get<string>(this.buildEndpoint('media', 'qrview', mediaID));
+    }
+    getMediaAssetTag(mediaID: number): Observable<string> {
+        return this.http.get<string>(this.buildEndpoint('media', 'assettag', mediaID));
     }
     getMediaDetails(mediaID: number): Observable<MediaView> {
         this.cacheView.invalidate(mediaID);

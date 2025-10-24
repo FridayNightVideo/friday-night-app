@@ -68,7 +68,7 @@ export class NavbarComponent implements OnInit {
     }
     navigateToLotsView() {
         if (this.router.url === '/lot') {
-          location.reload();
+            location.reload();
         }
         this.router.navigateByUrl('/lot').then();
     }

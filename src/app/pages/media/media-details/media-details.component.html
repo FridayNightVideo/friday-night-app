@@ -9,6 +9,12 @@
                     <h2>{{media.title}}</h2>
                 </mat-card-header>
                 <mat-card-content>
+                    <div class="qr-code">
+                        <button class="scan-barcode-button" mat-fab extended (click)="viewQRCode()">
+                            <mat-icon style="margin-right: 0.4em;">qr_code_2</mat-icon>
+                            Media QR Code
+                        </button>
+                    </div>
                     <div class="media-details">
                         <div class="media-detail-left" style="width: 100%; margin-right: 0;">
                             <span [class]="getLabelAndValueStyleClass('barcode', 'label')">Barcode:</span>

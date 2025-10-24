@@ -35,6 +35,15 @@ h2 {
 mat-card-content {
     width: 100%;
 }
+.scan-barcode-button {
+  background-color: white;
+  color: black;
+  width: 10em;
+  height: 2.7em;
+  padding-right: 0.1em;
+  padding-left: 0.5em;
+  margin-top: 1em;
+}
 .media-details {
     display: flex;
     flex-direction: column;

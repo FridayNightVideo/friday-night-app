@@ -15,6 +15,7 @@ import {Capacitor} from "@capacitor/core";
 import {MatIcon} from "@angular/material/icon";
 import {PrinterDialogComponent} from "@app/widgets/printer-dialog/printer-dialog.component";
 import {PrintingService} from "@app/services/printing.service";
+import {Printer} from '@app/models/printer.model';
 
 @Component({
     selector: 'app-media-details',
@@ -107,11 +108,13 @@ export class MediaDetailsComponent  implements OnInit {
     viewQRCode() {
         this.mediaService.getMediaQRCode(this.#mediaID).subscribe(qr_code_url => {
             const imageURL = 'data:image/png;base64,' + qr_code_url;
+            let positiveActionLabel: string = (localStorage.getItem('numberOfPrinters') === '0' || localStorage.getItem('numberOfPrinters') === null) ? 'Add Printer' : 'Print';
+            if (localStorage.getItem('numberOfPrinters') === '0' || localStorage.getItem('numberOfPrinters') === null) {}
             this.dialogService.open<DialogComponent>(DialogComponent, {
                 data: {
                     title: "Media QR-Code",
                     image: imageURL,
-                    positive_action: "Print",
+                    positive_action: positiveActionLabel,
                     negative_action: "Download"
                 }
             }).subscribe(dialogRef => {
@@ -127,126 +130,67 @@ export class MediaDetailsComponent  implements OnInit {
                     });
                 }
                 else if (dialogRef === 'confirm') {
-                    let handleResult = {
+                    if (positiveActionLabel === 'Print') {
+                      let handleResult = {
                         error: (e: HttpErrorResponse) => console.log(e.message)
-                    };
-                    let dialogServiceTitle: string = "Select Printer Service API Endpoint";
-                    let endpoints: string[] = [];
-                    let currentPrinterServiceAPIEndpoint: string | null = '';
-                    let negativeButton: string = "New";
-                    if (localStorage.getItem('numberOfPrinters') === '0' || localStorage.getItem('numberOfPrinters') === null) {
-                        dialogServiceTitle = "Enter Printer Service API Endpoint";
-                        negativeButton = "Cancel";
+                      };
+                      let printers: Printer[] = [];
+                      for (let i = 0; i < Number(localStorage.getItem('numberOfPrinters')); i++) {
+                        let currentPrinterName: string | null = localStorage.getItem('printer'+(i+1).toString());
+                        if (currentPrinterName) {
+                          let currentPrinterEndpoint: string | null = localStorage.getItem(currentPrinterName);
+                          if (currentPrinterEndpoint) {
+                            let currentPrinter = new Printer(currentPrinterName, currentPrinterEndpoint);
+                            printers.push(currentPrinter);
+                          }
+                          else {
+                            break;
+                          }
+                        }
+                        else {
+                          break;
+                        }
+                      }
+                      let currentPrinter: string | null = localStorage.getItem('currentPrinter');
+                      this.dialogService.open<PrinterDialogComponent>(PrinterDialogComponent, {
+                        data: {
+                          title: "Printer Selection",
+                          printers: printers,
+                          currentPrinter: currentPrinter,
+                          positive_action: "Print",
+                          negative_action: "Cancel"
+                        }
+                      }).subscribe(printerDialogRef => {
+                        if (printerDialogRef && printerDialogRef != 'cancel') {
+                          localStorage.setItem('currentPrinter', printerDialogRef);
+                          let currentPrinterServiceAPIEndpoint: string | null = localStorage.getItem(printerDialogRef);
+                          if (currentPrinterServiceAPIEndpoint) {
+                              this.printingService.printQRCode(currentPrinterServiceAPIEndpoint, qr_code_url).subscribe(handleResult);
+                          }
+                        }
+                      });
                     }
                     else {
-                        let printerServiceString: string = 'printerServiceAPIEndpoint';
-                        for (let i = 1; localStorage.getItem(printerServiceString+i.toString()) != null; i++) {
-                            let printerServiceAPIEndpoint = localStorage.getItem(printerServiceString+i.toString());
-                            if (printerServiceAPIEndpoint) {
-                                endpoints.push(printerServiceAPIEndpoint);
-                            }
-                        }
-                        currentPrinterServiceAPIEndpoint = localStorage.getItem('currentPrinterServiceAPIEndpoint');
+                        this.managePrinters();
                     }
-                    this.dialogService.open<PrinterDialogComponent>(PrinterDialogComponent, {
-                        data: {
-                            title: dialogServiceTitle,
-                            apiEndpoints: endpoints,
-                            currentEndpoint: currentPrinterServiceAPIEndpoint,
-                            positive_action: "Print",
-                            negative_action: negativeButton
-                        }
-                    }).subscribe(printerDialogRef => {
-                        if (printerDialogRef && printerDialogRef != 'cancel') {
-                            if (printerDialogRef === 'new') {
-                                this.dialogService.open<PrinterDialogComponent>(PrinterDialogComponent, {
-                                    data: {
-                                        title: "Enter Printer Service API Endpoint",
-                                        apiEndpoints: [],
-                                        currentEndpoint: "",
-                                        positive_action: "Print",
-                                        negative_action: "Cancel"
-                                    }
-                                }).subscribe(printerDialogRef1 => {
-                                    if (printerDialogRef1 && printerDialogRef1 != 'cancel') {
-                                        if (endpoints.includes(printerDialogRef1)) {
-                                            localStorage.setItem('currentPrinterServiceAPIEndpoint', printerDialogRef1);
-                                            let currentPrinterServiceAPIEndpoint = localStorage.getItem('currentPrinterServiceAPIEndpoint');
-                                            if (currentPrinterServiceAPIEndpoint) {
-                                                this.printingService.printQRCode(currentPrinterServiceAPIEndpoint, qr_code_url).subscribe(handleResult);
-                                            }
-                                        }
-                                        else {
-                                            let numberOfPrinters = localStorage.getItem('numberOfPrinters');
-                                            if (numberOfPrinters) {
-                                                let intNumberOfPrinters = Number(numberOfPrinters) + 1;
-                                                localStorage.setItem('numberOfPrinters', intNumberOfPrinters.toString());
-                                                localStorage.setItem('currentPrinterServiceAPIEndpoint', printerDialogRef1);
-                                                localStorage.setItem('printerServiceAPIEndpoint'+intNumberOfPrinters.toString(), printerDialogRef1);
-                                                let currentPrinterServiceAPIEndpoint = localStorage.getItem('currentPrinterServiceAPIEndpoint');
-                                                if (currentPrinterServiceAPIEndpoint) {
-                                                    this.printingService.printQRCode(currentPrinterServiceAPIEndpoint, qr_code_url).subscribe(handleResult);
-                                                }
-                                            }
-                                        }
-                                    }
-                                });
-                            }
-                            else if (printerDialogRef.startsWith('delete')) {
-                                let deletePrinterServiceAPIEndpoint = printerDialogRef.slice(7);
-                                let printerServiceAPINumber = endpoints.indexOf(deletePrinterServiceAPIEndpoint)+1;
-                                localStorage.removeItem('printerServiceAPIEndpoint'+printerServiceAPINumber.toString());
-                                localStorage.setItem('numberOfPrinters', (endpoints.length-1).toString());
-                                for (let i = printerServiceAPINumber; i < endpoints.length; i++) {
-                                    let nextPrinterServiceEndpoint = localStorage.getItem('printerServiceAPIEndpoint'+(i+1).toString());
-                                    if (nextPrinterServiceEndpoint) {
-                                        localStorage.setItem('printerServiceAPIEndpoint'+i.toString(), nextPrinterServiceEndpoint);
-                                        localStorage.removeItem('printerServiceAPIEndpoint'+(i+1).toString());
-                                    }
-                                }
-                                if (localStorage.getItem('currentPrinterServiceAPIEndpoint') === deletePrinterServiceAPIEndpoint) {
-                                    let currentPrinterEndpoint = localStorage.getItem('printerServiceAPIEndpoint1');
-                                    if (currentPrinterEndpoint) {
-                                        localStorage.setItem('currentPrinterServiceAPIEndpoint', currentPrinterEndpoint);
-                                    }
-                                    else {
-                                        localStorage.removeItem('currentPrinterServiceAPIEndpoint');
-                                    }
-                                }
-                            }
-                            else {
-                                if (endpoints.includes(printerDialogRef)) {
-                                    localStorage.setItem('currentPrinterServiceAPIEndpoint', printerDialogRef);
-                                    let currentPrinterServiceAPIEndpoint = localStorage.getItem('currentPrinterServiceAPIEndpoint');
-                                    if (currentPrinterServiceAPIEndpoint) {
-                                        this.printingService.printQRCode(currentPrinterServiceAPIEndpoint, qr_code_url).subscribe(handleResult);
-                                    }
-                                }
-                                else {
-                                    let numberOfPrinters = localStorage.getItem('numberOfPrinters');
-                                    if (numberOfPrinters) {
-                                        let intNumberOfPrinters = Number(numberOfPrinters) + 1;
-                                        localStorage.setItem('numberOfPrinters', intNumberOfPrinters.toString());
-                                        localStorage.setItem('currentPrinterServiceAPIEndpoint', printerDialogRef);
-                                        localStorage.setItem('printerServiceAPIEndpoint'+intNumberOfPrinters.toString(), printerDialogRef);
-                                        let currentPrinterServiceAPIEndpoint = localStorage.getItem('currentPrinterServiceAPIEndpoint');
-                                        if (currentPrinterServiceAPIEndpoint) {
-                                            this.printingService.printQRCode(currentPrinterServiceAPIEndpoint, qr_code_url).subscribe(handleResult);
-                                        }
-                                    }
-                                    else {
-                                        localStorage.setItem('numberOfPrinters', '1');
-                                        localStorage.setItem('currentPrinterServiceAPIEndpoint', printerDialogRef);
-                                        localStorage.setItem('printerServiceAPIEndpoint1', printerDialogRef);
-                                        let currentPrinterServiceAPIEndpoint = localStorage.getItem('currentPrinterServiceAPIEndpoint');
-                                        if (currentPrinterServiceAPIEndpoint) {
-                                            this.printingService.printQRCode(currentPrinterServiceAPIEndpoint, qr_code_url).subscribe(handleResult);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    });
+                    // let dialogServiceTitle: string = "Select Printer Service API Endpoint";
+                    // let endpoints: string[] = [];
+                    // let currentPrinterServiceAPIEndpoint: string | null = '';
+                    // let negativeButton: string = "New";
+                    // if (localStorage.getItem('numberOfPrinters') === '0' || localStorage.getItem('numberOfPrinters') === null) {
+                    //     dialogServiceTitle = "Enter Printer Service API Endpoint";
+                    //     negativeButton = "Cancel";
+                    // }
+                    // else {
+                    //     let printerServiceString: string = 'printerServiceAPIEndpoint';
+                    //     for (let i = 1; localStorage.getItem(printerServiceString+i.toString()) != null; i++) {
+                    //         let printerServiceAPIEndpoint = localStorage.getItem(printerServiceString+i.toString());
+                    //         if (printerServiceAPIEndpoint) {
+                    //             endpoints.push(printerServiceAPIEndpoint);
+                    //         }
+                    //     }
+                    //     currentPrinterServiceAPIEndpoint = localStorage.getItem('currentPrinterServiceAPIEndpoint');
+                    // }
                 }
             });
         });

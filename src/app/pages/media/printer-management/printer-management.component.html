@@ -1,0 +1,98 @@
+<ion-header [translucent]="true">
+  <app-navbar currentPage="media"></app-navbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+    <div #viewpoint [class]="getViewpointStyleClass()">
+        <mat-card #printerCard [class]="getCardStyleClass()">
+            <div class="view-and-edit-card-content">
+                <mat-card-header>
+                    <h2>Printers</h2>
+                </mat-card-header>
+                <mat-card-content>
+                    @if (printerEntry) {
+                        <div class="form" [formGroup]="formGroup">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Printer Name</mat-label>
+                                <input #name matInput placeholder="Name of printer..." formControlName="name"
+                                     (keyup)="handleKeyUp($event)">
+                                <button mat-icon-button matSuffix color="primary" type="button"
+                                        [disabled]="!formGroup.get('name')?.value"
+                                        (click)="this.formGroup.get('name')?.setValue('')" aria-label="Clear">
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            </mat-form-field>
+                            <mat-form-field appearance="outline">
+                                <mat-label>Printer Endpoint</mat-label>
+                                <input matInput placeholder="Endpoint of printer service..." formControlName="endpoint"
+                                       (keyup)="handleKeyUp($event)">
+                                <button mat-icon-button matSuffix color="primary" type="button"
+                                        [disabled]="!formGroup.get('endpoint')?.value"
+                                        (click)="this.formGroup.get('endpoint')?.setValue('')" aria-label="Clear">
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            </mat-form-field>
+                        </div>
+                        <div class="printer-entry-buttons">
+                            <button class="outlined-button" mat-stroked-button (click)="cancel()">Cancel</button>
+                            <button class="filled-button" mat-flat-button color="primary" (click)="savePrinter()">
+                                Save
+                            </button>
+                        </div>
+                    } @else {
+                      <div class="add-new-button-wrapper">
+                        <button class="back-button" mat-fab extended (click)="back()">
+                          <mat-icon class="back-icon">arrow_back_ios</mat-icon><span class="back-text">Back</span></button>
+                        <button class="add-new-button" mat-fab extended (click)="newPrinterEntry()">
+                          <span class="material-symbols-outlined">print_add</span>Add New
+                        </button>
+                      </div>
+                      <div>
+                        @for (printer of printers; track printer.name) {
+                          <mat-card [class]="getPrinterCardStyleClass()" appearance="outlined" tabindex="0" (click)="toggleShowEndpoint(printer)">
+                            <mat-card-header class="printer-card-mat-header">
+                              <div class="printer-card-header">
+                                <div class="printer-card-content">
+                                  <div mat-card-avatar class="printer-image"><mat-icon class="printer-icon">print</mat-icon></div>
+                                  <!--                            @if (mediaItem.media_type === 'Collection') {-->
+                                  <!--                              <div mat-card-avatar class="collection-image"><mat-icon class="collection-icon">video_library</mat-icon></div>-->
+                                  <!--                            } @else if (mediaItem.media_type === 'Case') {-->
+                                  <!--                              <div mat-card-avatar class="case-and-uhd-image">-->
+                                  <!--                                <span class="material-symbols-outlined">books_movies_and_music</span>-->
+                                  <!--                              </div>-->
+                                  <!--                            } @else if (mediaItem.media_type === 'UHD') {-->
+                                  <!--                              <div mat-card-avatar class="case-and-uhd-image"><mat-icon class="uhd-icon">4k</mat-icon></div>-->
+                                  <!--                            } @else {-->
+                                  <!--                              <div mat-card-avatar class="{{mediaItem.media_type.toLowerCase()}}"></div>-->
+                                  <!--                            }-->
+                                  <mat-card-title>{{printer.name}}</mat-card-title>
+                                </div>
+                                <button mat-icon-button matSuffix color="primary" type="button"
+                                        (click)="deletePrinter(printer)" (mouseenter)="clearIsHovered()"
+                                        (mouseleave)="clearNowNotHovered()" aria-label="Clear">
+                                  <mat-icon>close</mat-icon>
+                                </button>
+                              </div>
+                              @if (printer.showEndpoints) {
+                                  <mat-card-subtitle class="endpoint-text">{{printer.endpoint}}</mat-card-subtitle>
+                              }
+                              <!--                            <mat-card-subtitle [class]="getTitleAndSubtitleStyleClass()">{{mediaItem.parent}} {{MediaView.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>-->
+                              <!--                            <mat-card-subtitle [class]="getTitleAndSubtitleStyleClass()">{{mediaItem.barcode}} {{MediaView.addBrackets(MediaView.displayQuantity(mediaItem.quantity))}}</mat-card-subtitle>-->
+                              <!--                            <mat-card-subtitle [class]="getTitleAndSubtitleStyleClass()">{{MediaView.addBrackets(mediaItem.lot)}}</mat-card-subtitle>-->
+                            </mat-card-header>
+                          </mat-card>
+                        }
+                        @if (printers.length === 0) {
+                          <mat-card class="error-card" appearance="outlined">
+                            <mat-card-header class="error-card-header">
+                              <mat-card-title>No Printers Found</mat-card-title>
+                              <mat-card-subtitle>Click 'Add Printer'</mat-card-subtitle>
+                            </mat-card-header>
+                          </mat-card>
+                        }
+                      </div>
+                    }
+                </mat-card-content>
+            </div>
+        </mat-card>
+    </div>
+</ion-content>

@@ -10,12 +10,14 @@ import {MediaDetailsComponent} from '@app/pages/media/media-details/media-detail
 import {LotDetailsComponent} from '@app/pages/lot/lot-details/lot-details.component';
 import {LoginComponent} from "@app/pages/login/login.component";
 import {GoogleComponent} from "@app/pages/google/google.component";
+import {PrinterManagementComponent} from '@app/pages/media/printer-management/printer-management.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/media', pathMatch: 'full'},
   {path: 'media', canActivate: [requiresLogin], component: MediaViewComponent},
   {path: 'lot', canActivate: [requiresLogin], component: LotViewComponent},
   {path: 'media/create', canActivate: [requiresLogin], component: MediaDataComponent},
+  {path: 'media/printers', canActivate: [requiresLogin], component: PrinterManagementComponent},
   {path: 'media/edit/:id', canActivate: [requiresLogin], component: MediaEditComponent},
   {path: 'media/:id', canActivate: [requiresLogin], component: MediaDetailsComponent},
   {path: 'lot/create', canActivate: [requiresLogin], component: LotDataComponent},

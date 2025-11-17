@@ -9,6 +9,32 @@ export function requiredField() : ValidatorFn {
         return null
     }
 }
+export function validPrinter(): ValidatorFn {
+    return (control:AbstractControl) : ValidationErrors | null => {
+        let printerName:string = control.value;
+        printerName = printerName.trim();
+        if (printerName === '' || printerName === 'numberOfPrinters' || printerName === 'currentPrinter' || printerName === 'current_user') {
+            return ({invalidPrinterName: true});
+        }
+        if (printerName.startsWith('printer')) {
+            let printerSubstring: string = printerName.substring(7);
+            if (/^\d+$/.test(printerSubstring)) {
+                return ({invalidPrinterName: true});
+            }
+        }
+        if (Number(localStorage.getItem('numberOfPrinters')) > 0) {
+            for (let i = 0; i < Number(localStorage.getItem('numberOfPrinters')); i++) {
+                let currentPrinter = localStorage.getItem('printer'+(i+1).toString());
+                if (currentPrinter) {
+                    if (printerName === currentPrinter.trim()) {
+                        return ({invalidPrinterName: true});
+                    }
+                }
+            }
+        }
+        return null;
+    }
+}
 export function validOrdinal(parentID: number) : ValidatorFn {
     return (control:AbstractControl) : ValidationErrors | null => {
         let ordinal:string = control.value;

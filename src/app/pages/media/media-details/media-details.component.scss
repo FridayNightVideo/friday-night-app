@@ -35,10 +35,24 @@ h2 {
 mat-card-content {
     width: 100%;
 }
+.qr-code-and-printer-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
 .scan-barcode-button {
   background-color: white;
   color: black;
   width: 10em;
+  height: 2.7em;
+  padding-right: 0.1em;
+  padding-left: 0.5em;
+  margin-top: 1em;
+}
+.printer-button {
+  background-color: white;
+  color: black;
+  width: 11em;
   height: 2.7em;
   padding-right: 0.1em;
   padding-left: 0.5em;
@@ -700,9 +714,15 @@ span {
     .view-card {
         min-width: 16.5em;
     }
+    .qr-code-and-printer-wrapper {
+        flex-direction: column;
+    }
     .media-details {
         padding-right: 0.2em;
         padding-left: 0.2em;
+    }
+    .top-label {
+        padding-top: 1.75em;
     }
     //.barcode-label {
     //    width: 41%;

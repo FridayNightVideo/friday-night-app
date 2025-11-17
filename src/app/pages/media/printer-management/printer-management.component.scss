@@ -1,0 +1,228 @@
+.view-screen {
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.5em;
+    overflow-x: auto;
+}
+.view-and-edit-card {
+    width: 43%;
+    min-width: 36em;
+}
+mat-card {
+    margin-left: auto;
+    margin-right: auto;
+    width: 25%;
+    min-width: 30em;
+}
+.printer-card {
+    width: 80%;
+    min-width: 18em;
+    margin-bottom: 0.75em;
+}
+.printer-image {
+  margin-bottom: 0.1em;
+  margin-left: 0.5em;
+  width: 4em;
+  margin-right: 0.4em;
+}
+.printer-icon {
+  font-size: 2.9em;
+  height: 1em;
+  width: 1em;
+}
+mat-card-title {
+    width: 100%;
+}
+.media:hover {
+    cursor: pointer;
+    background-color: rgb(245, 245, 245);
+}
+.media:focus {
+    background-color: rgb(245, 245, 245);
+    outline: none;
+}
+.no-click-media:hover {
+    cursor: pointer;
+    background-color: rgb(250, 249, 253);
+}
+.no-click-media:focus {
+    background-color: rgb(245, 245, 245);
+    outline: none;
+}
+.view-and-edit-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+mat-card-header {
+    width: 100%;
+}
+h2 {
+    padding-bottom: 0.5em;
+    width: 100%;
+    text-align: center;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+}
+mat-card-content {
+    width: 100%;
+}
+.material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+    padding-right: 0.4em;
+    padding-bottom: 0.1em;
+    vertical-align: middle;
+}
+.add-new-button-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1em;
+}
+.add-new-button {
+  background-color: white;
+  color: black;
+  width: 8em;
+  height: 2.7em;
+  padding-right: 0.1em;
+  padding-left: 0.5em;
+  margin-top: 1em;
+  padding-top: 0.2em;
+}
+.back-button {
+  background-color: white;
+  color: black;
+  width: 5em;
+  height: 2.7em;
+  padding-right: 0;
+  padding-left: 0.3em;
+  margin-top: 1em;
+  padding-top: 0.3em;
+  margin-bottom: 0.2em;
+}
+.back-icon {
+    font-size: 1.4em;
+    margin-right: 0;
+}
+.form {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-top: 0.5em;
+}
+mat-form-field {
+    width: 47.5%;
+    min-width: 22em;
+}
+.printer-entry-card {
+    min-width: 16.5em;
+    width: 100%;
+    max-width: 70em;
+}
+.printer-entry-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.printer-card-mat-header {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-top: 0.25em;
+    padding-bottom: 0.25em;
+}
+.printer-card-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.printer-card-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+.endpoint-text {
+    margin-left: 5em;
+}
+.error-card {
+    min-width: 16em;
+    margin-bottom: 0.5em;
+}
+.error-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+}
+@media (min-width: 2350px) {
+    .view-and-edit-card-content {
+        padding-left: 1.5em;
+        padding-right: 1.5em;
+    }
+}
+@media (min-width: 1800px) {
+    .printer-entry-card {
+        width: 64%;
+        max-width: 120em;
+    }
+}
+@media (max-width: 820px) {
+    .form {
+        flex-direction: column;
+    }
+}
+@media (max-width: 695px) {
+    //mat-card-content {
+    //    padding-right: 0;
+    //    width: 95%;
+    //}
+}
+@media (max-width: 650px) {
+    .view-and-edit-card {
+        min-width: 20em;
+    }
+    .full-view-screen {
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 0;
+    }
+    .full-screen-card {
+        border-radius: 0 0 12px 12px;
+        width: 100%;
+    }
+    .printer-card {
+        width: 83%;
+    }
+}
+@media (max-width: 471px) {
+    //h2 {
+    //    padding-right: 0;
+    //    padding-left: 0;
+    //}
+    //mat-card-content {
+    //    padding-left: 0;
+    //}
+}
+@media (max-width: 450px) {
+    .printer-card {
+        width: 95%;
+    }
+}
+@media (max-width: 383px) {
+    mat-form-field {
+        width: 100%;
+        min-width: 18em;
+    }
+}

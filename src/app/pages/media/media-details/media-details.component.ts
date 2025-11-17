@@ -101,6 +101,9 @@ export class MediaDetailsComponent  implements OnInit {
     editMedia() {
         this.router.navigateByUrl(`/media/edit/${this.#mediaID}`).then();
     }
+    managePrinters() {
+        this.router.navigateByUrl('/media/printers').then();
+    }
     viewQRCode() {
         this.mediaService.getMediaQRCode(this.#mediaID).subscribe(qr_code_url => {
             const imageURL = 'data:image/png;base64,' + qr_code_url;

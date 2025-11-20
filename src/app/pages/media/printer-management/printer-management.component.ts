@@ -52,6 +52,7 @@ export class PrinterManagementComponent  implements OnInit {
     protected printers: Printer[] = [];
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
     @ViewChild('name') printerNameField!: ElementRef<HTMLInputElement>;
+    @ViewChild('printerCard') printerCard!: ElementRef;
 
     constructor(private dialogService: DialogService, private snackBar:MatSnackBar, private location: Location) {}
 
@@ -111,7 +112,7 @@ export class PrinterManagementComponent  implements OnInit {
     back() {
         this.location.back();
     }
-    cancel() {
+    cancel(reload: boolean) {
         this.dialogService.open<DialogComponent>(DialogComponent, {
             data: {
                 title: "Cancel Printer Entry",
@@ -123,10 +124,13 @@ export class PrinterManagementComponent  implements OnInit {
             if (dialogRef === 'confirm') {
                 this.printerEntry = false;
                 this.resetFormGroup();
+                if (reload) {
+                    location.reload();
+                }
             }
         });
     }
-    savePrinter() {
+    savePrinter(reload: boolean) {
         if (!this.formGroup.valid) {
             return;
         }
@@ -137,6 +141,9 @@ export class PrinterManagementComponent  implements OnInit {
         this.resetFormGroup();
         this.fillPrinterList();
         this.printerEntry = false;
+        if (reload) {
+            location.reload();
+        }
     }
     addPrinter(printer: Printer) {
         let printerAmount = localStorage.getItem('numberOfPrinters');
@@ -165,7 +172,7 @@ export class PrinterManagementComponent  implements OnInit {
             if (dialogRef === 'confirm') {
                 let successCode = this.printerDeletion(printer);
                 if (successCode === 0) {
-                    this.snackBar.open(`Printer '${printer}' deleted`, 'Dismiss');
+                    this.snackBar.open(`Printer '${printer.name}' deleted`, 'Dismiss');
                 }
                 this.fillPrinterList();
             }
@@ -228,9 +235,9 @@ export class PrinterManagementComponent  implements OnInit {
     handleKeyUp(event: KeyboardEvent) {
         if (event.key === "Enter") {
             if (event.altKey && event.ctrlKey) {
-                this.cancel();
+                this.cancel(true);
             } else if (event.ctrlKey) {
-                this.savePrinter()
+                this.savePrinter(true);
             }
         }
     }

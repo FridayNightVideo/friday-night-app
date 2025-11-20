@@ -33,15 +33,19 @@
                             </mat-form-field>
                         </div>
                         <div class="printer-entry-buttons">
-                            <button class="outlined-button" mat-stroked-button (click)="cancel()">Cancel</button>
-                            <button class="filled-button" mat-flat-button color="primary" (click)="savePrinter()">
+                            <button class="outlined-button" mat-stroked-button (click)="cancel(false)">Cancel</button>
+                            <button class="filled-button" mat-flat-button color="primary" (click)="savePrinter(false)">
                                 Save
                             </button>
                         </div>
                     } @else {
                       <div class="add-new-button-wrapper">
                         <button class="back-button" mat-fab extended (click)="back()">
-                          <mat-icon class="back-icon">arrow_back_ios</mat-icon><span class="back-text">Back</span></button>
+                          <div class="back-button-content">
+                            <mat-icon class="back-icon">arrow_back_ios</mat-icon>
+                            <span style="padding-bottom: 0.4em">Back</span>
+                          </div>
+                        </button>
                         <button class="add-new-button" mat-fab extended (click)="newPrinterEntry()">
                           <span class="material-symbols-outlined">print_add</span>Add New
                         </button>

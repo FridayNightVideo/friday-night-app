@@ -101,15 +101,21 @@ mat-card-content {
   color: black;
   width: 5em;
   height: 2.7em;
-  padding-right: 0;
+  padding-right: 0.4em;
   padding-left: 0.3em;
   margin-top: 1em;
   padding-top: 0.3em;
   margin-bottom: 0.2em;
 }
+.back-button-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
 .back-icon {
     font-size: 1.4em;
-    margin-right: 0;
+    //margin-right: 0;
 }
 .form {
     display: flex;
@@ -136,8 +142,7 @@ mat-form-field {
 .printer-card-mat-header {
     display: flex;
     flex-direction: column-reverse;
-    padding-top: 0.25em;
-    padding-bottom: 0.25em;
+    padding: 0 0 0.25em;
 }
 .printer-card-header {
     display: flex;
@@ -145,6 +150,8 @@ mat-form-field {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
 }
 .printer-card-content {
     display: flex;

@@ -13,6 +13,7 @@ import {CapacitorScan, CapacitorScanEnabled} from '@app/helpers/barcode.helper';
 import {DomSanitizer} from '@angular/platform-browser';
 import {debounceTime} from 'rxjs';
 import {SocialLogin} from "@capgo/capacitor-social-login";
+import {Platform} from '@angular/cdk/platform';
 
 @Component({
     selector: 'app-navbar',
@@ -42,13 +43,15 @@ export class NavbarComponent implements OnInit {
     protected readonly window = window;
     protected capacitorScanEnabled: boolean = false;
     protected searchControl: FormControl<string> = new FormControl<any>('');
+    #isAndroid: boolean = false;
     @ViewChild('searchbar') private searchbar!: ElementRef<HTMLInputElement>;
-    constructor(protected router: Router, private auth: AuthenticationService) {
+    constructor(protected router: Router, private auth: AuthenticationService, private platform: Platform) {
         const iconRegistry = inject(MatIconRegistry);
         const sanitizer = inject(DomSanitizer);
         iconRegistry.addSvgIcon('barcode_scanner', sanitizer.bypassSecurityTrustResourceUrl('assets/barcode_scanner.svg'));
     }
     ngOnInit() {
+        this.#isAndroid = this.platform.ANDROID;
         if (this.displaySearchbar) {
             if (this.displayBarcodeScanner) {
                 CapacitorScanEnabled().then(result => {
@@ -126,6 +129,11 @@ export class NavbarComponent implements OnInit {
         }).then(() => {
             this.auth.logout();
             this.router.navigateByUrl('/login').then();
+        }).catch(() => {
+            if (this.#isAndroid) {
+                this.auth.logout();
+                this.router.navigateByUrl('/login').then();
+            }
         });
     }
     handleKeyUp(event: KeyboardEvent) {

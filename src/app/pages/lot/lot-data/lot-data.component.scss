@@ -110,32 +110,10 @@ textarea {
     .button-container {
         justify-content: space-between;
     }
-    .form-button {
-        width: 3em;
-    }
-    .save-and-new {
-        width: 9.9em;
-    }
 }
 @media (max-width: 376px) {
-    //mat-card {
-    //    min-width: 16.5em;
-    //}
-    //mat-form-field {
-    //    min-width: 15em;
-    //}
-    //.description-wrapper {
-    //    width: 94%;
-    //}
     .button-container {
         justify-content: space-between;
-    }
-    .form-button {
-        width: 3em;
-        padding: 10px;
-    }
-    .save-and-new {
-        width: 40%;
     }
     .outlined-button, .filled-button {
         width: 3em;
@@ -144,15 +122,3 @@ textarea {
         width: 40%;
     }
 }
-//@media (max-width: 367px) and (max-height: 580px) {
-//    mat-card {
-//        padding-left: 5px;
-//        padding-right: 5px;
-//    }
-//    .button-container {
-//        width: 95%;
-//    }
-//    .save-and-new {
-//        width: 35%;
-//    }
-//}

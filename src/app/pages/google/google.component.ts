@@ -14,7 +14,8 @@ export class GoogleComponent  implements OnInit {
   constructor(private platform: Platform) { }
 
   async ngOnInit() {
-      this.#iosDevice = this.platform.IOS;
+      this.#iosDevice = this.platform.IOS; // checking if device is IOS device, as will have to use IOS client id to sign in with Google
+      // initialising the Google login
       if (this.#iosDevice) {
           await SocialLogin.initialize({
               google: {

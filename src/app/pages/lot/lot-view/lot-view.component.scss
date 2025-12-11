@@ -2,8 +2,6 @@
     flex-direction: row;
     flex-wrap: wrap;
     display: flex;
-    //align-items: center;
-    //align-items: center;
     align-items: stretch;
     align-content: flex-start;
     justify-content: space-around;
@@ -13,19 +11,7 @@
 .error-card-layout {
     justify-content: center;
 }
-//.gallery {
-//    display: flex;
-//    flex-wrap: wrap;
-//    flex-direction: row;
-//    align-items: stretch;
-//    align-content: flex-start;
-//    justify-content: flex-start;
-//    padding: 1.5em;
-//    overflow-x: auto;
-//}
 mat-card {
-    //margin-top: 0.5em;
-    //margin-bottom: 0.5em;
     margin: 0.5em;
     width: 25vw;
     min-width: 16.53em;
@@ -87,12 +73,6 @@ mat-card-content {
         width: 29.76em;
     }
 }
-@media (max-width: 700px) {
-    //mat-card {
-    //    //width: 26.46em;
-    //    width: 100%;
-    //}
-}
 @media (max-width: 530px) {
     mat-card {
         width: 100%;
@@ -110,16 +90,12 @@ mat-card-content {
     }
 }
 @media (max-width: 495px) {
-    //mat-card {
-    //    width: 19.5em;
-    //}
     .header-text {
         width: 78%;
     }
 }
 @media (max-width: 367px) {
     mat-card {
-        //width: 17.5em;
         margin-left: auto;
         margin-right: auto;
     }
@@ -128,9 +104,6 @@ mat-card-content {
     }
 }
 @media (max-width: 335px) {
-    //mat-card {
-    //    //width: 16.53em;
-    //}
     mat-card-header {
         padding-right: 0.4em;
     }

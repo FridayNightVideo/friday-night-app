@@ -22,15 +22,15 @@ mat-card {
     margin-bottom: 0.75em;
 }
 .printer-image {
-  margin-bottom: 0.1em;
-  margin-left: 0.5em;
-  width: 4em;
-  margin-right: 0.4em;
+    margin-bottom: 0.1em;
+    margin-left: 0.5em;
+    width: 4em;
+    margin-right: 0.4em;
 }
 .printer-icon {
-  font-size: 2.9em;
-  height: 1em;
-  width: 1em;
+    font-size: 2.9em;
+    height: 1em;
+    width: 1em;
 }
 mat-card-title {
     width: 100%;
@@ -80,32 +80,32 @@ mat-card-content {
     vertical-align: middle;
 }
 .add-new-button-wrapper {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 1em;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1em;
 }
 .add-new-button {
-  background-color: white;
-  color: black;
-  width: 8em;
-  height: 2.7em;
-  padding-right: 0.1em;
-  padding-left: 0.5em;
-  margin-top: 1em;
-  padding-top: 0.2em;
+    background-color: white;
+    color: black;
+    width: 8em;
+    height: 2.7em;
+    padding-right: 0.1em;
+    padding-left: 0.5em;
+    margin-top: 1em;
+    padding-top: 0.2em;
 }
 .back-button {
-  background-color: white;
-  color: black;
-  width: 5em;
-  height: 2.7em;
-  padding-right: 0.4em;
-  padding-left: 0.3em;
-  margin-top: 1em;
-  padding-top: 0.3em;
-  margin-bottom: 0.2em;
+    background-color: white;
+    color: black;
+    width: 5em;
+    height: 2.7em;
+    padding-right: 0.4em;
+    padding-left: 0.3em;
+    margin-top: 1em;
+    padding-top: 0.3em;
+    margin-bottom: 0.2em;
 }
 .back-button-content {
     display: flex;
@@ -115,7 +115,6 @@ mat-card-content {
 }
 .back-icon {
     font-size: 1.4em;
-    //margin-right: 0;
 }
 .form {
     display: flex;
@@ -190,12 +189,6 @@ mat-form-field {
         flex-direction: column;
     }
 }
-@media (max-width: 695px) {
-    //mat-card-content {
-    //    padding-right: 0;
-    //    width: 95%;
-    //}
-}
 @media (max-width: 650px) {
     .view-and-edit-card {
         min-width: 20em;
@@ -212,15 +205,6 @@ mat-form-field {
     .printer-card {
         width: 83%;
     }
-}
-@media (max-width: 471px) {
-    //h2 {
-    //    padding-right: 0;
-    //    padding-left: 0;
-    //}
-    //mat-card-content {
-    //    padding-left: 0;
-    //}
 }
 @media (max-width: 450px) {
     .printer-card {

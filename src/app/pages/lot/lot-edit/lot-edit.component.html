@@ -2,15 +2,15 @@
     <app-navbar currentPage="lot"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-    <div #viewpoint [class]="getViewpointStyleClass()">
-        <mat-card [class]="getCardStyleCard()">
+    <div #viewpoint class="view-screen full-screen">
+        <mat-card class="full-screen-card">
             <div class="card-without-buttons">
                 <mat-card-header>
                     <h2>{{lot.title}}</h2>
                 </mat-card-header>
                 <mat-card-content>
                     <div class="form" [formGroup]="formGroup">
-                        <mat-form-field [class]="getFieldStyleClass()" appearance="outline">
+                        <mat-form-field class="full-screen-field" appearance="outline">
                             <mat-label>Title</mat-label>
                             <input #title matInput placeholder="Name of content..." formControlName="title" (keyup)="handleKeyUp($event)">
                             <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('title')?.value"
@@ -21,7 +21,7 @@
                                 <mat-error>{{fieldErrors['title']}}</mat-error>
                             }
                         </mat-form-field>
-                        <mat-form-field [class]="getFieldStyleClass('description-wrapper')" appearance="outline">
+                        <mat-form-field class="full-screen-field" appearance="outline">
                             <mat-label>Description</mat-label>
                             <textarea matInput class="description-input-field" maxlength="1000" placeholder="Description of lot..."
                                       formControlName="lot_description" (keyup)="handleKeyUp($event)"></textarea>
@@ -32,7 +32,7 @@
                                 <mat-error>{{fieldErrors['lot_description']}}</mat-error>
                             }
                         </mat-form-field>
-                        <mat-form-field [class]="getFieldStyleClass('cost')" appearance="outline">
+                        <mat-form-field class="cost full-screen-field" appearance="outline">
                             <mat-label>Cost</mat-label>
                             <input matInput placeholder="Cost of lot..." formControlName="cost" (keyup)="handleKeyUp($event)">
                             <button mat-icon-button matSuffix color="primary" type="button" [disabled]="!formGroup.get('cost')?.value"
@@ -44,7 +44,7 @@
                             }
                         </mat-form-field>
                         <p-floatlabel variant="on">
-                            <p-datePicker [readonlyInput]="iosDevice" [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle" size="large" dateFormat="dd/mm/yy" iconDisplay="input"
+                            <p-datePicker [readonlyInput]="nativeDevice" [inputStyle]="datepickerStyle" [panelStyle]="datepickerPanelStyle" size="large" dateFormat="dd/mm/yy" iconDisplay="input"
                                           [showIcon]="true" [showButtonBar]="true" [minDate]="minDate" [maxDate]="maxDate" placeholder=""
                                           formControlName="acquisition_date" (onFocus)="addDatePlaceholder()" (onBlur)="removeDatePlaceholder()"
                                           appendTo="body" (keyup)="handleKeyUp($event)"></p-datePicker>
@@ -54,11 +54,11 @@
                 </mat-card-content>
             </div>
             <div class="button-container">
-                <button [class]="getButtonStyleClass('cancel-button')" mat-stroked-button (click)="cancel()">Cancel</button>
-                <button [class]="getButtonStyleClass('delete-button')" mat-stroked-button (click)="deleteLot()">
+                <button class="full-screen-button cancel-button" mat-stroked-button (click)="cancel()">Cancel</button>
+                <button class="full-screen-button delete-button" mat-stroked-button (click)="deleteLot()">
                     Delete
                 </button>
-                <button [class]="getButtonStyleClass('save-button')" [disabled]="!validate()" mat-flat-button color="primary" (click)="saveUpdatedLot()">Save</button>
+                <button class="full-screen-button save-button" [disabled]="!validate()" mat-flat-button color="primary" (click)="saveUpdatedLot()">Save</button>
             </div>
         </mat-card>
     </div>

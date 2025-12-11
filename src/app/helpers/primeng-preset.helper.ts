@@ -1,7 +1,7 @@
 import {definePreset} from '@primeng/themes';
 import Material from '@primeng/themes/material';
 
-
+// preset for primeng datepicker and floatlabel for datepicker
 const customPreset = definePreset(Material, {
     semantic: {
         primary: {

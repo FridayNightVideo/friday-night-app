@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {IonApp, IonContent, IonHeader, IonRouterOutlet} from '@ionic/angular/standalone';
+import {IonApp, IonRouterOutlet} from '@ionic/angular/standalone';
 
 import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';

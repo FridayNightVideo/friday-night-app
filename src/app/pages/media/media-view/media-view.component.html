@@ -22,16 +22,16 @@
                     } @else {
                         <div mat-card-avatar class="{{mediaItem.media_type.toLowerCase()}}"></div>
                     }
-                    <mat-card-title [class]="getTitleAndSubtitleStyleClass()">
+                    <mat-card-title class="full-screen-headings">
                         @if (mediaItem.is_working) {
                             <mat-icon class="is-working-icon">verified</mat-icon>
                         } @else {
                             <mat-icon class="not-working-icon">dangerous</mat-icon>
                         }{{mediaItem.title}}
                     </mat-card-title>
-                    <mat-card-subtitle [class]="getTitleAndSubtitleStyleClass()">{{mediaItem.parent}} {{MediaView.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>
-                    <mat-card-subtitle [class]="getTitleAndSubtitleStyleClass()">{{mediaItem.barcode}} {{MediaView.addBrackets(MediaView.displayQuantity(mediaItem.quantity))}}</mat-card-subtitle>
-                    <mat-card-subtitle [class]="getTitleAndSubtitleStyleClass()">{{MediaView.addBrackets(mediaItem.lot)}}</mat-card-subtitle>
+                    <mat-card-subtitle class="full-screen-headings">{{mediaItem.parent}} {{MediaView.addBrackets(mediaItem.ordinal)}}</mat-card-subtitle>
+                    <mat-card-subtitle class="full-screen-headings">{{mediaItem.barcode}} {{MediaView.addBrackets(MediaView.displayQuantity(mediaItem.quantity))}}</mat-card-subtitle>
+                    <mat-card-subtitle class="full-screen-headings">{{MediaView.addBrackets(mediaItem.lot)}}</mat-card-subtitle>
                 </mat-card-header>
             </mat-card>
         }

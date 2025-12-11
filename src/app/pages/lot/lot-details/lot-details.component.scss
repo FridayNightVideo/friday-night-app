@@ -58,30 +58,6 @@ span {
     padding-right: 2%;
     text-decoration: underline;
 }
-//.title-label {
-//    width: 12%;
-//}
-//.title-value {
-//    width: 88%;
-//}
-//.description-label {
-//    width: 25%;
-//}
-//.description-value {
-//    width: 75%;
-//}
-//.cost-label {
-//    width: 12%;
-//}
-//.cost-value {
-//    width: 88%;
-//}
-//.acquisition-date-label {
-//    width: 34%;
-//}
-//.acquisition-date-value {
-//    width: 66%;
-//}
 .full-screen-title-label {
     width: 12%;
 }
@@ -128,18 +104,6 @@ span {
     }
 }
 @media (min-width: 2100px) {
-    //.description-label {
-    //    width: 23%;
-    //}
-    //.description-value {
-    //    width: 77%;
-    //}
-    //.acquisition-date-label {
-    //    width: 32%;
-    //}
-    //.acquisition-date-value {
-    //    width: 68%;
-    //}
     .full-screen-description-label {
         width: 23%;
     }
@@ -160,7 +124,6 @@ span {
         padding-top: 0;
     }
     mat-card {
-        //min-width: 25em;
         min-width: 16.5em;
         width: 98%;
     }
@@ -169,30 +132,6 @@ span {
         width: 100%;
         padding-left: 20px;
         padding-right: 20px;
-    }
-    .title-label {
-        width: 15%;
-    }
-    .title-value {
-        width: 85%;
-    }
-    .description-label {
-        width: 31.5%;
-    }
-    .description-value {
-        width: 68.5%;
-    }
-    .cost-label {
-        width: 16%;
-    }
-    .cost-value {
-        width: 84%;
-    }
-    .acquisition-date-label {
-        width: 43%;
-    }
-    .acquisition-date-value {
-        width: 57%;
     }
     .full-screen-title-label {
         width: 2.8em;
@@ -219,81 +158,13 @@ span {
         width: 57%;
     }
 }
-@media (max-width: 456px) {
-    //mat-card {
-    //    min-width: 20em;
-    //}
-    .title-label {
-        width: 19%;
-    }
-    .title-value {
-        width: 81%;
-    }
-    .description-label {
-        width: 40%;
-    }
-    .description-value {
-        width: 60%;
-    }
-    .cost-label {
-        width: 20%;
-    }
-    .cost-value {
-        width: 80%;
-    }
-    .acquisition-date-label {
-        width: 55%;
-    }
-    .acquisition-date-value {
-        width: 45%;
-    }
-    .delete-button-non-full-screen {
+@media (max-width: 430px) {
+    .full-screen-delete-button {
         margin-right: 1.4em;
         width: 5.4em;
     }
-    .button {
-        width: 5em;
-    }
-}
-@media (max-width: 430px) {
-  .full-screen-delete-button {
-    margin-right: 1.4em;
-    width: 5.4em;
-  }
 }
 @media (max-width: 376px) {
-    //mat-card {
-    //    min-width: 16.5em;
-    //}
-    .non-full-screen-card-content {
-        padding-left: 0;
-        padding-right: 0;
-    }
-    .title-label {
-        width: 24%;
-    }
-    .title-value {
-        width: 76%;
-    }
-    .description-label {
-        width: 49%;
-    }
-    .description-value {
-        width: 51%;
-    }
-    .cost-label {
-        width: 24%;
-    }
-    .cost-value {
-        width: 76%;
-    }
-    .acquisition-date-label {
-        width: 48%;
-    }
-    .acquisition-date-value {
-        padding-top: 1.2em;
-        width: 52%;
-    }
     .full-screen-description-value {
         width: 70%;
     }
@@ -303,20 +174,13 @@ span {
     .full-screen-acquisition-date-value {
         padding-top: 1.2em;
     }
-    .delete-button-non-full-screen {
+}
+@media (max-width: 350px) {
+    .full-screen-delete-button {
         margin-right: 1em;
         width: 4.8em;
     }
-    .button {
+    .full-screen-button {
         width: 4.5em;
     }
-}
-@media (max-width: 350px) {
-  .full-screen-delete-button {
-      margin-right: 1em;
-      width: 4.8em;
-  }
-  .full-screen-button {
-      width: 4.5em;
-  }
 }

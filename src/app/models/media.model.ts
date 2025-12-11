@@ -11,9 +11,11 @@ export class Media {
                 public title: string = ''
     ) {
     }
-    public static assign(m: Media | any) {
-        const newObj = Object.assign(new Media(), m);
 
-        return newObj;
+    // function to assign values to Media object
+    public static assign(m: Media | any) {
+        const newObj = Object.assign(new Media(), m); // assigning media values to Media object
+
+        return newObj; // returning Media object
     }
 }

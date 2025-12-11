@@ -2,13 +2,13 @@
     <app-navbar currentPage="lot"></app-navbar>
 </ion-header>
 <ion-content>
-    <div #viewpoint [class]="getViewpointStyleClass()">
-        <mat-card [class]="getCardStyleCard()">
+    <div #viewpoint class="view-screen full-screen">
+        <mat-card class="full-screen-card">
             <div class="view-card-content">
                 <mat-card-header>
                     <h2>{{lot.title}}</h2>
                 </mat-card-header>
-                <mat-card-content [class]="getMatCardContentStyleClass()">
+                <mat-card-content>
                     <div class="lot-details">
                         <div class="lot-detail" style="padding-top: 1em;">
                             <span [class]="getLabelAndValueStyleClass('title', 'label')">Title:</span>

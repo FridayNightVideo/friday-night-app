@@ -1,5 +1,4 @@
 .view-screen {
-    //flex-direction: column;
     flex-direction: row;
     flex-wrap: wrap;
     height: 100%;
@@ -8,7 +7,6 @@
     align-content: flex-start;
     justify-content: space-around;
     display: flex;
-    //align-items: center;
     padding: 1.5em;
     overflow-x: auto;
 }
@@ -16,10 +14,7 @@
     justify-content: center;
 }
 mat-card {
-    //margin-top: 0.5em;
-    //margin-bottom: 0.5em;
     margin: 0.5em;
-    //width: 35%;
     width: 30%;
     min-width: 41em;
     padding-bottom: 0.5em;
@@ -102,7 +97,6 @@ mat-card-header {
 }
 mat-card-title, mat-card-subtitle {
     min-width: 25.3em;
-    //width: 29.5vw;
     width: 25vw;
 }
 .is-working-icon {
@@ -127,18 +121,11 @@ mat-card-title, mat-card-subtitle {
         margin-top: 0;
         margin-bottom: 0;
     }
-    .searchbar-field {
-        min-width: 27em;
-    }
     mat-card {
         width: 100%;
         min-width: 19.9em;
         margin-right: 0;
         margin-left: 0;
-        //min-width: 35em;
-    }
-    .headings {
-        width: 70vw;
     }
     .full-screen-headings {
         width: 76vw;
@@ -150,40 +137,12 @@ mat-card-title, mat-card-subtitle {
         min-width: 14.3em;
     }
 }
-@media (max-width: 615px) {
-    .searchbar-field {
-        min-width: 23em;
-    }
-    //mat-card {
-    //    min-width: 30em;
-    //}
-    //.media-info {
-    //    padding-left: 0;
-    //}
-    //mat-card-title, mat-card-subtitle {
-    //    min-width: 18em;
-    //}
-}
 @media (max-width: 550px) {
     mat-card-title, mat-card-subtitle {
         width: 70vw;
     }
 }
-@media (max-width: 535px) {
-    .searchbar-field {
-        min-width: 18.5em;
-    }
-    //mat-card {
-    //    min-width: 25em;
-    //}
-    //mat-card-title, mat-card-subtitle {
-    //    min-width: 14.5em;
-    //}
-}
 @media (max-width: 456px) {
-    .searchbar-field {
-        min-width: 13.5em;
-    }
     mat-card {
         min-width: 19.9em;
     }
@@ -210,25 +169,8 @@ mat-card-title, mat-card-subtitle {
         width: 2.2em;
         height: 1.5em;
     }
-    //mat-card-title {
-    //    min-width: 11.8em;
-    //}
-    //mat-card-subtitle {
-    //    min-width: 16em;
-    //}
 }
 @media (max-width: 375px) {
-    .non-full-screen {
-        padding-left: 1em;
-        padding-right: 1em;
-    }
-    .searchbar-field {
-        min-width: 12.5em;
-    }
-    .add-button {
-        width: 1.5em;
-        padding: 0 0 0 0.3em;
-    }
     mat-card {
         min-width: 17.5em;
     }

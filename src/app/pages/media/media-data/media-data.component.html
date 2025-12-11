@@ -3,8 +3,8 @@
 </ion-header>
 <ion-content [fullscreen]="true">
     @if (!enteredBarcode) {
-        <div [class]="getViewpointStyleClass('initial-view')">
-            <mat-card [class]="getCardStyleClass('initial')">
+        <div class="initial-view-screen full-initial-view-screen">
+            <mat-card class="full-screen-initial-card">
                 <div class="barcode-entry-card">
                     <mat-card-header>
                         <h2>Add New Media</h2>
@@ -43,13 +43,13 @@
             </mat-card>
         </div>
     } @else {
-        <div #viewpoint [class]="getViewpointStyleClass('data-entry')">
-            <mat-card [class]="getCardStyleClass('data-entry')">
+        <div #viewpoint class="data-entry-screen full-data-entry-screen">
+            <mat-card class="data-entry-card full-screen-card">
                 <div class="data-entry">
-                    <mat-card-header [class]="getCardHeaderStyleClass()">
+                    <mat-card-header class="data-entry-header">
                         <h2>Add New Media</h2>
                     </mat-card-header>
-                    <mat-card-content [class]="getCardContentStyleClass()">
+                    <mat-card-content>
                         <div class="form" [formGroup]="formGroup">
                             <mat-form-field class="barcode-data-entry-field" appearance="outline">
                                 <mat-label>Barcode</mat-label>

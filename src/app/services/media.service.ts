@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {CacheHelper, CoreService} from '@devfu/common';
 import {HttpClient} from '@angular/common/http';
 import {Media} from '@app/models/media.model';
-import {Observable, retry} from 'rxjs';
+import {Observable} from 'rxjs';
 import {MediaView} from '@app/models/media-view.model';
 
 @Injectable({
@@ -29,9 +29,11 @@ export class MediaService extends CoreService {
         }));
     }
     getMedia(mediaID: number): Observable<Media> {
+        this.cache.invalidate(mediaID);
         return this.cache.return(mediaID, this.http.get<Media>(this.endpoint(mediaID), this.options));
     }
     getMediaIDFromAssetTag(assetTag: string): Observable<number> {
+        this.cache.invalidateCollection();
         return this.http.get<number>(this.buildEndpoint('media', 'qrscan'), {
             params: {
                 assetTag: assetTag
@@ -39,9 +41,11 @@ export class MediaService extends CoreService {
         });
     }
     getMediaQRCode(mediaID: number): Observable<string> {
+        this.cache.invalidate(mediaID);
         return this.http.get<string>(this.buildEndpoint('media', 'qrview', mediaID));
     }
     getMediaAssetTag(mediaID: number): Observable<string> {
+        this.cache.invalidate(mediaID);
         return this.http.get<string>(this.buildEndpoint('media', 'assettag', mediaID));
     }
     getMediaDetails(mediaID: number): Observable<MediaView> {
@@ -73,6 +77,7 @@ export class MediaService extends CoreService {
         }));
     }
     getMediaCount(filter: string): Observable<number> {
+        this.cache.invalidateCollection();
         return this.http.get<number>(this.buildEndpoint('media', 'count'), {
             params: {
                 q: filter

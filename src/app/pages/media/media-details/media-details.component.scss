@@ -41,22 +41,22 @@ mat-card-content {
     justify-content: space-between;
 }
 .scan-barcode-button {
-  background-color: white;
-  color: black;
-  width: 10em;
-  height: 2.7em;
-  padding-right: 0.1em;
-  padding-left: 0.5em;
-  margin-top: 1em;
+    background-color: white;
+    color: black;
+    width: 10em;
+    height: 2.7em;
+    padding-right: 0.1em;
+    padding-left: 0.5em;
+    margin-top: 1em;
 }
 .printer-button {
-  background-color: white;
-  color: black;
-  width: 11em;
-  height: 2.7em;
-  padding-right: 0.1em;
-  padding-left: 0.5em;
-  margin-top: 1em;
+    background-color: white;
+    color: black;
+    width: 11em;
+    height: 2.7em;
+    padding-right: 0.1em;
+    padding-left: 0.5em;
+    margin-top: 1em;
 }
 .media-details {
     display: flex;
@@ -94,7 +94,6 @@ mat-card-content {
 .media-detail-right-is-working {
     display: flex;
     flex-direction: row;
-    //padding-top: 3.8em;
     padding-top: 2.5em;
     width: 49%;
 }
@@ -134,7 +133,6 @@ span {
 }
 .media-condition-value {
     width: 70%;
-    //padding-top: 1.3em;
 }
 .is-working-label {
     width: 22%;
@@ -170,12 +168,11 @@ span {
         width: 32%;
     }
     .media-condition-value {
-       width: 68%;
+        width: 68%;
     }
 }
 @media (max-width: 1126px) {
     .view-card {
-        //min-width: 55em;
         min-width: 16.5em;
         width: 98%;
     }
@@ -213,12 +210,6 @@ span {
     .media-type-value {
         width: 71%;
     }
-    //.media-condition-label {
-    //    width: 25%;
-    //}
-    //.media-condition-value {
-    //    width: 75%;
-    //}
     .media-condition-label {
         width: 39.5%;
     }
@@ -233,9 +224,6 @@ span {
     }
 }
 @media (max-width: 935px) {
-    //.view-card {
-    //    min-width: 45em;
-    //}
     .barcode-label {
         width: 14%;
         padding-right: 2.5%;
@@ -296,9 +284,6 @@ span {
     }
 }
 @media (max-width: 775px) {
-    //.view-card {
-    //    min-width: 40em;
-    //}
     .barcode-label {
         width: 16%;
         padding-right: 3%;
@@ -347,9 +332,6 @@ span {
     }
 }
 @media (max-width: 695px) {
-    //.view-card {
-    //    min-width: 37em;
-    //}
     .barcode-label {
         width: 17%;
     }
@@ -397,9 +379,6 @@ span {
     }
 }
 @media (max-width: 647px) {
-    //.view-card {
-    //    min-width: 26em;
-    //}
     mat-card {
         min-width: 25em;
     }
@@ -408,7 +387,6 @@ span {
         padding-left: 0.5em;
     }
     .barcode-label {
-        //width: 25%;
         width: 20%;
         padding-right: 3.5%;
     }
@@ -422,36 +400,30 @@ span {
         width: 48%;
     }
     .title-label {
-        //width: 31.5%;
         width: 26%;
     }
     .title-value {
         width: 74%;
     }
     .parent-label {
-        //width: 42%;
         width: 34%;
     }
     .parent-value {
         width: 66%;
     }
     .lot-label {
-        //width: 26%;
         width: 22%;
     }
     .lot-value {
         width: 78%;
     }
     .media-type-label {
-        //width: 40%;
         width: 52%;
     }
     .media-type-value {
         width: 48%;
-        //padding-top: 1.25em;
     }
     .media-condition-label {
-        //width: 57%;
         width: 45%;
     }
     .media-condition-value {
@@ -461,7 +433,6 @@ span {
         width: 45%;
     }
     .is-working-label {
-        //width: 65%;
         width: 51%;
     }
     .is-working-value {
@@ -480,26 +451,21 @@ span {
     }
     .full-screen-barcode-label {
         width: 4.5em;
-        //width: 5em;
         margin-right: 0.5em;
         padding-right: 0;
     }
     .full-screen-barcode-value {
-        //width: 76%;
         width: 81%;
     }
     .full-screen-title-label {
-        //width: 3.5em;
         width: 3em;
         padding-right: 0;
         margin-right: 0.5em;
     }
     .full-screen-title-value {
-        //width: 70%;
         width: 75%;
     }
     .full-screen-parent-label {
-        //width: 4.5em;
         width: 4em;
         padding-right: 0;
         margin-right: 0.5em;
@@ -508,7 +474,6 @@ span {
         width: 75%;
     }
     .full-screen-lot-label {
-        //width: 3em;
         width: 2.5em;
         padding-right: 0;
         margin-right: 0.5em;
@@ -517,7 +482,6 @@ span {
         width: 80%;
     }
     .full-screen-media-type-label {
-        //width: 7em;
         width: 6em;
         padding-right: 0;
         margin-right: 0.5em;
@@ -527,17 +491,14 @@ span {
         padding-top: 0;
     }
     .full-screen-media-condition-label {
-        //width: 6em;
         width: 5.5em;
         padding-right: 0;
         margin-right: 0.5em;
     }
     .full-screen-media-condition-value {
-        //width: 55%;
         width: 60%;
     }
     .full-screen-is-working-label {
-        //width: 6.5em;
         width: 5.75em;
         padding-right: 0;
         margin-right: 0.5em;
@@ -547,9 +508,6 @@ span {
     }
 }
 @media (max-width: 471px) {
-    //.view-card {
-    //    min-width: 19em;
-    //}
     .delete-button {
         width: 5em;
         margin-right: 2em;
@@ -574,58 +532,12 @@ span {
         width: 100%;
         padding-top: 2.5em;
     }
-    //.barcode-label {
-    //    width: 34%;
-    //}
-    //.barcode-value {
-    //    width: 66%;
-    //}
-    //.label {
-    //    padding-right: 5%;
-    //}
-    //.title-label {
-    //    width: 22%;
-    //}
-    //.title-value {
-    //    width: 78%;
-    //}
-    //.parent-label {
-    //    width: 30%;
-    //}
-    //.parent-value {
-    //    width: 70%;
-    //}
-    //.lot-label {
-    //    width: 18%;
-    //}
-    //.lot-value {
-    //    width: 82%;
-    //}
-    //.media-type-label {
-    //    width: 43%;
-    //}
-    //.media-type-value {
-    //    width: 57%;
-    //    padding-top: 0;
-    //}
-    //.media-condition-label {
-    //    width: 40%;
-    //}
-    //.media-condition-value {
-    //    width: 60%;
-    //}
     .full-screen-title-value {
         width: 88%;
     }
     .full-screen-media-condition-value {
         width: 65%;
     }
-    //.is-working-label {
-    //    width: 40%;
-    //}
-    //.is-working-value {
-    //    width: 60%;
-    //}
     .card-buttons {
         padding-left: 0;
         padding-right: 0.3em;
@@ -653,9 +565,6 @@ span {
     mat-card {
         min-width: 18.5em;
     }
-    .view-and-edit-card {
-        min-width: 16.5em;
-    }
     .delete-button {
         width: 4em;
     }
@@ -667,48 +576,6 @@ span {
     .view-card {
         min-width: 18.5em;
     }
-    //.barcode-label {
-    //    width: 35%;
-    //}
-    //.barcode-value {
-    //    width: 65%;
-    //}
-    //.title-label {
-    //    width: 23%;
-    //}
-    //.title-value {
-    //    width: 77%;
-    //}
-    //.parent-label {
-    //    width: 30%;
-    //}
-    //.parent-value {
-    //    width: 70%;
-    //}
-    //.lot-label {
-    //    width: 19%;
-    //}
-    //.lot-value {
-    //    width: 81%;
-    //}
-    //.media-type-label {
-    //    width: 44%;
-    //}
-    //.media-type-value {
-    //    width: 56%;
-    //}
-    //.media-condition-label {
-    //    width: 41%;
-    //}
-    //.media-condition-value {
-    //    width: 59%;
-    //}
-    //.is-working-label {
-    //    width: 41%;
-    //}
-    //.is-working-value {
-    //    width: 59%;
-    //}
 }
 @media (max-width: 352px) {
     .view-card {
@@ -724,52 +591,6 @@ span {
     .top-label {
         padding-top: 1.75em;
     }
-    //.barcode-label {
-    //    width: 41%;
-    //    padding-right: 4%;
-    //}
-    //.barcode-value {
-    //    width: 59%;
-    //}
-    //.label {
-    //    padding-right: 6%;
-    //}
-    //.title-label {
-    //    width: 27%;
-    //}
-    //.title-value {
-    //    width: 73%;
-    //}
-    //.parent-label {
-    //    width: 36%;
-    //}
-    //.parent-value {
-    //    width: 64%;
-    //}
-    //.lot-label {
-    //    width: 22%;
-    //}
-    //.lot-value {
-    //    width: 78%;
-    //}
-    //.media-type-label {
-    //    width: 51%;
-    //}
-    //.media-type-value {
-    //    width: 49%;
-    //}
-    //.media-condition-label {
-    //    width: 48%;
-    //}
-    //.media-condition-value {
-    //    width: 52%;
-    //}
-    //.is-working-label {
-    //    width: 48%;
-    //}
-    //.is-working-value {
-    //    width: 52%;
-    //}
     .button-row {
         width: 8em;
         margin-right: 0.8em;

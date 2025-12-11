@@ -19,20 +19,20 @@ import {Platform} from '@angular/cdk/platform';
     selector: 'app-navbar',
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.scss'],
-  imports: [
-    MatCardModule,
-    MatToolbarModule,
-    IonToolbar,
-    FormsModule,
-    MatFabButton,
-    MatFormField,
-    MatIcon,
-    MatIconButton,
-    MatInput,
-    MatMiniFabButton,
-    MatSuffix,
-    ReactiveFormsModule
-  ]
+    imports: [
+        MatCardModule,
+        MatToolbarModule,
+        IonToolbar,
+        FormsModule,
+        MatFabButton,
+        MatFormField,
+        MatIcon,
+        MatIconButton,
+        MatInput,
+        MatMiniFabButton,
+        MatSuffix,
+        ReactiveFormsModule
+    ]
 })
 export class NavbarComponent implements OnInit {
     @Input() currentPage: string = '';
@@ -46,36 +46,42 @@ export class NavbarComponent implements OnInit {
     #isAndroid: boolean = false;
     @ViewChild('searchbar') private searchbar!: ElementRef<HTMLInputElement>;
     constructor(protected router: Router, private auth: AuthenticationService, private platform: Platform) {
+        // adding barcode scanner icon for button
         const iconRegistry = inject(MatIconRegistry);
         const sanitizer = inject(DomSanitizer);
         iconRegistry.addSvgIcon('barcode_scanner', sanitizer.bypassSecurityTrustResourceUrl('assets/barcode_scanner.svg'));
     }
     ngOnInit() {
-        this.#isAndroid = this.platform.ANDROID;
+        this.#isAndroid = this.platform.ANDROID; // checking if device being used is Android, which is needed, as logout performs slightly differently for Android devices
+        // if searchbar is displayed is navbar, which identifies lot and media view pages from other pages)
         if (this.displaySearchbar) {
+            // if barcode scanner is meant to be displayed on navbar
             if (this.displayBarcodeScanner) {
+                // checking if barcode scanner is available on device and setting the flag, where the button won't be displayed if barcode scanning is unavailable
                 CapacitorScanEnabled().then(result => {
                     this.capacitorScanEnabled = result;
                 });
             }
+            // if searchbar value changes, however has debounce of 300ms to allow for less loading of media or lots while the user is still typing in the search bar
             this.searchControl.valueChanges.pipe(debounceTime(300)).subscribe(search => {
-                this.searchbarValueChange.emit(search);
+                this.searchbarValueChange.emit(search); // emitting the search string to the component, the navbar is on
             });
         }
     }
     navigateToLibrary() {
         if (this.router.url === '/media') {
-            location.reload();
+            location.reload(); // reload page if user is already on the page that this function takes them to, allowing a refresh without having the click the refresh button
         }
         this.router.navigateByUrl('/media').then();
     }
     navigateToLotsView() {
         if (this.router.url === '/lot') {
-            location.reload();
+            location.reload(); // reload page if user is already on the page that this function takes them to, allowing a refresh without having the click the refresh button
         }
         this.router.navigateByUrl('/lot').then();
     }
     addItem() {
+        // if add button is displayed, navigate to relevant data entry page, sending as a query parameter, the searchbar's value as that is used to automatically fill a field in the data entry pages
         if (this.displaySearchbar) {
             this.router.navigateByUrl(`/${this.currentPage}/create`, {
                 state: {
@@ -84,6 +90,8 @@ export class NavbarComponent implements OnInit {
             }).then();
         }
     }
+
+    // styling for the searchbar toolbar
     getSearchToolbarStyling(): string {
         if (this.router.url === '/media') {
             if (this.capacitorScanEnabled) {
@@ -97,6 +105,8 @@ export class NavbarComponent implements OnInit {
             return 'search-toolbar';
         }
     }
+
+    // styling for the searchbar
     getSearchbarStyling(): string {
         if (this.router.url === '/media') {
             if (this.capacitorScanEnabled) {
@@ -110,6 +120,8 @@ export class NavbarComponent implements OnInit {
             return 'searchbar-field';
         }
     }
+
+    // styling for the add button
     getAddButtonStyling(): string {
         if (this.router.url === '/media') {
             if (this.capacitorScanEnabled) {
@@ -123,13 +135,16 @@ export class NavbarComponent implements OnInit {
             return 'add-button';
         }
     }
+
     logout() {
+        // Logging out any Google Accounts that are logged in
         SocialLogin.logout({
             provider: 'google'
         }).then(() => {
-            this.auth.logout();
-            this.router.navigateByUrl('/login').then();
+            this.auth.logout(); // logging out of the app
+            this.router.navigateByUrl('/login').then(); // navigating back to the login page
         }).catch(() => {
+            // ensuring user is still logging out the same way on Android, as error was occurring when user was not logged into a Google Account on their phone
             if (this.#isAndroid) {
                 this.auth.logout();
                 this.router.navigateByUrl('/login').then();
@@ -137,8 +152,11 @@ export class NavbarComponent implements OnInit {
         });
     }
     handleKeyUp(event: KeyboardEvent) {
+        // if search bar is displayed, allowing keyboard shortcut that simulates the add button
         if (this.displaySearchbar) {
+            // ctrl+enter keyboard shortcut
             if (event.key === 'Enter' && event.ctrlKey) {
+                // simulating clicking the add button
                 this.router.navigateByUrl(`/${this.currentPage}/create`, {
                     state: {
                         searchbarInput: this.searchbar.nativeElement.value
@@ -147,16 +165,22 @@ export class NavbarComponent implements OnInit {
             }
         }
     }
+
+    // resetting the value of the search bar
     resetSearchbar() {
         if (this.displaySearchbar) {
             this.searchControl.reset('');
         }
     }
+
+    // setting focus to the searchbar
     focusSearchbar() {
         if (this.displaySearchbar) {
             this.searchbar.nativeElement.focus();
         }
     }
+
+    // returning the current string in the search bar
     getSearchbarValue(): string {
         if (this.displaySearchbar) {
           return this.searchControl.value;
@@ -165,23 +189,27 @@ export class NavbarComponent implements OnInit {
           return '';
         }
     }
+
+    // barcode or qr-code scanning function
     protected async capacitorScan(): Promise<void> {
-        const barcodes = await CapacitorScan();
+        const barcodes = await CapacitorScan(); // scanning barcodes or qr-codes
         if (!barcodes?.length) {
-            return;
+            return; // return nothing if no barcodes or qr-code were found
         }
+        // looping through array of barcodes or qr-codes found
         for (const barcode of barcodes) {
-            const data = barcode.displayValue;
+            const data = barcode.displayValue; // getting the barcode string value
             if (data != '') {
+                // if barcode or qr-code is not empty, check if it starts with url for asset tag, which indicates it is one of the asset tag qr-codes
                 if (data.startsWith('https://assett.ag/a/')) {
-                    const assetTagParts = data.split('/');
-                    this.mediaIDScanned.emit(assetTagParts[assetTagParts.length-1]);
+                    const assetTagParts = data.split('/'); // split the barcode by '/', so the base64 asset tag string can be extracted
+                    this.mediaIDScanned.emit(assetTagParts[assetTagParts.length-1]); // returning the base64 string asset tag, which is the last substring after splitting the barcode by '/'.
                 } else {
-                    this.searchControl.setValue(data);
+                    this.searchControl.setValue(data); // setting the value of the searchbar to the code found, as it is likely a barcode over a qr-code
                 }
-                break;
+                break; // breaking loop because a barcode or qr-code has been found
             }
         }
-        this.searchbar.nativeElement.focus();
+        this.searchbar.nativeElement.focus(); // focusing searchbar after scanning has been completed
     }
 }

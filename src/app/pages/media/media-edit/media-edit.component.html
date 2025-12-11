@@ -2,8 +2,8 @@
     <app-navbar currentPage="media"></app-navbar>
 </ion-header>
 <ion-content [fullscreen]="true">
-    <div #viewpoint [class]="getViewpointStyleClass()">
-        <mat-card [class]="getCardStyleClass()">
+    <div #viewpoint class="view-screen full-view-screen">
+        <mat-card class="view-and-edit-card full-screen-card">
             <div class="view-and-edit-card-content">
                 <mat-card-header>
                     <h2>{{media.title}}</h2>
@@ -106,7 +106,7 @@
                     </div>
                     <div class="form-buttons">
                         <div>
-                            <button #back class="button cancel-button" mat-stroked-button (click)="cancel()">Cancel</button>
+                            <button class="button cancel-button" mat-stroked-button (click)="cancel()">Cancel</button>
                         </div>
                         <div class="row-buttons">
                             <button class="button delete-button" mat-stroked-button (click)="deleteMedia()">

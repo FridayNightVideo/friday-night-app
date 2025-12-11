@@ -58,7 +58,7 @@ export class LotEditComponent  implements OnInit {
     protected readonly maxDate: Date = new Date(this.#currentDate.getFullYear()+1, this.#currentDate.getMonth(), this.#currentDate.getDate());
     protected datepickerStyle: {[p: string]: string} = {};
     protected datepickerPanelStyle: {[p: string]: string} = {};
-    protected iosDevice: boolean = false;
+    protected nativeDevice: boolean = false;
     @ViewChild('title') private titleInputField!: ElementRef<HTMLInputElement>;
     @ViewChild(DatePicker) private datePicker!: DatePicker;
     @ViewChild('viewpoint') private viewpoint!: ElementRef<HTMLDivElement>;
@@ -66,24 +66,27 @@ export class LotEditComponent  implements OnInit {
                 private dialogService: DialogService, private snackBar: MatSnackBar) {}
 
     ngOnInit() {
-        this.iosDevice = Capacitor.isNativePlatform();
+        this.nativeDevice = Capacitor.isNativePlatform(); // checking if device being used is a mobile device, because datepicker behaves differently on mobile
         this.initFormGroup();
         this.route.params.subscribe(x => {
-            this.#lotID = +x['id'] || 0;
+            this.#lotID = +x['id'] || 0; // setting the lot id from the route params
             if (this.#lotID) {
+                // getting and setting the lot for this page
                 this.lotService.getLot(this.#lotID).subscribe(l => {
                     if (l.acquisition_date) {
-                        l.acquisition_date = moment(l.acquisition_date).toDate();
+                        l.acquisition_date = moment(l.acquisition_date).toDate(); // changing the format of the date to be able to be used in the datepicker
                     }
                     this.lot = l;
-                    this.setFormGroup(this.lot);
+                    this.setFormGroup(this.lot); // setting the form to this lot's values
                 });
             }
             else {
-                this.router.navigateByUrl('error/not-found').then();
+                this.router.navigateByUrl('error/not-found').then(); // navigate to not-found page if lot id is not found from route params
             }
         });
     }
+
+    // resetting datepicker style, when the window is resized, as the datepicker style doesn't have any associated media queries in the scss file
     @HostListener('window:resize', ['$event'])
     onWindowResize() {
         this.setDatepickerStyle();
@@ -113,42 +116,15 @@ export class LotEditComponent  implements OnInit {
                 'background-color': 'rgba(255, 255, 255, 0)',
                 'border-color': 'rgb(120, 120, 120)'
             }
-            // if (this.iosDevice) {
-                this.datepickerStyle['width'] = '88vw';
-            // }
+            this.datepickerStyle['width'] = '88vw';
             this.datepickerPanelStyle = {
                 'min-width': '10em',
                 'scale': '0.6',
             };
         }
-        if (!this.iosDevice && this.datePicker.overlayVisible) {
-            this.datePicker.hideOverlay();
+        if (!this.nativeDevice && this.datePicker.overlayVisible) {
+            this.datePicker.hideOverlay(); // hiding overlay on desktop devices when the window is resized
         }
-    }
-    getViewpointStyleClass(): string {
-        let styleClass: string = "view-screen";
-        // if (this.iosDevice) {
-            styleClass += " full-screen";
-        // }
-        return styleClass;
-    }
-    getCardStyleCard() :string {
-        let styleClass: string = "";
-        // if (this.iosDevice) {
-            styleClass += " full-screen-card";
-        // }
-        return styleClass;
-    }
-    getFieldStyleClass(additionalClass?: string): string {
-        let styleClass: string = additionalClass ? additionalClass : "";
-        // if (this.iosDevice) {
-            styleClass += " full-screen-field";
-        // }
-        return styleClass;
-    }
-    getButtonStyleClass(additionalClass: string): string {
-        // return this.iosDevice ? "full-screen-button " + additionalClass : "button " + additionalClass;
-        return "full-screen-button " + additionalClass;
     }
     initFormGroup() {
         let defaultLot = new Lot();
@@ -159,9 +135,8 @@ export class LotEditComponent  implements OnInit {
             cost: new FormControl(defaultLot.cost, [validCost()])
         });
         setTimeout(() => {
-            this.titleInputField.nativeElement.focus();
-            this.titleInputField.nativeElement.setSelectionRange(this.titleInputField.nativeElement.value.length,
-            this.titleInputField.nativeElement.value.length);
+            this.titleInputField.nativeElement.focus(); // focusing the title field upon entry
+            this.titleInputField.nativeElement.setSelectionRange(this.titleInputField.nativeElement.value.length, this.titleInputField.nativeElement.value.length); // setting the cursor to the end of the title field upon entry
         }, 10);
     }
     setFormGroup(l: Lot) {
@@ -172,6 +147,8 @@ export class LotEditComponent  implements OnInit {
             cost: l.cost
         });
     }
+
+    // function to provide the label showing the number of remaining characters allowed in the description field
     customCounterFormatter(input: string, maxLength: number) {
         if (input == null) {
             return `${1000} characters remaining`;
@@ -181,6 +158,7 @@ export class LotEditComponent  implements OnInit {
         }
     }
     cancel() {
+        // opening cancel confirmation dialog
         this.dialogService.open<DialogComponent>(DialogComponent, {
             data: {
                 title: "Cancel Lot Edit",
@@ -190,11 +168,12 @@ export class LotEditComponent  implements OnInit {
             }
         }).subscribe(dialogRef => {
             if (dialogRef === 'confirm') {
-                this.router.navigateByUrl(`/lot/${this.#lotID}`).then();
+                this.router.navigateByUrl(`/lot/${this.#lotID}`).then(); // navigate back to lot's details page, if user clicks 'cancel' and 'yes'
             }
         })
     }
     deleteLot() {
+        // open delete dialog
         this.dialogService.open<DialogComponent>(DialogComponent, {
             data: {
                 title: "Delete Lot?",
@@ -203,11 +182,13 @@ export class LotEditComponent  implements OnInit {
                 negative_action: "Cancel"
             }
         }).subscribe(dialogRef => {
+            // checking if 'yes' was clicked on dialog
             if (dialogRef === 'confirm') {
+                // delete lot
                 this.lotService.deleteLot(this.#lotID).subscribe({
                     next: () => {
-                        this.snackBar.open(`Lot '${this.lot.title}' deleted`, 'Dismiss');
-                        this.router.navigateByUrl('/lot').then();
+                        this.snackBar.open(`Lot '${this.lot.title}' deleted`, 'Dismiss'); // display snack bar with lot title of deletion
+                        this.router.navigateByUrl('/lot').then(); // navigate back to lot view page
                     }, error: (err) => {
                         if (err instanceof HttpErrorResponse) {
                             this.handleError(err);
@@ -221,18 +202,19 @@ export class LotEditComponent  implements OnInit {
         });
     }
     saveUpdatedLot() {
+        // if form doesn't validate, then don't save updated lot values
         if (!this.validate()) {
             return;
         }
-        this.lot = Lot.assign(this.formGroup.value);
+        this.lot = Lot.assign(this.formGroup.value); // save updated form in lot object
         let handleResult = {
             next: () => {
-                this.router.navigateByUrl(`/lot/${this.#lotID}`).then();
+                this.router.navigateByUrl(`/lot/${this.#lotID}`).then(); // navigate back to lot's details page if lot was successfully updated
             },
             error: (e: HttpErrorResponse) => this.handleError(e)
         };
-        this.lot.id = this.#lotID;
-        this.lotService.updateLot(this.lot).subscribe(handleResult);
+        this.lot.id = this.#lotID; // setting the lot's id to this page's lot id
+        this.lotService.updateLot(this.lot).subscribe(handleResult); // updating lot
 
     }
     handleError(error: HttpErrorResponse): void {
@@ -258,29 +240,36 @@ export class LotEditComponent  implements OnInit {
     validate():boolean {
         return this.formGroup.valid;
     }
+
+    // function to allow keyboard shortcuts while on page
     handleKeyUp(event: KeyboardEvent) {
         if (event.key === "Enter") {
             if (event.altKey && event.ctrlKey) {
-                this.deleteLot();
+                this.deleteLot(); // ctrl+alt+enter opens delete dialog
             } else if (event.ctrlKey) {
                 if (this.validate()) {
-                    this.saveUpdatedLot();
+                    this.saveUpdatedLot(); // ctrl+enter simulates clicking the 'save' button
                 }
             } else if (event.altKey) {
-                this.cancel();
+                this.cancel(); // alt+enter opens cancel dialog
             }
         }
     }
+
+    // show placeholder when datepicker is in focus
     addDatePlaceholder() {
         this.datePicker.placeholder = 'Select Date...';
     }
+
+    // remove placeholder when datepicker is out of focus
     removeDatePlaceholder() {
         this.datePicker.placeholder = '';
     }
     ionViewWillEnter() {
         this.setDatepickerStyle();
+        // focusing and setting the cursor to the end of the title field upon entry
         this.titleInputField.nativeElement.focus();
         this.titleInputField.nativeElement.setSelectionRange(this.titleInputField.nativeElement.value.length, this.titleInputField.nativeElement.value.length);
-        this.viewpoint.nativeElement.scrollTop = 0;
+        this.viewpoint.nativeElement.scrollTop = 0; // scroll to top of page in case page was navigated out of when user was not at top of page
     }
 }

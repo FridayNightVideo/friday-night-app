@@ -1,4 +1,4 @@
-import {Component, ElementRef, inject, ViewChild} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialogActions,
@@ -28,18 +28,12 @@ import {MatSelectModule} from "@angular/material/select";
   ]
 })
 export class PrinterDialogComponent {
-    protected searchControl: FormControl<string> = new FormControl<any>('');
     #dialogRef = inject(MatDialogRef<PrinterDialogComponent>);
     protected data = inject(MAT_DIALOG_DATA);
     protected searchControlSelect: FormControl<string> = new FormControl<any>(this.data.currentPrinter);
-    @ViewChild('input') private endpointInput!: ElementRef<HTMLInputElement>;
-    @ViewChild('button') private button!: ElementRef<HTMLButtonElement>;
     constructor() {}
     cancel() {
         this.#dialogRef.close('cancel');
-    }
-    delete() {
-        this.#dialogRef.close('delete ' + this.searchControlSelect.value);
     }
     confirm() {
         this.#dialogRef.close(this.searchControlSelect.value);

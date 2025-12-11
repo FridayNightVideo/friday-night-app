@@ -72,34 +72,34 @@ export class ObjectSelectComponent implements OnInit {
     }
 
     ngOnInit() {
+        // array of objects is provided as input, so fill autocomplete options array and set this field as required
         if (this.object) {
             this.selectObjects = this.object;
             this.shownObjects = this.selectObjects;
             this.formControl.setValidators([Validators.required]);
         }
         else {
-            this.multiService.get(this.objectType, this.currentObjectID).subscribe( objects => {
+            // using service to get objects to be sued as autocomplete options for field
+            this.multiService.get(this.objectType, this.currentObjectID).subscribe(objects => {
                 this.selectObjects = objects;
                 this.shownObjects = this.selectObjects;
-                if (this.value) {
-                    let o = objects.find((v,i,a) => {return v?.id === this.value});
-                    this.formControl.setValue(o);
-                }
             });
         }
         this.formControl.valueChanges.subscribe(value => this.processFormControlChanges(value));
     }
 
     displayText(obj: any): string {
-        if (!obj) return '';
+        if (!obj) return ''; // return empty string if displaying text of falsy value
         if (this.displayFn && this.displayFn instanceof Function) {
-            return this.displayFn(obj);
+            return this.displayFn(obj); // if function parsed in as input, then use function to display text
         }
         if (this.displayField) {
+            // if its id is provided instead of the full object
             if (typeof obj === 'number') {
                 if (obj == -1) {
                     return this.currentInput;
                 }
+                // use the display field input to determine what property of the objects to be displayed to users
                 for (let index = 0; index < this.selectObjects.length; index++) {
                     if (obj == this.selectObjects[index]['id']) {
                         return this.selectObjects[index][this.displayField];
@@ -109,7 +109,7 @@ export class ObjectSelectComponent implements OnInit {
             else if (obj === '') {
                 return '';
             }
-            return obj[this.displayField];
+            return obj[this.displayField]; // return title of object if it is provided as an object instead of its id
         }
         for(let v of Object.values(obj)) {
             if (typeof(v) === 'string') {
@@ -123,6 +123,7 @@ export class ObjectSelectComponent implements OnInit {
         return this.formControl.valid;
     }
 
+    // refreshing the options for the object select field, used to update the field's options without refreshing the whole page
     refresh() {
         this.multiService.get(this.objectType, this.currentObjectID).subscribe(objects=> {
             this.selectObjects = objects;
@@ -130,6 +131,7 @@ export class ObjectSelectComponent implements OnInit {
         });
     }
 
+    // adding new objects is currently not used in any object-select fields within app, however if objects need to be allowed to be added directly from the field, this method will be used and hence needs to be updated
     createNew() {
         let component = editComponentFactory(this.objectType);
         this.dialogService.open<typeof component>(component, {}).subscribe((x: any) => {
@@ -138,30 +140,36 @@ export class ObjectSelectComponent implements OnInit {
         });
     }
 
+    // function called whenever a change occurs within the form control
     processFormControlChanges(v: string | any) {
+        // blocking repeat loops, that were occurring with same filter string
         if (!this.loop) {
             if (v) {
                 if (typeof v === 'string') {
+                    // user typing in field
                     this.updateFilter(v);
                     if (v === '') {
-                        this.objectChange.emit(v);
-                        this.loop = true;
+                        this.objectChange.emit(v); // emit result to component where field is located on
+                        this.loop = true; // blocking repeat loops, that were occurring with same filter string
                         this.currentInput = v;
-                        this.formControl.setValue(v);
+                        this.formControl.setValue(v); // setting the value of this component's formControl
                     } else {
                         let sameIDCounter = 0;
                         let uniqueID = 0;
+                        // loop to determine if there are any objects and how many match the filter string provided
                         for (let index = 0; index < this.selectObjects.length; index++) {
                             if (this.selectObjects[index].title === v) {
                                 sameIDCounter++;
                                 uniqueID = this.selectObjects[index].id;
                             }
                         }
+                        // if there is only one valid match, set the value of this field to that object, as if the user has selected that option from the autocomplete list
                         if (sameIDCounter == 1 && uniqueID > 0) {
                             this.objectChange.emit(uniqueID);
                             this.loop = true;
                             this.formControl.setValue(uniqueID);
                         } else {
+                            // if there is more than one match, set the field as invalid, but keep the displayed string in the field, as what the user has entered
                             this.objectChange.emit(-1);
                             this.loop = true;
                             this.currentInput = v;
@@ -170,15 +178,17 @@ export class ObjectSelectComponent implements OnInit {
                     }
                 }
                 else if (typeof (v) === 'object') {
+                    // user selected option from autocomplete list
                     if (v) {
-                        this.updateFilter(v);
-                        this.objectChange.emit(v);
-                        this.loop = true;
-                        this.formControl.setValue(v.id);
+                        this.updateFilter(v); // update autocomplete list
+                        this.objectChange.emit(v); // emit result to component where field is located on
+                        this.loop = true; // blocking repeat loops, that were occurring with same filter string
+                        this.formControl.setValue(v.id); // setting the correct value of this component's formControl
                     }
                 }
             }
             else {
+                // if formControl is empty, set to defaults
                 this.updateFilter('');
                 this.objectChange.emit('');
                 this.loop = true;
@@ -187,15 +197,18 @@ export class ObjectSelectComponent implements OnInit {
             }
         }
         else {
-            this.loop = false;
+            this.loop = false; // allowing reaccess to function
         }
     }
 
+    // filter function for filtering objects shown in autocomplete
     private updateFilter(search: string | Media | Lot) {
         if (typeof search === 'object') {
-            this.shownObjects = this.selectObjects.filter(v => search.id == v.id);
+            this.shownObjects = this.selectObjects.filter(v => search.id == v.id); // if object is selected from autocomplete list, shown only that object in autocomplete options
         }
         else {
+            // if user is typing instead of just selecting an option initially from the autocomplete list
+            // filter is case-insensitive and also whitespace insensitive, where the filter treats the input in the formControl and the titles of each object as a long string without any whitespace, where any object option is shown if the filter string without any whitespace is contained within a object's title without any whitespace
             const filter = search.toLowerCase().trim().split(" ").join("");
             this.shownObjects = this.selectObjects.filter(o=> {
                 return o.title.toLowerCase().trim().split(" ").join("").includes(filter);
@@ -203,22 +216,26 @@ export class ObjectSelectComponent implements OnInit {
         }
     }
 
+    // allowing other components to set the value of this field
     setInputs(input: number) {
         if (input == 0) {
-            this.formControl.reset(0);
+            this.formControl.reset(0); // resetting field back to empty, as no object can ever have id equal to 0
         } else if (input) {
             setTimeout(() => {
+                // setting the value of the field to an object
                 for (let index = 0; index < this.selectObjects.length; index++) {
                     if (this.selectObjects[index].id == input) {
-                        this.formControl.reset(this.selectObjects[index].id);
+                        this.formControl.reset(this.selectObjects[index].id); // resetting the field to an object
                     }
                 }
-            }, 200)
+            }, 200);
         }
     }
 
+    // validator function for object select field
     validObjectSelect() : ValidatorFn {
         return (control:AbstractControl): ValidationErrors | null => {
+            // allow any value of string, but if formControl is set to the number -1, then the input in the field is invalid
             if (typeof control.value === 'number') {
                 let object:number = control.value;
                 if (object == -1) {
@@ -229,27 +246,30 @@ export class ObjectSelectComponent implements OnInit {
         }
     }
 
+    // allow user to have keyboard shortcuts while using field
     handleKeyUp(event: KeyboardEvent) {
+        // if user clicks enter while using field
         if (event.key === 'Enter') {
+            // if usage is 'create', then keyboard entry was on a field on a data entry page, however if it is 'update' then keyboard entry was on a field on an edit page
             if (this.usage === 'create') {
                 if (event.altKey && event.ctrlKey) {
-                    this.keyEntry.emit('cancel');
+                    this.keyEntry.emit('cancel'); // crt+alt+enter
                 } else if (this.validate()) {
                     if (event.ctrlKey) {
-                        this.keyEntry.emit('save');
+                        this.keyEntry.emit('save'); // crt+enter
                     } else if (event.altKey) {
-                        this.keyEntry.emit('save and new');
+                        this.keyEntry.emit('save and new'); // alt+enter
                     }
                 }
             }
             else if (this.usage === 'update') {
                 if (event.altKey && event.ctrlKey) {
-                    this.keyEntry.emit('delete');
+                    this.keyEntry.emit('delete'); // crt+alt+enter
                 } else if (event.altKey) {
-                    this.keyEntry.emit('cancel');
+                    this.keyEntry.emit('cancel'); // alt+enter
                 } else if (this.validate()) {
                     if (event.ctrlKey) {
-                        this.keyEntry.emit('save');
+                        this.keyEntry.emit('save'); // crt+enter
                     }
                 }
             }

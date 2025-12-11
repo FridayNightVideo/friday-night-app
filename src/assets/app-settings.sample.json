@@ -1,3 +1,6 @@
 {
-    "SERVER_ENDPOINT": "http://localhost:5000"
+    "SERVER_ENDPOINT": "http://localhost:5000",
+    "API_ENDPOINT": "",
+    "GOOGLE_LOGIN_ENABLED": false,
+    "GOOGLE_CLIENT_ID": ""
 }

@@ -170,7 +170,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
                 console.log(error);
                 setTimeout(() => {
                     location.reload();
-                }, 3000);
+                }, 500);
             }
         }
     }

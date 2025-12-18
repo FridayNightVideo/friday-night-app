@@ -161,11 +161,11 @@ export class NavbarComponent implements OnInit {
         SocialLogin.logout({
             provider: 'google'
         }).then(() => {
-            this.logoutActions();
+            this.logoutActions(); // resetting user's details upon logging out
         }).catch(() => {
             // ensuring user is still logging out the same way on Android, as error was occurring when user was not logged into a Google Account on their phone
             if (this.#isAndroid) {
-                this.logoutActions();
+                this.logoutActions(); // resetting user's details upon logging out
             }
         });
     }

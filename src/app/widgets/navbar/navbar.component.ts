@@ -136,18 +136,36 @@ export class NavbarComponent implements OnInit {
         }
     }
 
+    // actions to be carried out to reset user when logout occurs
+    logoutActions() {
+        this.auth.logout(); // logging out of the app
+        // loop to delete all printers saved in localStorage when user logouts
+        for (let i = 0; i < Number(localStorage.getItem('numberOfPrinters')); i++) {
+            let currentPrinterName: string | null = localStorage.getItem('printer'+(i+1).toString()); // get printer's name
+            if (currentPrinterName) {
+                let currentPrinterEndpoint: string | null = localStorage.getItem(currentPrinterName); // get printer's api endpoint
+                if (currentPrinterEndpoint) {
+                    localStorage.removeItem(currentPrinterName);
+                }
+            }
+            localStorage.removeItem('printer'+(i+1).toString());
+        }
+        // deleting other printer management keys, when user logouts
+        localStorage.removeItem('numberOfPrinters');
+        localStorage.removeItem('currentPrinter');
+        this.router.navigateByUrl('/login').then(); // navigating back to the login page
+    }
+
     logout() {
         // Logging out any Google Accounts that are logged in
         SocialLogin.logout({
             provider: 'google'
         }).then(() => {
-            this.auth.logout(); // logging out of the app
-            this.router.navigateByUrl('/login').then(); // navigating back to the login page
+            this.logoutActions();
         }).catch(() => {
             // ensuring user is still logging out the same way on Android, as error was occurring when user was not logged into a Google Account on their phone
             if (this.#isAndroid) {
-                this.auth.logout();
-                this.router.navigateByUrl('/login').then();
+                this.logoutActions();
             }
         });
     }

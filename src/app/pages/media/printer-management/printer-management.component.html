@@ -34,7 +34,7 @@
                         </div>
                         <div class="printer-entry-buttons">
                             <button class="outlined-button" mat-stroked-button (click)="cancel(false)">Cancel</button>
-                            <button class="filled-button" mat-flat-button color="primary" (click)="savePrinter(false)">
+                            <button class="filled-button" mat-flat-button color="primary" [disabled]="!this.formGroup.valid" (click)="savePrinter(false)">
                                 Save
                             </button>
                         </div>
